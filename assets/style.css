@@ -139,6 +139,58 @@ li { margin: 0.28rem 0; padding-left: 0.15rem; }
 
 li::marker { color: var(--accent); }
 
+/* Scannable body lists. Pills, source cards, and the contents stay compact. */
+.edition ul:not(.pills):not(.sources) {
+  list-style: none;
+  margin: 0.2rem 0 0.15rem;
+  padding-left: 0;
+}
+
+.edition ul:not(.pills):not(.sources) > li {
+  position: relative;
+  margin: 0 0 0.85em;
+  padding: 0 0 0 1.2em;
+  line-height: 1.8;
+}
+
+.edition ul:not(.pills):not(.sources) > li:last-child {
+  margin-bottom: 0.15em;
+}
+
+.edition ul:not(.pills):not(.sources) > li::before {
+  content: "";
+  position: absolute;
+  left: 0.12em;
+  top: 0.68em;
+  width: 0.45em;
+  height: 0.45em;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.edition ol:not(.toc-list) {
+  margin: 0.2rem 0 0.15rem;
+  padding-left: 1.5rem;
+}
+
+.edition ol:not(.toc-list) > li {
+  margin: 0 0 0.85em;
+  padding-left: 0.3em;
+  line-height: 1.8;
+}
+
+.edition ol:not(.toc-list) > li:last-child { margin-bottom: 0.15em; }
+
+.edition ol:not(.toc-list) > li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.edition strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -387,9 +439,22 @@ h3 {
   margin: 1.15rem 0 0.35rem;
 }
 
+.edition h3 {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.45rem 0 0.7rem;
+  padding: 0.28rem 0.75rem;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 10px 10px 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
 .notes {
   margin-top: 0.9rem;
-  padding: 0.75rem 0.9rem 0.75rem 1.7rem;
+  padding: 0.85rem 0.95rem 0.55rem;
   background: var(--bg-elev);
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -456,9 +521,9 @@ h3 {
   border-color: transparent;
 }
 
-.follow {
+.edition ul.follow:not(.pills) {
   margin: 0.85rem 0 0.2rem;
-  padding: 0.7rem 0.85rem;
+  padding: 0.75rem 0.85rem 0.35rem 0.95rem;
   background: var(--accent-soft);
   border-radius: 12px;
 }
