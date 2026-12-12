@@ -191,6 +191,13 @@ li::marker { color: var(--accent); }
   color: var(--ink);
 }
 
+/* Same point, next line: no second bullet dot. */
+.bullet-cont {
+  display: block;
+  margin-top: 0.2em;
+  line-height: 1.65;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
