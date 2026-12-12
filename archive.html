@@ -1,0 +1,68 @@
+<!-- Edition index, newest first. -->
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+(function () {
+  try {
+    var fs = localStorage.getItem("fontSize");
+    var theme = localStorage.getItem("theme");
+    if (fs === "sm" || fs === "md" || fs === "lg" || fs === "xl") {
+      document.documentElement.setAttribute("data-font-size", fs);
+    }
+    if (theme === "light" || theme === "dark") {
+      document.documentElement.setAttribute("data-theme", theme);
+    }
+  } catch (e) {}
+})();
+</script>
+    <title>バックナンバー｜世界トレンド</title>
+    <meta name="description" content="世界トレンドのバックナンバー">
+    <link rel="canonical" href="https://d4phmtkz7j-pixel.github.io/news/archive.html">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='6' fill='%23c4351b'/%3E%3Cpath stroke='%23c4351b' stroke-width='2' stroke-linecap='round' d='M16 3v4M16 25v4M3 16h4M25 16h4M7 7l2.5 2.5M22.5 22.5L25 25M25 7l-2.5 2.5M9.5 22.5L7 25'/%3E%3C/svg%3E">
+    <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="./assets/style.css">
+  </head>
+  <body>
+    <a class="skip" href="#top">本文へ</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="./index.html">☀️ 世界トレンド</a>
+        <div class="font-switch" role="group" aria-label="文字サイズ">
+          <button type="button" class="ctrl" data-font="sm" aria-pressed="false">A-</button>
+          <button type="button" class="ctrl" data-font="md" aria-pressed="true">標準</button>
+          <button type="button" class="ctrl" data-font="lg" aria-pressed="false">A+</button>
+          <button type="button" class="ctrl" data-font="xl" aria-pressed="false">特大</button>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="ctrl" id="theme-toggle" aria-label="テーマを切り替え">
+            <span class="when-light">🌙</span><span class="when-dark">☀️</span>
+          </button>
+          <a class="ctrl" href="./archive.html" aria-current="page">バックナンバー</a>
+        </div>
+      </div>
+    </header>
+    <main id="top" tabindex="-1">
+      <article>
+        <h1 class="page-title">バックナンバー</h1>
+        <ul class="archive-list">
+          <li>
+            <a class="archive-card" href="editions/2026-12-12-morning.html">
+              <span class="pill">最新</span>
+              <span class="archive-title">☀️ 世界トレンドTOP10｜12月12日（土）朝版</span>
+              <span class="archive-summary">12/12（土）7時台時点や、防衛費は5年66.3兆円で決着、米ロがウクライナの年末年始停戦で一致、米国株はナスダックが反発して日経先物も820円高で終えたで</span>
+            </a>
+          </li>
+        </ul>
+      </article>
+      <footer class="site-footer">
+        <p><a href="./index.html">最新号</a> · <a href="./archive.html">バックナンバー</a></p>
+      </footer>
+    </main>
+    <button type="button" class="to-top" id="to-top" aria-hidden="true" tabindex="-1">↑ トップへ</button>
+    <script src="./assets/app.js"></script>
+  </body>
+</html>
