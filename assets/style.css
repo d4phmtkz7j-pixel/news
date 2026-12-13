@@ -145,24 +145,24 @@ li { margin: 0.28rem 0; padding-left: 0.15rem; }
 li::marker { color: var(--accent); }
 
 /* Scannable body lists. Pills, source cards, and the contents stay compact. */
-.edition ul:not(.pills):not(.sources) {
+.edition ul:not(.pills):not(.sources):not(.legend-list) {
   list-style: none;
   margin: 0.2rem 0 0.15rem;
   padding-left: 0;
 }
 
-.edition ul:not(.pills):not(.sources) > li {
+.edition ul:not(.pills):not(.sources):not(.legend-list) > li {
   position: relative;
   margin: 0 0 0.85em;
   padding: 0 0 0 1.2em;
   line-height: 1.8;
 }
 
-.edition ul:not(.pills):not(.sources) > li:last-child {
+.edition ul:not(.pills):not(.sources):not(.legend-list) > li:last-child {
   margin-bottom: 0.15em;
 }
 
-.edition ul:not(.pills):not(.sources) > li::before {
+.edition ul:not(.pills):not(.sources):not(.legend-list) > li::before {
   content: "";
   position: absolute;
   left: 0.12em;
@@ -172,6 +172,30 @@ li::marker { color: var(--accent); }
   border-radius: 999px;
   background: var(--accent);
 }
+
+/* Confidence legend. Kept out of the body-bullet rules above so the grid is not padded or dotted. */
+.legend-list { list-style:none; padding-left:0; margin:.4rem 0 0; }
+.legend-list li { display:grid; grid-template-columns:2.4em 5.5em 1fr; align-items:center; gap:.4rem; padding:.25rem 0; }
+.legend-list li::before { content:none; display:none; }
+.legend-list li::marker { content:""; }
+
+/* Beat ul/li and any leftover card-list bullets if a broader selector still matches. */
+.edition ul.legend-list {
+  list-style: none;
+  padding-left: 0;
+  margin: .4rem 0 0;
+}
+.edition ul.legend-list > li {
+  display: grid;
+  grid-template-columns: 2.4em 5.5em 1fr;
+  align-items: center;
+  gap: .4rem;
+  padding: .25rem 0;
+  margin: 0;
+  position: static;
+}
+.edition ul.legend-list > li::before { content: none; display: none; }
+.edition ul.legend-list > li::marker { content: ""; }
 
 .edition ol:not(.toc-list) {
   margin: 0.2rem 0 0.15rem;
