@@ -24,6 +24,9 @@
   --table-head: #f6f0e4;
   --shadow: 0 1px 2px rgba(60, 40, 10, 0.04), 0 10px 28px rgba(60, 40, 10, 0.05);
   --select: #f3c7bb;
+  /* Figure frames follow the same line and card surface as tables. */
+  --border: var(--line);
+  --card-bg: var(--bg-elev);
   color-scheme: light;
 }
 
@@ -477,6 +480,29 @@ h3 {
   box-shadow: var(--shadow);
   padding: 1.05rem 1rem 1.15rem 1.05rem;
   margin: 0.9rem 0;
+}
+
+.topic-figure {
+  margin: 12px 0 16px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface-2, var(--card-bg));
+}
+
+.topic-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 380px;
+  object-fit: cover;
+}
+
+.topic-figure figcaption {
+  padding: 6px 12px;
+  font-size: 0.8em;
+  color: var(--muted);
+  line-height: 1.4;
 }
 
 .pills {
