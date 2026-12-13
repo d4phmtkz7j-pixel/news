@@ -104,6 +104,8 @@ html[data-font-size="xl"] { font-size: 23px; }
 *::before,
 *::after { box-sizing: border-box; }
 
+img { max-width: 100%; }
+
 body {
   margin: 0;
   background: var(--bg);
@@ -484,6 +486,9 @@ h3 {
 
 .topic-figure {
   margin: 12px 0 16px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   border-radius: 10px;
   overflow: hidden;
   border: 1px solid var(--border);
@@ -493,6 +498,7 @@ h3 {
 .topic-figure img {
   display: block;
   width: 100%;
+  max-width: 100%;
   height: auto;
   max-height: 380px;
   object-fit: cover;
