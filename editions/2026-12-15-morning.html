@@ -1,0 +1,730 @@
+<!-- 2026-12-15 morning edition. -->
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+(function () {
+  try {
+    var fs = localStorage.getItem("fontSize");
+    var theme = localStorage.getItem("theme");
+    if (fs === "sm" || fs === "md" || fs === "lg" || fs === "xl") {
+      document.documentElement.setAttribute("data-font-size", fs);
+    }
+    if (theme === "light" || theme === "dark") {
+      document.documentElement.setAttribute("data-theme", theme);
+    }
+  } catch (e) {}
+})();
+</script>
+    <title>☀️ 世界トレンドTOP10｜12月15日（火）朝版</title>
+    <meta name="description" content="12/15（火）7時台時点や、NYダウはAI・半導体売りで4日続落して日経先物は720円安、G20はトランプ氏と習氏が関税で火花、テスラは株+3.8%で今夜EU採決やで">
+    <link rel="canonical" href="https://d4phmtkz7j-pixel.github.io/news/editions/2026-12-15-morning.html">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='6' fill='%23c4351b'/%3E%3Cpath stroke='%23c4351b' stroke-width='2' stroke-linecap='round' d='M16 3v4M16 25v4M3 16h4M25 16h4M7 7l2.5 2.5M22.5 22.5L25 25M25 7l-2.5 2.5M9.5 22.5L7 25'/%3E%3C/svg%3E">
+    <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="../assets/style.css?v=20261214-legend">
+  </head>
+  <body>
+    <a class="skip" href="#top">本文へ</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="../index.html">☀️ 世界トレンド</a>
+        <div class="font-switch" role="group" aria-label="文字サイズ">
+          <button type="button" class="ctrl" data-font="sm" aria-pressed="false">A-</button>
+          <button type="button" class="ctrl" data-font="md" aria-pressed="true">標準</button>
+          <button type="button" class="ctrl" data-font="lg" aria-pressed="false">A+</button>
+          <button type="button" class="ctrl" data-font="xl" aria-pressed="false">特大</button>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="ctrl" id="theme-toggle" aria-label="テーマを切り替え">
+            <span class="when-light">🌙</span><span class="when-dark">☀️</span>
+          </button>
+          <a class="ctrl" href="../archive.html">バックナンバー</a>
+        </div>
+      </div>
+    </header>
+    <main id="top" tabindex="-1">
+      <article class="edition">
+      <!-- EDITION-START -->
+      <header class="edition-head">
+        <h1>☀️ 世界トレンドTOP10｜12月15日（火）朝版</h1>
+        <p class="lead">12/15（火）7時台時点や、NYダウはAI・半導体売りで4日続落して日経先物は720円安、G20はトランプ氏と習氏が関税で火花、テスラは株+3.8%で今夜EU採決やで</p>
+      </header>
+      <details class="toc" id="toc" open>
+        <summary>目次</summary>
+        <ol class="toc-list">
+            <li><a href="#intro">今朝の結論3点と見方</a></li>
+            <li><a href="#overview">世界トレンドTOP10 一覧</a></li>
+            <li><a href="#t1">① 米国株4日続落、AI・半導体売り</a></li>
+            <li><a href="#t2">② G20開幕、関税めぐり米中が応酬</a></li>
+            <li><a href="#t3">③ ホルムズ「5隻炎上」とイラン、米は否定</a></li>
+            <li><a href="#t4">④ オラクル決算、売上38%増も現金流出</a></li>
+            <li><a href="#t5">⑤ テスラ株+3.8%、今夜EU採決へ</a></li>
+            <li><a href="#t6">⑥ ロシアが年末年始の一時停戦を発表</a></li>
+            <li><a href="#t7">⑦ AIエージェント競争、OpenAIとGoogleが新機能</a></li>
+            <li><a href="#t8">⑧ 米ベトナム貿易協定、ボーイング2兆円商談</a></li>
+            <li><a href="#t9">⑨ スターシップ16号機、20日打ち上げを公式発表</a></li>
+            <li><a href="#t10">⑩ ドル円162円手前、トランプ氏はFRB批判</a></li>
+            <li><a href="#sector">注目セクター別ダイジェスト</a></li>
+            <li><a href="#disaster">災害・気象情報</a></li>
+            <li><a href="#market">株式市場・マーケット</a></li>
+            <li><a href="#future">5〜10年後に効く技術</a></li>
+            <li><a href="#fun">一番おもろいニュース＆まとめ</a></li>
+            <li><a href="#trends">🔥 話題・急上昇</a></li>
+        </ol>
+      </details>
+      <script>
+        (function () {
+          var toc = document.getElementById("toc");
+          if (!toc) return;
+          try {
+            if (window.matchMedia("(max-width: 759px)").matches) toc.removeAttribute("open");
+          } catch (e) {}
+        })();
+      </script>
+        <section id="intro">
+          <h2>今朝の結論3点と見方</h2>
+        <ul>
+          <li><strong>米国株が全面安</strong>：ダウは494ドル安で4日続落、S&amp;P500とナスダックも1%超安、NVIDIAはBofAの目標株価下げで3.1%安、日経平均先物（夜間）は720円安の5万8220円</li>
+          <li><strong>G20初日は関税で火花</strong>：トランプ氏は「関税は企業に恩恵」、習氏は「保護主義では競争力は高まらへん」と応酬、米中首脳会談は15日（現地）、休戦期限は1月10日</li>
+          <li><strong>テスラがAI株安に逆行</strong>：中国でFSDサブスクの掲載が報じられて株+3.8%、日本時間今夜18時40分ごろからEUで運転支援の採決の可能性</li>
+        </ul>
+        <div class="legend"><p class="legend-title"><strong>凡例（確度）</strong></p><ul class="legend-list"><li><span class="pill conf-high">🟢</span><strong>高い</strong><span>公式発表や複数の大手報道</span></li><li><span class="pill conf-mid">🟡</span><strong>中くらい</strong><span>大手1社のみ・続報待ち</span></li><li><span class="pill conf-low">🔴</span><strong>低い</strong><span>SNSや未確認情報</span></li></ul></div>
+        <ul class="notes">
+          <li><strong>朝の時点</strong>：米国株は14日（月）終値、ドル円はNY時間の値、日本株は14日終値と大阪取引所の夜間先物</li>
+          <li><strong>前回からの新しさ</strong>：昨夜「今夜23時半に開く」と書いた米国株の結果、G20初日の中身、オラクル決算が加わった</li>
+        </ul>
+        </section>
+        <section id="overview">
+          <h2>世界トレンドTOP10 一覧</h2>
+        <div class="table-scroll mid">
+          <table>
+            <thead><tr><th scope="col">順位</th><th scope="col">見出し</th><th scope="col">投資</th><th scope="col">重要度</th><th scope="col">確度</th></tr></thead>
+            <tbody>
+            <tr><td>①</td><td><a href="#t1">米国株4日続落、AI・半導体売り</a></td><td><span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span></span></td><td><span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span></span></td><td><span class="pill conf-high">🟢</span></td></tr>
+            <tr><td>②</td><td><a href="#t2">G20開幕、関税めぐり米中が応酬</a></td><td><span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="star-off">☆</span></span></td><td><span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span></span></td><td><span class="pill conf-high">🟢</span></td></tr>
+            <tr><td>③</td><td><a href="#t3">ホルムズ「5隻炎上」とイラン、米は否定</a></td><td><span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="star-off">☆</span></span></td><td><span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="star-off">☆</span></span></td><td><span class="pill conf-mid">🟡</span></td></tr>
+            <tr><td>④</td><td><a href="#t4">オラクル決算、売上38%増も現金流出</a></td><td><span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span></span></td><td><span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="star-off">☆</span></span></td><td><span class="pill conf-high">🟢</span></td></tr>
+            <tr><td>⑤</td><td><a href="#t5">テスラ株+3.8%、今夜EU採決へ</a></td><td><span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="star-off">☆</span></span></td><td><span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="star-off">☆</span></span></td><td><span class="pill conf-mid">🟡</span></td></tr>
+            <tr><td>⑥</td><td><a href="#t6">ロシアが年末年始の一時停戦を発表</a></td><td><span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="star-off">☆</span><span class="star-off">☆</span></span></td><td><span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="star-off">☆</span></span></td><td><span class="pill conf-high">🟢</span></td></tr>
+            <tr><td>⑦</td><td><a href="#t7">AIエージェント競争、OpenAIとGoogleが新機能</a></td><td><span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="star-off">☆</span></span></td><td><span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="star-off">☆</span><span class="star-off">☆</span></span></td><td><span class="pill conf-high">🟢</span></td></tr>
+            <tr><td>⑧</td><td><a href="#t8">米ベトナム貿易協定、ボーイング2兆円商談</a></td><td><span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="star-off">☆</span><span class="star-off">☆</span></span></td><td><span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="star-off">☆</span><span class="star-off">☆</span></span></td><td><span class="pill conf-high">🟢</span></td></tr>
+            <tr><td>⑨</td><td><a href="#t9">スターシップ16号機、20日打ち上げを公式発表</a></td><td><span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="star-off">☆</span></span></td><td><span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="star-off">☆</span><span class="star-off">☆</span></span></td><td><span class="pill conf-high">🟢</span></td></tr>
+            <tr><td>⑩</td><td><a href="#t10">ドル円162円手前、トランプ氏はFRB批判</a></td><td><span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="star-off">☆</span></span></td><td><span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="star-off">☆</span><span class="star-off">☆</span></span></td><td><span class="pill conf-high">🟢</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        </section>
+        <article class="topic" id="t1">
+          <h2>① 🇺🇸 米国株4日続落、NVIDIAとインテルが半導体売りを主導</h2>
+        <ul class="pills">
+          <li><span class="pill">投資 <span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span></span></span></li>
+          <li><span class="pill">重要度 <span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span></span></span></li>
+          <li><span class="pill conf-high">確度 🟢</span></li>
+        </ul>
+        <figure class="topic-figure"><img src="https://www.investopedia.com/thmb/-L-js9WT5VSRrhv0RhYFpuBrkso=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/GettyImages-2309366405-afcabf30263949488628fe964e07af18.jpg" alt="ニューヨーク証券取引所のトレーダー" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：Investopedia（Getty Images）</figcaption></figure>
+          <h3>何が起きたか</h3>
+        <ul>
+          <li><strong>前回の続き</strong>：昨夜「今夜23時半に開く」と書いた米国市場は、朝高のあと売られて全面安や</li>
+          <li><strong>指数</strong>：ダウは494ドル安の4万8499ドルで4日続落、S&amp;P500は1.15%安、ナスダックは1.18%安（MetaCap・読売）</li>
+          <li><strong>半導体</strong>：NVIDIAは3.1%安、インテル・TI・クアルコムは約5%安、半導体ETF（SOXX）は3%超安（Investopedia）</li>
+          <li><strong>NVIDIAの材料</strong>：BofAが目標株価を280ドル→180ドルに下げた、買い推奨は維持（Motley Fool・TipRanks）<br>経営陣への疑念や輸出をめぐる調査の行方、独自AIチップとの競争が理由に挙がってる</li>
+          <li><strong>逆行高</strong>：テスラ+3.8%、SpaceX+1.5%、アンソロピックは一時上場来高値で+1.3%</li>
+          <li><strong>日本への波及</strong>：大阪の日経平均先物（夜間）は720円安の5万8220円で引けた（株探）</li>
+        </ul>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">指標</th><th scope="col">14日終値</th><th scope="col">前日比</th></tr></thead>
+            <tbody>
+            <tr><td>NYダウ</td><td>48,499.55</td><td>-494.33（-1.01%）</td></tr>
+            <tr><td>S&amp;P500</td><td>6,984.58</td><td>-1.15%</td></tr>
+            <tr><td>ナスダック総合</td><td>23,308.75</td><td>-1.18%</td></tr>
+            <tr><td>ラッセル2000</td><td>2,620.58</td><td>-0.97%</td></tr>
+            <tr><td>VIX（恐怖指数）</td><td>24.61</td><td>+5.85%</td></tr>
+            <tr><td>日経先物（夜間）</td><td>58,220円</td><td>-720円</td></tr>
+            </tbody>
+          </table>
+        </div>
+          <h3>なぜ重要？</h3>
+        <ul>
+          <li><strong>AI相場の芯</strong>：NVIDIAは10月の最高値から半値近くまで下がってて、AI投資そのものへの不安が根強い</li>
+          <li><strong>日本株</strong>：けさの東京は半導体関連を中心に売りから始まりそう</li>
+        </ul>
+          <h3>投資の視点（分析）</h3>
+        <ul>
+          <li><strong>NVIDIA</strong>：BofAの新目標180ドル（約2万9,100円）でも今の株価より4割以上高く、「安すぎ」と見る声もある <span class="pill conf-mid">🟡</span></li>
+          <li><strong>短期</strong>：VIXが20超えのままで、値動きの荒い相場は続きそう <span class="pill conf-mid">🟡</span></li>
+        </ul>
+        <h3>🔗 出典</h3>
+        <ul class="sources">
+          <li><a class="source" href="https://www.investopedia.com/stock-market-today-dow-jones-s-and-p-500-nasdaq-12142026-12377605" target="_blank" rel="noopener noreferrer"><span class="source-ico" aria-hidden="true">🔗</span><span><span class="source-title" lang="en">Markets News, Dec. 14, 2026</span><span class="source-meta">Investopedia</span><span class="sr-only">（新しいタブで開く）</span></span></a></li>
+          <li><a class="source" href="https://minkabu.jp/news/4684675" target="_blank" rel="noopener noreferrer"><span class="source-ico" aria-hidden="true">🔗</span><span><span class="source-title">日経225先物：15日夜間取引終値＝720円安</span><span class="source-meta">みんかぶ／株探</span><span class="sr-only">（新しいタブで開く）</span></span></a></li>
+        </ul>
+        </article>
+        <article class="topic" id="t2">
+          <h2>② 🌐 G20がマイアミで開幕、関税めぐってトランプ氏と習氏が応酬</h2>
+        <ul class="pills">
+          <li><span class="pill">投資 <span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="star-off">☆</span></span></span></li>
+          <li><span class="pill">重要度 <span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span></span></span></li>
+          <li><span class="pill conf-high">確度 🟢</span></li>
+        </ul>
+        <figure class="topic-figure"><img src="https://imgopt.asahi.com/ogp/AS20261215000345_comm.jpg" alt="G20サミットの集合写真のため並ぶ各国首脳" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：朝日新聞（AP）</figcaption></figure>
+          <h3>何が起きたか</h3>
+        <ul>
+          <li><strong>前回の続き</strong>：昨夜「今夜から本番」と書いたG20が14日（現地）、トランプ氏のゴルフリゾートで開幕した</li>
+          <li><strong>トランプ氏</strong>：「関税は企業に恩恵をもたらしている、米国内で作れば関税はかからへん」と演説（ロイター）</li>
+          <li><strong>習氏</strong>：「保護主義では産業も雇用も守れへん、貿易不均衡は協力の拡大で解決すべき」と反論</li>
+          <li><strong>高市首相</strong>：中国を念頭に過剰生産や重要鉱物の輸出規制に触れ「ルールに基づく自由で公正な秩序」を訴えた（朝日）</li>
+          <li><strong>米中</strong>：15日（現地）に今年4回目の首脳会談と夕食会、1月10日に期限が来る貿易休戦の延長を話し合う予定</li>
+          <li><strong>新しい話</strong>：トランプ氏は米国産原油を中国に売って現地で精製する合意の可能性にも触れた</li>
+          <li><strong>議題</strong>：イラン情勢は正面からは議論されへん見通し（朝日）</li>
+        </ul>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">項目</th><th scope="col">中身</th></tr></thead>
+            <tbody>
+            <tr><td>会場</td><td>トランプ・ナショナル・ドラル・マイアミ</td></tr>
+            <tr><td>日程</td><td>14〜15日（現地）</td></tr>
+            <tr><td>米中会談</td><td>15日（現地）、日本時間16日朝ごろの見込み</td></tr>
+            <tr><td>米中休戦の期限</td><td>2027年1月10日</td></tr>
+            <tr><td>対中関税</td><td>休戦で20%に抑制中</td></tr>
+            </tbody>
+          </table>
+        </div>
+          <h3>なぜ重要？</h3>
+        <ul>
+          <li><strong>関税</strong>：休戦が延びるかどうかで、レアアースや半導体の供給網が左右される</li>
+          <li><strong>日本</strong>：日米の個別接触ができるかも焦点（読売）</li>
+        </ul>
+          <h3>投資の視点（分析）</h3>
+        <ul>
+          <li><strong>米中</strong>：休戦延長なら株にはひと安心材料、決裂なら半導体・資源株に逆風 <span class="pill conf-mid">🟡</span></li>
+          <li><strong>原油</strong>：中国向け米国産原油の話が進めば、エネルギー株の材料になる可能性 <span class="pill conf-low">🔴</span></li>
+        </ul>
+        <h3>🔗 出典</h3>
+        <ul class="sources">
+          <li><a class="source" href="https://www.newsweekjapan.jp/articles/-/343237" target="_blank" rel="noopener noreferrer"><span class="source-ico" aria-hidden="true">🔗</span><span><span class="source-title">習氏、貿易不均衡対応へ協力拡大訴え　Ｇ２０でトランプ氏と対照的</span><span class="source-meta">ニューズウィーク日本版／ロイター</span><span class="sr-only">（新しいタブで開く）</span></span></a></li>
+          <li><a class="source" href="https://www.asahi.com/articles/ASVDG5FM1VDGUHBI02FM.html" target="_blank" rel="noopener noreferrer"><span class="source-ico" aria-hidden="true">🔗</span><span><span class="source-title">トランプ氏のリゾートでG20サミット開幕</span><span class="source-meta">朝日新聞</span><span class="sr-only">（新しいタブで開く）</span></span></a></li>
+        </ul>
+        </article>
+        <article class="topic" id="t3">
+          <h2>③ 🛢️ ホルムズ海峡「タンカー5隻が炎上」とイラン、米軍は否定</h2>
+        <ul class="pills">
+          <li><span class="pill">投資 <span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="star-off">☆</span></span></span></li>
+          <li><span class="pill">重要度 <span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="star-off">☆</span></span></span></li>
+          <li><span class="pill conf-mid">確度 🟡</span></li>
+        </ul>
+        <figure class="topic-figure"><img src="https://s.yimg.com/lo/mysterio/api/8a5d46c75ed348ad074c7b03459703721e23122df6c018c4761fbed6c7f18e98/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Freuters.com%2F7db11768b18287f8c7373dcba7b68084.jpg_up.jpg" alt="ホルムズ海峡で煙を上げる船（12月2日撮影の資料写真）" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：Yahoo News（ロイター）</figcaption></figure>
+          <h3>何が起きたか</h3>
+        <ul>
+          <li><strong>前回の続き</strong>：昨日の朝版で書いた「触雷」発表の続報や</li>
+          <li><strong>イランの主張</strong>：海軍が14日（月）、タンカー5隻が機雷で炎上したと国営メディアで発表、海峡は「機雷が敷かれ閉鎖中」とした（ロイター）</li>
+          <li><strong>米軍の反論</strong>：米中央軍は「公認の航路で機雷に触れた船は1隻もない、主要航路は今年掃海済み」とXで否定（Business Standard）</li>
+          <li><strong>不明な点</strong>：イランは船名も乗員の情報も出してへん</li>
+          <li><strong>追加の主張</strong>：イラン軍は米無人機MQ-9を撃墜したとも発表、米側の確認は取れてへん <span class="pill conf-low">🔴</span></li>
+          <li><strong>原油</strong>：WTIは0.32ドル高の77.52ドル、ブレントは0.01ドル高の84.78ドルでほぼ横ばいの引け（Newsquawk）</li>
+        </ul>
+          <h3>なぜ重要？</h3>
+        <ul>
+          <li><strong>エネルギー</strong>：日本の原油輸入の大半が通る海の話で、本当なら電気代やガソリン代に響く</li>
+          <li><strong>情報戦</strong>：双方の主張が真っ向からぶつかってて、事実関係がまだ固まってへん</li>
+        </ul>
+          <h3>投資の視点（分析）</h3>
+        <ul>
+          <li><strong>原油</strong>：市場は今のところ「本物の封鎖」とは見てへん、値動きは小さい <span class="pill conf-mid">🟡</span></li>
+          <li><strong>リスク</strong>：船名付きの被害が確認されたら、原油と海運株が一気に動く可能性 <span class="pill conf-low">🔴</span></li>
+        </ul>
+        <h3>🔗 出典</h3>
+        <ul class="sources">
+          <li><a class="source" href="https://www.yahoo.com/news/world/articles/four-tankers-ablaze-strait-hormuz-105340056.html" target="_blank" rel="noopener noreferrer"><span class="source-ico" aria-hidden="true">🔗</span><span><span class="source-title" lang="en">Five tankers ablaze in Strait of Hormuz, Iran says, blaming mines</span><span class="source-meta">Yahoo News／ロイター</span><span class="sr-only">（新しいタブで開く）</span></span></a></li>
+          <li><a class="source" href="https://www.business-standard.com/world-news/us-iran-trade-claims-over-five-vessels-hitting-naval-mines-in-hormuz-126121400039_1.html" target="_blank" rel="noopener noreferrer"><span class="source-ico" aria-hidden="true">🔗</span><span><span class="source-title" lang="en">US, Iran trade claims over five vessels hitting naval mines in Hormuz</span><span class="source-meta">Business Standard</span><span class="sr-only">（新しいタブで開く）</span></span></a></li>
+        </ul>
+        </article>
+        <article class="topic" id="t4">
+          <h2>④ ☁️ オラクル決算、売上38%増で予想超えも現金流出は拡大</h2>
+        <ul class="pills">
+          <li><span class="pill">投資 <span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span></span></span></li>
+          <li><span class="pill">重要度 <span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="star-off">☆</span></span></span></li>
+          <li><span class="pill conf-high">確度 🟢</span></li>
+        </ul>
+        <figure class="topic-figure"><img src="https://api.stockanalysis.com/api/assets/photo/social/324a6c5a-dd4a-448a-8ad4-0199ce2b8ba5.jpg" alt="オラクルのオフィスビル" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：Stock Analysis（Håkan Dahlström, CC BY 2.0）</figcaption></figure>
+          <h3>何が起きたか</h3>
+        <ul>
+          <li><strong>発表</strong>：14日の取引終了後、9〜11月期決算を発表（Stock Analysis）</li>
+          <li><strong>売上</strong>：38%増の221億ドル（約3兆5,800億円）で、予想の213億ドルを上回った</li>
+          <li><strong>クラウド基盤</strong>：146%増の100億ドル、テキサス州アビリーンのギガワット級AIデータセンターを前倒しで完成させたのが効いた</li>
+          <li><strong>新規契約</strong>：GoogleやMetaなどと420億ドル分のクラウド契約を結んだ</li>
+          <li><strong>気になる点</strong>：フリーキャッシュフローは-244億ドル（約-3兆9,500億円）で予想より大幅悪化、受注残も6640億ドル→6380億ドルに減った</li>
+          <li><strong>株価</strong>：通常取引は+1.5%の98.60ドル、時間外は100ドル台に上昇（Stock Analysis）</li>
+        </ul>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">指標</th><th scope="col">今回</th><th scope="col">前年同期</th><th scope="col">予想</th></tr></thead>
+            <tbody>
+            <tr><td>売上</td><td>221億ドル</td><td>161億ドル</td><td>213億ドル</td></tr>
+            <tr><td>クラウド基盤売上</td><td>100億ドル（+146%）</td><td>41億ドル</td><td>—</td></tr>
+            <tr><td>調整後EPS</td><td>2.04ドル</td><td>2.26ドル</td><td>1.89ドル</td></tr>
+            <tr><td>フリーキャッシュフロー</td><td>-244億ドル</td><td>-100億ドル</td><td>約-144億ドル</td></tr>
+            <tr><td>受注残（RPO）</td><td>6380億ドル</td><td>5230億ドル</td><td>—（8月末は6640億ドル）</td></tr>
+            <tr><td>設備投資（四半期）</td><td>308億ドル</td><td>—</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+          <h3>なぜ重要？</h3>
+        <ul>
+          <li><strong>AIインフラ</strong>：需要の強さは数字で確認できた、ただ巨額の設備投資で現金が出ていく構図</li>
+          <li><strong>電力</strong>：ギガワット級のデータセンターは電力需要の大きな押し上げ要因</li>
+        </ul>
+          <h3>投資の視点（分析）</h3>
+        <ul>
+          <li><strong>AI株全体</strong>：「需要は本物」という材料で、けさのAI関連の下げを和らげる可能性 <span class="pill conf-mid">🟡</span></li>
+          <li><strong>注意</strong>：受注残が減った理由は発表で説明されてへん、ここが次の焦点 <span class="pill conf-mid">🟡</span></li>
+        </ul>
+        <h3>🔗 出典</h3>
+        <ul class="sources">
+          <li><a class="source" href="https://stockanalysis.com/news/orcl-q2-fy2027-earnings-beat/" target="_blank" rel="noopener noreferrer"><span class="source-ico" aria-hidden="true">🔗</span><span><span class="source-title" lang="en">Oracle revenue grows 38% to $22.1B and beats forecasts</span><span class="source-meta">Stock Analysis</span><span class="sr-only">（新しいタブで開く）</span></span></a></li>
+        </ul>
+        </article>
+        <article class="topic" id="t5">
+          <h2>⑤ 🚗 テスラ株+3.8%、中国FSDの兆しと今夜のEU採決</h2>
+        <ul class="pills">
+          <li><span class="pill">投資 <span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="star-off">☆</span></span></span></li>
+          <li><span class="pill">重要度 <span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="star-off">☆</span></span></span></li>
+          <li><span class="pill conf-mid">確度 🟡</span></li>
+        </ul>
+        <figure class="topic-figure"><img src="https://teslamag.de/wp-content/uploads/tesla-fsd-cockpit-hands-off.jpg" alt="テスラの運転支援で走行中の車内" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：teslamag（Tesla）</figcaption></figure>
+          <h3>何が起きたか</h3>
+        <ul>
+          <li><strong>前回の続き</strong>：昨夜の⑥で書いた中国FSDとEU採決の話の続報や</li>
+          <li><strong>株価</strong>：14日は+3.84%の362.57ドル（約5万8,700円）で、AI株安の中で逆行高（Stock Analysis）</li>
+          <li><strong>中国</strong>：テスラの海外サイトで、FSD（監視付き）のサブスク対象地域に中国が載ったと報道<br>中国のサイトにはまだ出てへんくて、中国のカスタマーサービスも「通知は受けてへん」と説明（GuruFocus）</li>
+          <li><strong>EU</strong>：15日（現地）10時40分〜11時10分、EUの技術委員会（TCMV）でテスラの運転支援を「採決の可能性あり」で審議、日本時間では18時40分〜19時10分（Tesla Mag）</li>
+          <li><strong>各国</strong>：ドイツの交通相は可決を見込むと報道（teslamag）、フランスは賛成を表明済み</li>
+        </ul>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">項目</th><th scope="col">中身</th></tr></thead>
+            <tbody>
+            <tr><td>TSLA終値</td><td>362.57ドル（+3.84%）</td></tr>
+            <tr><td>時価総額</td><td>約1.43兆ドル</td></tr>
+            <tr><td>EU採決</td><td>15日 日本時間18時40分〜</td></tr>
+            <tr><td>オランダ承認後に認めた国</td><td>11カ国（teslamag）</td></tr>
+            </tbody>
+          </table>
+        </div>
+          <h3>なぜ重要？</h3>
+        <ul>
+          <li><strong>自動運転</strong>：EUで通れば、日本を含む他の市場の議論にも弾みがつく</li>
+          <li><strong>中国</strong>：最大級の市場で正式に始まれば、ソフト収入の柱になる</li>
+        </ul>
+          <h3>投資の視点（分析）</h3>
+        <ul>
+          <li><strong>EU採決</strong>：可決なら株の追い風、見送りや否決なら反落もありうる <span class="pill conf-mid">🟡</span></li>
+          <li><strong>中国FSD</strong>：まだ正式発表ちゃうから、期待先行には注意 <span class="pill conf-low">🔴</span></li>
+        </ul>
+        <h3>🔗 出典</h3>
+        <ul class="sources">
+          <li><a class="source" href="https://www.gurufocus.com/news/9254344/tesla-tsla-stock-rises-as-fsd-supervised-listed-for-china-subscriptions" target="_blank" rel="noopener noreferrer"><span class="source-ico" aria-hidden="true">🔗</span><span><span class="source-title" lang="en">Tesla (TSLA) Stock Rises as FSD Supervised Listed for China Subscriptions</span><span class="source-meta">GuruFocus</span><span class="sr-only">（新しいタブで開く）</span></span></a></li>
+          <li><a class="source" href="https://www.tesla-mag.com/en/tesla-fsd-eu-vote-december-15-tcmv/" target="_blank" rel="noopener noreferrer"><span class="source-ico" aria-hidden="true">🔗</span><span><span class="source-title" lang="en">Tesla FSD EU vote on December 15</span><span class="source-meta">Tesla Mag</span><span class="sr-only">（新しいタブで開く）</span></span></a></li>
+        </ul>
+        </article>
+        <article class="topic" id="t6">
+          <h2>⑥ 🇺🇦 ロシア国防省が年末年始の一時停戦を発表、3つの期間</h2>
+        <ul class="pills">
+          <li><span class="pill">投資 <span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="star-off">☆</span><span class="star-off">☆</span></span></span></li>
+          <li><span class="pill">重要度 <span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="star-off">☆</span></span></span></li>
+          <li><span class="pill conf-high">確度 🟢</span></li>
+        </ul>
+        <figure class="topic-figure"><img src="https://news.ntv.co.jp/gimage/n24/articles/eb2df367e0a3458c957e3abf36f1cb37/b5ed9819aa67c7e7f2962751698c3486db5d982426ae5cd1217697e12a716490.jpg?w=1200" alt="ロシア国防省の一時停戦発表を伝える日テレNEWSの画像" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：日テレNEWS NNN</figcaption></figure>
+          <h3>何が起きたか</h3>
+        <ul>
+          <li><strong>発表</strong>：ロシア国防省が14日、クリスマスと年末年始に全ての戦闘を一時停止すると発表（日テレNEWS）</li>
+          <li><strong>期間</strong>：12月24〜26日、12月31日〜1月2日、1月6〜8日の3回</li>
+          <li><strong>中身</strong>：前線の戦闘に加えて、ウクライナ全土へのミサイルや無人機攻撃も止めるとしてる</li>
+          <li><strong>条件</strong>：ウクライナ側にも応じるよう求めて、破られたら報復すると警告</li>
+          <li><strong>経緯</strong>：トランプ氏が11日にプーチン氏・ゼレンスキー氏と電話会談して、双方が支持してた（住友商事グローバルリサーチ）</li>
+        </ul>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">期間</th><th scope="col">理由</th></tr></thead>
+            <tbody>
+            <tr><td>12月24〜26日</td><td>ウクライナのクリスマス</td></tr>
+            <tr><td>12月31日〜1月2日</td><td>年末年始</td></tr>
+            <tr><td>1月6〜8日</td><td>ロシア正教のクリスマス</td></tr>
+            </tbody>
+          </table>
+        </div>
+          <h3>なぜ重要？</h3>
+        <ul>
+          <li><strong>和平</strong>：短い停戦でも守られたら、本格的な和平交渉の土台になりうる</li>
+          <li><strong>エネルギー</strong>：欧州のガス・電力市場の不安が和らぐ材料</li>
+        </ul>
+          <h3>投資の視点（分析）</h3>
+        <ul>
+          <li><strong>欧州株</strong>：停戦が守られれば欧州の防衛株は利益確定、景気敏感株は追い風になりやすい <span class="pill conf-mid">🟡</span></li>
+          <li><strong>不確実性</strong>：過去にも停戦違反の非難合戦があった、実効性は分からへん <span class="pill conf-mid">🟡</span></li>
+        </ul>
+        <h3>🔗 出典</h3>
+        <ul class="sources">
+          <li><a class="source" href="https://news.ntv.co.jp/category/international/f3af0f70cb9447feb7cf0a2f69d0b82d" target="_blank" rel="noopener noreferrer"><span class="source-ico" aria-hidden="true">🔗</span><span><span class="source-title">ロシア国防省　クリスマスと年末年始の一時停戦を発表</span><span class="source-meta">日テレNEWS NNN</span><span class="sr-only">（新しいタブで開く）</span></span></a></li>
+          <li><a class="source" href="https://www.scgr.co.jp/report/daily/2026121486145/" target="_blank" rel="noopener noreferrer"><span class="source-ico" aria-hidden="true">🔗</span><span><span class="source-title">ロシア/ウクライナ、年末年始の一時停戦で原則合意</span><span class="source-meta">住友商事グローバルリサーチ</span><span class="sr-only">（新しいタブで開く）</span></span></a></li>
+        </ul>
+        </article>
+        <article class="topic" id="t7">
+          <h2>⑦ 🤖 AIエージェント競争が加速、OpenAI「Skydive」とGoogle「Gemini agent」</h2>
+        <ul class="pills">
+          <li><span class="pill">投資 <span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="star-off">☆</span></span></span></li>
+          <li><span class="pill">重要度 <span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="star-off">☆</span><span class="star-off">☆</span></span></span></li>
+          <li><span class="pill conf-high">確度 🟢</span></li>
+        </ul>
+        <figure class="topic-figure"><img src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/skydive-chatgpt-openai.webp?resize=1200,628" alt="ChatGPTのMac版で動くSkydiveのイメージ" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：9to5Mac</figcaption></figure>
+          <h3>何が起きたか</h3>
+        <ul>
+          <li><strong>OpenAI</strong>：14日、Mac版ChatGPTに声や文字でMacを操作させる「Skydive」を発表（9to5Mac）<br>デスクトップの映像をリアルタイムで見ながらクリックや入力をこなす、映像は保存も学習もせえへんと説明</li>
+          <li><strong>対象</strong>：EEA・英国・スイス以外のProユーザーと、世界のBusiness Premiumユーザーに順次提供</li>
+          <li><strong>Google</strong>：同じ14日、無料の「Gemini agent」を米国・カナダ・豪州・韓国で開始（Google公式ブログ）<br>GmailやカレンダーとつないでAIが先回りで急ぎのメールや予定を知らせ、お店への電話確認までこなす（TechCrunch）</li>
+          <li><strong>Xでも</strong>：「Skydive」が日本のトレンドに入った（約1.2万件）</li>
+        </ul>
+          <h3>なぜ重要？</h3>
+        <ul>
+          <li><strong>使い方の変化</strong>：AIが「答える」から「代わりに操作する」段階に入ってきた</li>
+          <li><strong>競争</strong>：OpenAI、Google、Metaなどが同じ「AI秘書」の座を取り合ってる</li>
+        </ul>
+          <h3>投資の視点（分析）</h3>
+        <ul>
+          <li><strong>勝ち筋</strong>：メールやカレンダーを握るGoogleは、無料提供で利用者を囲い込みやすい <span class="pill conf-mid">🟡</span></li>
+          <li><strong>日本</strong>：Gemini agentの日本での提供時期は発表されてへん <span class="pill conf-high">🟢</span></li>
+        </ul>
+        <h3>🔗 出典</h3>
+        <ul class="sources">
+          <li><a class="source" href="https://9to5mac.com/2026/12/14/openai-launches-skydive-a-new-way-to-control-your-mac-by-voice-with-chatgpt/" target="_blank" rel="noopener noreferrer"><span class="source-ico" aria-hidden="true">🔗</span><span><span class="source-title" lang="en">OpenAI launches Skydive</span><span class="source-meta">9to5Mac</span><span class="sr-only">（新しいタブで開く）</span></span></a></li>
+          <li><a class="source" href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/" target="_blank" rel="noopener noreferrer"><span class="source-ico" aria-hidden="true">🔗</span><span><span class="source-title" lang="en">Meet the new Gemini agent</span><span class="source-meta">Google公式ブログ</span><span class="sr-only">（新しいタブで開く）</span></span></a></li>
+        </ul>
+        </article>
+        <article class="topic" id="t8">
+          <h2>⑧ 🇻🇳 米ベトナム貿易協定に署名、ボーイングは2兆円超の商談</h2>
+        <ul class="pills">
+          <li><span class="pill">投資 <span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="star-off">☆</span><span class="star-off">☆</span></span></span></li>
+          <li><span class="pill">重要度 <span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="star-off">☆</span><span class="star-off">☆</span></span></span></li>
+          <li><span class="pill conf-high">確度 🟢</span></li>
+        </ul>
+        <figure class="topic-figure"><img src="https://s.yimg.com/lo/mysterio/api/ef486587ad83eb3eb789cc6dd3329fca3322ad79018bf8db2c123e65190fd6f5/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fafp.com%2Fed56e5eddf8b70b47be4e20b14836e22.jpg_up.jpg" alt="貿易協定の署名式で握手するトランプ大統領とトー・ラム書記長" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：Yahoo News（AFP）</figcaption></figure>
+          <h3>何が起きたか</h3>
+        <ul>
+          <li><strong>前回の続き</strong>：昨夜「G20で署名へ」と書いた米越の貿易協定が14日に署名された</li>
+          <li><strong>中身</strong>：ベトナムは米国からの工業品・農産品のほぼすべての関税をなくす、米国の安全・排ガス基準の車もそのまま受け入れる（ホワイトハウス）</li>
+          <li><strong>商談</strong>：総額190億ドル（約3兆円）超、うちボーイング777-9最大20機で132億ドル（約2兆1,400億円）</li>
+          <li><strong>その他</strong>：原子力の安全協力の覚書、Metaもベトナム政府と覚書を結んだ</li>
+        </ul>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">案件</th><th scope="col">金額</th></tr></thead>
+            <tbody>
+            <tr><td>ボーイング777-9（サン・フーコック航空）</td><td>132億ドル</td></tr>
+            <tr><td>737MAX向けエンジン（CFM）</td><td>21億ドル</td></tr>
+            <tr><td>737-8の追加リース</td><td>33億ドル</td></tr>
+            <tr><td>エンジン整備（P&amp;W）</td><td>約5億ドル</td></tr>
+            </tbody>
+          </table>
+        </div>
+          <h3>なぜ重要？</h3>
+        <ul>
+          <li><strong>供給網</strong>：中国の代わりの生産拠点としてのベトナムの立ち位置が固まる</li>
+          <li><strong>G20</strong>：トランプ氏は通商の「成果」を並べて存在感を示してる</li>
+        </ul>
+          <h3>投資の視点（分析）</h3>
+        <ul>
+          <li><strong>ボーイング</strong>：大型受注は追い風、ただ14日の株は5%超安（Investopedia）で別の材料に押された <span class="pill conf-mid">🟡</span></li>
+          <li><strong>次</strong>：インドとの合意も「かなり近い」とトランプ氏、続報待ち <span class="pill conf-mid">🟡</span></li>
+        </ul>
+        <h3>🔗 出典</h3>
+        <ul class="sources">
+          <li><a class="source" href="https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-bolsters-united-states-economic-relationship-with-vietnam-in-historic-trade-deal-strengthening-american-workers/" target="_blank" rel="noopener noreferrer"><span class="source-ico" aria-hidden="true">🔗</span><span><span class="source-title" lang="en">Fact Sheet: U.S.-Vietnam Trade Deal</span><span class="source-meta">ホワイトハウス</span><span class="sr-only">（新しいタブで開く）</span></span></a></li>
+          <li><a class="source" href="https://www.yahoo.com/news/politics/articles/trump-signs-trade-agreement-vietnam-212619982.html" target="_blank" rel="noopener noreferrer"><span class="source-ico" aria-hidden="true">🔗</span><span><span class="source-title" lang="en">Trump signs trade agreement with Vietnam</span><span class="source-meta">Yahoo News／AFP</span><span class="sr-only">（新しいタブで開く）</span></span></a></li>
+        </ul>
+        </article>
+        <article class="topic" id="t9">
+          <h2>⑨ 🚀 スターシップ16号機、20日打ち上げをSpaceXが公式発表</h2>
+        <ul class="pills">
+          <li><span class="pill">投資 <span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="star-off">☆</span></span></span></li>
+          <li><span class="pill">重要度 <span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="star-off">☆</span><span class="star-off">☆</span></span></span></li>
+          <li><span class="pill conf-high">確度 🟢</span></li>
+        </ul>
+        <figure class="topic-figure"><img src="https://cdn.arstechnica.net/wp-content/uploads/2026/11/GettyImages-2305018954-1024x648.jpg" alt="スターシップ15号機でブースターが着陸を試みる様子" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：Ars Technica（Getty Images）</figcaption></figure>
+          <h3>何が起きたか</h3>
+        <ul>
+          <li><strong>前回の続き</strong>：昨夜の⑩で「20日目標と報道」と書いた話を、SpaceXが14日に公式発表した（Ars Technica）</li>
+          <li><strong>日程</strong>：早ければ米国時間20日（日）、規制当局の承認待ち</li>
+          <li><strong>積み荷</strong>：スターリンクV3衛星24基、前の2回より2基少ない</li>
+          <li><strong>改良</strong>：前回はブースターの燃料不足で回収できへんかった、今回はエンジン停止を1秒早めて燃料を残す</li>
+          <li><strong>ひと言</strong>：33基のエンジンは全開で毎秒25トンの推進剤を使うから、1秒でも大きい</li>
+        </ul>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">項目</th><th scope="col">15号機</th><th scope="col">16号機</th></tr></thead>
+            <tbody>
+            <tr><td>日程</td><td>11月13日</td><td>20日予定</td></tr>
+            <tr><td>V3衛星</td><td>26基</td><td>24基</td></tr>
+            <tr><td>エンジン停止（MECO）</td><td>2分19秒</td><td>2分18秒</td></tr>
+            <tr><td>ブースター回収</td><td>失敗（海上へ）</td><td>タワー回収を狙う</td></tr>
+            </tbody>
+          </table>
+        </div>
+          <h3>なぜ重要？</h3>
+        <ul>
+          <li><strong>コスト</strong>：ブースターを毎回回収できたら、打ち上げ費用がグッと下がる</li>
+          <li><strong>通信</strong>：V3衛星が増えるほど、スターリンクの速度と容量が上がる</li>
+        </ul>
+          <h3>投資の視点（分析）</h3>
+        <ul>
+          <li><strong>SpaceX株（SPCX）</strong>：14日は+1.5%の146.95ドル（約2万3,800円）、打ち上げ成功なら材料になりやすい <span class="pill conf-mid">🟡</span></li>
+          <li><strong>リスク</strong>：日程は延びることが多い、承認次第や <span class="pill conf-mid">🟡</span></li>
+        </ul>
+        <h3>🔗 出典</h3>
+        <ul class="sources">
+          <li><a class="source" href="https://arstechnica.com/space/2026/12/spacex-sets-next-starship-flight-for-sunday-with-tweaks-to-catch-booster/" target="_blank" rel="noopener noreferrer"><span class="source-ico" aria-hidden="true">🔗</span><span><span class="source-title" lang="en">SpaceX's next Starship flight will shut main engines down 1 second earlier</span><span class="source-meta">Ars Technica</span><span class="sr-only">（新しいタブで開く）</span></span></a></li>
+        </ul>
+        </article>
+        <article class="topic" id="t10">
+          <h2>⑩ 💱 ドル円は162円手前、トランプ氏はG20でFRBを批判</h2>
+        <ul class="pills">
+          <li><span class="pill">投資 <span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="star-off">☆</span></span></span></li>
+          <li><span class="pill">重要度 <span class="nowrap"><span class="stars">★</span><span class="stars">★</span><span class="stars">★</span><span class="star-off">☆</span><span class="star-off">☆</span></span></span></li>
+          <li><span class="pill conf-high">確度 🟢</span></li>
+        </ul>
+          <h3>何が起きたか</h3>
+        <ul>
+          <li><strong>為替</strong>：NY市場でドル円は日米の金利差が広がるとの見方から一時161円98銭まで上がり、161円87銭で高止まり（フィスコ／47NEWS）</li>
+          <li><strong>警戒</strong>：162円手前では政府・日銀の円安是正の介入への警戒で伸び悩んだ</li>
+          <li><strong>FRB</strong>：トランプ氏はG20の場で、FRBの金融政策が米国の成長を阻んでると改めて批判（ロイター）</li>
+          <li><strong>米金利</strong>：米10年債利回りは4.86%で前週末の4.90%から低下、市場はFRBの追加利上げの可能性を意識してる（Investopedia）</li>
+        </ul>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">指標</th><th scope="col">値</th></tr></thead>
+            <tbody>
+            <tr><td>ドル円（NY）</td><td>161円87銭</td></tr>
+            <tr><td>一時の高値</td><td>161円98銭</td></tr>
+            <tr><td>米10年債利回り</td><td>4.86%（前週末4.90%）</td></tr>
+            <tr><td>日銀会合</td><td>18日（金）</td></tr>
+            </tbody>
+          </table>
+        </div>
+          <h3>なぜ重要？</h3>
+        <ul>
+          <li><strong>家計</strong>：円安は輸入品やガソリン代の値上がりにつながる</li>
+          <li><strong>日銀</strong>：18日の利上げ判断で円安が止まるかが注目</li>
+        </ul>
+          <h3>投資の視点（分析）</h3>
+        <ul>
+          <li><strong>為替</strong>：162円を超えると介入警戒が一段と強まりそう <span class="pill conf-mid">🟡</span></li>
+          <li><strong>日銀</strong>：昨日の短観が強かったから、利上げ観測は続きそう <span class="pill conf-mid">🟡</span></li>
+        </ul>
+        <h3>🔗 出典</h3>
+        <ul class="sources">
+          <li><a class="source" href="https://www.47news.jp/15379121.html" target="_blank" rel="noopener noreferrer"><span class="source-ico" aria-hidden="true">🔗</span><span><span class="source-title">NY外為：ドル・円162円手前でもみ合い、日米金利差拡大観測</span><span class="source-meta">47NEWS</span><span class="sr-only">（新しいタブで開く）</span></span></a></li>
+          <li><a class="source" href="https://www.reuters.com/jp/economy/federal-reserve-board/PHXHFKJNYBPYFHC523AEDIRSQM-2026-12-14/" target="_blank" rel="noopener noreferrer"><span class="source-ico" aria-hidden="true">🔗</span><span><span class="source-title">トランプ氏、ＦＲＢが米経済成長阻害と非難</span><span class="source-meta">ロイター</span><span class="sr-only">（新しいタブで開く）</span></span></a></li>
+        </ul>
+        </article>
+        <section id="sector">
+          <h2>注目セクター別ダイジェスト</h2>
+          <h3>AI／Apple／NVIDIA／Tesla／Amazon</h3>
+        <ul>
+          <li><strong>NVIDIA</strong>：BofAの目標株価下げ（①）に加えて、AI検索のPerplexityが評価額350億ドル（約5兆6,700億円）で資金調達、NVIDIAも大きく出資とCEOが明かした（TechCrunch） <span class="pill conf-high">🟢</span></li>
+        </ul>
+        <figure class="topic-figure"><img src="https://techcrunch.com/wp-content/uploads/2025/01/GettyImages-2181313521.jpg?w=1024" alt="Perplexityのアラビンド・スリニバスCEO" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：TechCrunch（Bloomberg／Getty Images）</figcaption></figure>
+        <ul>
+          <li><strong>Apple</strong>：14日は1.77%安の332.67ドル（約5万3,800円）、下げの個別の材料は確認できてへん <span class="pill conf-high">🟢</span></li>
+          <li><strong>Amazon</strong>：+0.35%の253.28ドルで小じっかり <span class="pill conf-high">🟢</span></li>
+          <li><strong>Meta</strong>：4.03%安、Microsoftも2.66%安、個別の理由は確認できてへん <span class="pill conf-high">🟢</span></li>
+          <li><strong>アンソロピック（ANT）</strong>：上場後の沈黙期間が明けて、少なくとも9社が買い推奨で調査開始、モルガン・スタンレーは目標175ドル（Motley Fool） <span class="pill conf-high">🟢</span></li>
+          <li><strong>Tesla</strong>：⑤を参照</li>
+        </ul>
+        <h3>🔗 出典</h3>
+        <ul class="sources">
+          <li><a class="source" href="https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/" target="_blank" rel="noopener noreferrer"><span class="source-ico" aria-hidden="true">🔗</span><span><span class="source-title" lang="en">Perplexity raises at $35 billion valuation with participation from Nvidia</span><span class="source-meta">TechCrunch</span><span class="sr-only">（新しいタブで開く）</span></span></a></li>
+          <li><a class="source" href="https://www.fool.com/investing/2026/12/14/why-anthropic-stock-is-up-again/" target="_blank" rel="noopener noreferrer"><span class="source-ico" aria-hidden="true">🔗</span><span><span class="source-title" lang="en">Why Anthropic Stock Is Up Again</span><span class="source-meta">Motley Fool</span><span class="sr-only">（新しいタブで開く）</span></span></a></li>
+        </ul>
+          <h3>半導体・ロボ・宇宙・EV</h3>
+        <ul>
+          <li><strong>半導体</strong>：インテル-5.1%、AMD-2.8%、マイクロン-2.3%と全面安（TechFlow／Yahoo Finance集計） <span class="pill conf-high">🟢</span></li>
+          <li><strong>宇宙</strong>：スターシップは⑨、SpaceX株は+1.5% <span class="pill conf-high">🟢</span></li>
+          <li><strong>電力</strong>：米国の電力株指数が+0.8%で、下げ相場の中で買われた（Investopedia） <span class="pill conf-high">🟢</span></li>
+          <li><strong>データセンター</strong>：オラクルのテキサス州アビリーンのギガワット級拠点が前倒し完成（④） <span class="pill conf-high">🟢</span></li>
+          <li><strong>沖縄</strong>：辺野古の大浦湾で、防衛省が約半年ぶりに軟弱地盤の改良工事を再開してたと沖縄タイムスが報道 <span class="pill conf-mid">🟡</span></li>
+        </ul>
+        <figure class="topic-figure"><img src="https://oki.ismcdn.jp/mwimgs/a/b/1200wm/img_ab6f79b6f5d5bcf015c8ca98fed834ab681251.jpg" alt="辺野古・大浦湾の工事を伝える沖縄タイムスの写真" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：沖縄タイムス</figcaption></figure>
+        <h3>🔗 出典</h3>
+        <ul class="sources">
+          <li><a class="source" href="https://www.techflowpost.com/en-US/newsletter/149752/us-stocks-close-20261214-nasdaq-down-1-18" target="_blank" rel="noopener noreferrer"><span class="source-ico" aria-hidden="true">🔗</span><span><span class="source-title" lang="en">US stocks close: Nasdaq down 1.18%, Intel off 5.1%</span><span class="source-meta">TechFlow</span><span class="sr-only">（新しいタブで開く）</span></span></a></li>
+          <li><a class="source" href="https://www.okinawatimes.co.jp/articles/-/1988447" target="_blank" rel="noopener noreferrer"><span class="source-ico" aria-hidden="true">🔗</span><span><span class="source-title">軟弱地盤改良工事を再開　辺野古大浦湾</span><span class="source-meta">沖縄タイムス</span><span class="sr-only">（新しいタブで開く）</span></span></a></li>
+        </ul>
+        </section>
+        <section id="disaster">
+          <h2>災害・気象情報</h2>
+        <div class="table-scroll mid">
+          <table>
+            <thead><tr><th scope="col">項目</th><th scope="col">状況</th><th scope="col">確度</th></tr></thead>
+            <tbody>
+            <tr><td>沖縄</td><td>15〜16日は寒気の影響でおおむね曇り、所により雨、那覇は最高23℃・最低20℃、北の風がはじめ強く波は4メートルのちうねりを伴って3メートル（沖縄タイムス・Yahoo!天気）</td><td><span class="pill conf-high">🟢</span></td></tr>
+            <tr><td>大阪</td><td>15日は曇りのち晴れ、最高13℃・最低9℃、降水確率10%（Yahoo!天気）</td><td><span class="pill conf-high">🟢</span></td></tr>
+            <tr><td>地震</td><td>15日朝までに大きな揺れは確認できてへん、14日10時22分ごろ日向灘でM3.9・最大震度1（TBS）</td><td><span class="pill conf-mid">🟡</span></td></tr>
+            <tr><td>海自の無人機</td><td>13日夜、高知県宿毛市沖で着艦訓練中の無人偵察機V-BATが海に落ちて沈没、周辺の被害はなし（急上昇ウィジェット経由の時事報道）</td><td><span class="pill conf-mid">🟡</span></td></tr>
+            <tr><td>海外</td><td>インドで炭鉱爆発、約50人閉じ込めの可能性で2人死亡（時事、詳細は続報待ち）</td><td><span class="pill conf-mid">🟡</span></td></tr>
+            <tr><td>台風・火山・ダム貯水率</td><td>今回は目立った情報を確認できてへん</td><td><span class="pill conf-mid">🟡</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>🔗 出典</h3>
+        <ul class="sources">
+          <li><a class="source" href="https://news.infoseek.co.jp/article/okinawatimes_1505308265480225494/" target="_blank" rel="noopener noreferrer"><span class="source-ico" aria-hidden="true">🔗</span><span><span class="source-title">【沖縄の天気】12月15日から16日</span><span class="source-meta">沖縄タイムス／Infoseek</span><span class="sr-only">（新しいタブで開く）</span></span></a></li>
+          <li><a class="source" href="https://weather.yahoo.co.jp/weather/jp/27/6200.html" target="_blank" rel="noopener noreferrer"><span class="source-ico" aria-hidden="true">🔗</span><span><span class="source-title">大阪の天気</span><span class="source-meta">Yahoo!天気・災害</span><span class="sr-only">（新しいタブで開く）</span></span></a></li>
+          <li><a class="source" href="https://newsdig.tbs.co.jp/articles/-/3154196" target="_blank" rel="noopener noreferrer"><span class="source-ico" aria-hidden="true">🔗</span><span><span class="source-title">日向灘で最大震度1の地震</span><span class="source-meta">TBS NEWS DIG</span><span class="sr-only">（新しいタブで開く）</span></span></a></li>
+        </ul>
+        </section>
+        <section id="market">
+          <h2>株式市場・マーケット</h2>
+        <ul class="notes">
+          <li><strong>朝の時点</strong>：米国株は14日（月）終値、日本株は14日終値と夜間先物</li>
+          <li><strong>円換算</strong>：1ドル＝161.87円（NY市場、フィスコ）で計算</li>
+        </ul>
+          <h3>主要指数</h3>
+        <div class="table-scroll mid">
+          <table>
+            <thead><tr><th scope="col">指標</th><th scope="col">最新値</th><th scope="col">前日比・メモ</th></tr></thead>
+            <tbody>
+            <tr><td>NYダウ（14日終値）</td><td>48,499.55</td><td>-494.33（-1.01%）、4日続落</td></tr>
+            <tr><td>S&amp;P500（14日終値）</td><td>6,984.58</td><td>-81.59（-1.15%）</td></tr>
+            <tr><td>ナスダック総合（14日終値）</td><td>23,308.75</td><td>-279.21（-1.18%）</td></tr>
+            <tr><td>ラッセル2000（14日終値）</td><td>2,620.58</td><td>-0.97%</td></tr>
+            <tr><td>日経平均（14日終値）</td><td>58,683.56円</td><td>+1,118.95円（昨夜の値）</td></tr>
+            <tr><td>日経平均先物（夜間終値）</td><td>58,220円</td><td>-720円</td></tr>
+            <tr><td>ドル円（NY）</td><td>161.87円</td><td>一時161.98円</td></tr>
+            <tr><td>WTI原油（14日清算値）</td><td>77.52ドル（約1万2,500円）</td><td>+0.32ドル</td></tr>
+            <tr><td>ブレント原油（14日清算値）</td><td>84.78ドル（約1万3,700円）</td><td>+0.01ドル</td></tr>
+            <tr><td>金先物</td><td>3,685ドル前後（約59万6,000円）</td><td>-1.5%</td></tr>
+            <tr><td>ビットコイン（14日夕方・米国時間）</td><td>約4万6,300ドル（約749万円）</td><td>今月に入って約4分の1下落（Investopedia）</td></tr>
+            </tbody>
+          </table>
+        </div>
+          <h3>注目個別株（14日終値）</h3>
+        <div class="table-scroll mid">
+          <table>
+            <thead><tr><th scope="col">銘柄</th><th scope="col">株価</th><th scope="col">前日比</th></tr></thead>
+            <tbody>
+            <tr><td>NVIDIA（NVDA）</td><td>123.62ドル（約2万円）</td><td>-3.07%</td></tr>
+            <tr><td>Tesla（TSLA）</td><td>362.57ドル（約5万8,700円）</td><td>+3.84%</td></tr>
+            <tr><td>Apple（AAPL）</td><td>332.67ドル（約5万3,800円）</td><td>-1.77%</td></tr>
+            <tr><td>Amazon（AMZN）</td><td>253.28ドル（約4万1,000円）</td><td>+0.35%</td></tr>
+            <tr><td>マイクロソフト（MSFT）</td><td>428.19ドル（約6万9,300円）</td><td>-2.66%</td></tr>
+            <tr><td>Meta（META）</td><td>659.14ドル（約10万6,700円）</td><td>-4.03%</td></tr>
+            <tr><td>Alphabet（GOOGL）</td><td>266.59ドル（約4万3,200円）</td><td>-0.84%</td></tr>
+            <tr><td>SpaceX（SPCX）</td><td>146.95ドル（約2万3,800円）</td><td>+1.51%</td></tr>
+            <tr><td>アンソロピック（ANT）</td><td>123.21ドル（約1万9,900円）</td><td>+1.29%</td></tr>
+            <tr><td>オラクル（ORCL）</td><td>98.60ドル（約1万6,000円）</td><td>+1.46%（時間外は100ドル台）</td></tr>
+            <tr><td>インテル（INTC）</td><td>51.86ドル（約8,400円）</td><td>-5.11%</td></tr>
+            </tbody>
+          </table>
+        </div>
+          <h3>注目ポイント</h3>
+        <ul class="notes">
+          <li><strong>けさの東京</strong>：夜間先物は現物終値より約460円低く、下げて始まりそう、半導体株に注目 <span class="pill conf-mid">🟡</span></li>
+          <li><strong>今夜</strong>：EUのテスラ運転支援採決（⑤）、G20閉幕と米中首脳会談（②） <span class="pill conf-high">🟢</span></li>
+          <li><strong>今週</strong>：17日にECB・英中銀、18日に全国消費者物価と日銀会合 <span class="pill conf-high">🟢</span></li>
+          <li><strong>数値の出所</strong>：米国株はStock Analysis・MetaCap、先物は株探、ドル円はフィスコ、原油はNewsquawk、金とビットコインはInvestopedia</li>
+        </ul>
+        <h3>🔗 出典</h3>
+        <ul class="sources">
+          <li><a class="source" href="https://metacap.si/markets/" target="_blank" rel="noopener noreferrer"><span class="source-ico" aria-hidden="true">🔗</span><span><span class="source-title" lang="en">Stock Market Today</span><span class="source-meta">MetaCap</span><span class="sr-only">（新しいタブで開く）</span></span></a></li>
+          <li><a class="source" href="https://stockanalysis.com/stocks/nvda/" target="_blank" rel="noopener noreferrer"><span class="source-ico" aria-hidden="true">🔗</span><span><span class="source-title" lang="en">NVIDIA (NVDA)</span><span class="source-meta">Stock Analysis</span><span class="sr-only">（新しいタブで開く）</span></span></a></li>
+          <li><a class="source" href="https://www.newsquawk.com/headlines/crude-wrap-wti-f7-settles-usd-032-higher-at-7752bbl" target="_blank" rel="noopener noreferrer"><span class="source-ico" aria-hidden="true">🔗</span><span><span class="source-title" lang="en">CRUDE WRAP</span><span class="source-meta">Newsquawk</span><span class="sr-only">（新しいタブで開く）</span></span></a></li>
+        </ul>
+        </section>
+        <section id="future">
+          <h2>5〜10年後に効く技術</h2>
+        <ul>
+          <li><strong>画面を「見て操作する」AI</strong>：Skydiveはデスクトップの映像をリアルタイムで見ながらMacを動かす（⑦） <span class="pill conf-high">🟢</span><br>いずれはパソコンやスマホの操作の多くを声で任せる時代になる可能性 <span class="pill conf-mid">🟡</span></li>
+          <li><strong>ギガワット級AIデータセンターと電力</strong>：オラクルは1拠点でギガワット級を前倒し完成（④） <span class="pill conf-high">🟢</span><br>原発1基分に近い電力を食う施設が増えて、発電・送電・蓄電への投資が長く続きそう <span class="pill conf-mid">🟡</span></li>
+        </ul>
+        <ul class="notes">
+          <li><strong>注意</strong>：どっちも長期の見方で、実現の時期やペースは分からへん</li>
+        </ul>
+        <h3>🔗 出典</h3>
+        <ul class="sources">
+          <li><a class="source" href="https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac" target="_blank" rel="noopener noreferrer"><span class="source-ico" aria-hidden="true">🔗</span><span><span class="source-title" lang="en">Using Skydive on your Mac</span><span class="source-meta">OpenAI Help Center</span><span class="sr-only">（新しいタブで開く）</span></span></a></li>
+          <li><a class="source" href="https://stockanalysis.com/news/orcl-q2-fy2027-earnings-beat/" target="_blank" rel="noopener noreferrer"><span class="source-ico" aria-hidden="true">🔗</span><span><span class="source-title" lang="en">Oracle revenue grows 38%</span><span class="source-meta">Stock Analysis</span><span class="sr-only">（新しいタブで開く）</span></span></a></li>
+        </ul>
+        </section>
+        <section id="fun">
+          <h2>一番おもろいニュース＆まとめ</h2>
+          <h3>🌀 一番おもろいニュース：2026年「今年の漢字」は「嵐」</h3>
+        <figure class="topic-figure"><img src="https://imgopt.asahi.com/ogp/AS20261214002528_comm.jpg" alt="清水寺で今年の漢字「嵐」を揮毫する森清範貫主" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：朝日新聞</figcaption></figure>
+        <ul>
+          <li><strong>何が</strong>：日本漢字能力検定協会が14日、京都・清水寺で2026年の「今年の漢字」を「嵐」と発表（朝日新聞）</li>
+          <li><strong>理由</strong>：アイドルグループ「嵐」の活動終了、各地の豪雨や台風、「値上げの嵐」</li>
+          <li><strong>順位</strong>：2位は「高」、3位は「雨」</li>
+          <li><strong>過去</strong>：昨年は「熊」、一昨年は「金」</li>
+          <li><strong>僕の見方</strong>：アイドル、天気、物価と、1字で3つの意味を背負ったのがおもろい <span class="pill conf-mid">🟡</span></li>
+        </ul>
+        <h3>🔗 出典</h3>
+        <ul class="sources">
+          <li><a class="source" href="https://www.asahi.com/articles/ASVDC358HVDCPLZB00VM.html" target="_blank" rel="noopener noreferrer"><span class="source-ico" aria-hidden="true">🔗</span><span><span class="source-title">「今年の漢字」は「嵐」に決定</span><span class="source-meta">朝日新聞</span><span class="sr-only">（新しいタブで開く）</span></span></a></li>
+        </ul>
+          <h3>まとめ（Key takeaways）</h3>
+        <ul>
+          <li><strong>株</strong>：AI・半導体売りでNYダウは4日続落、けさの日本株も下げスタートの見込み</li>
+          <li><strong>外交</strong>：G20で米中が関税で応酬、本番は15日（現地）の首脳会談</li>
+          <li><strong>テスラ</strong>：AI株安に逆行して上昇、今夜のEU採決が次のヤマ場</li>
+        </ul>
+        </section>
+        <section id="trends">
+          <h2>🔥 話題・急上昇</h2>
+          <h3>X（日本）のトレンド（15日7時台）</h3>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">ワード</th><th scope="col">投稿数</th><th scope="col">なぜ話題？</th><th scope="col">確度</th></tr></thead>
+            <tbody>
+            <tr><td>吉田さん</td><td>約3万8,300件</td><td>理由は確認できてへん</td><td>🔴</td></tr>
+            <tr><td>格闘技イベント</td><td>約3万3,100件</td><td>陸自3尉が私的「訓練」で亡くなった件で、第一報が「格闘技イベント参加後」やったと防衛相が説明した話の続き（昨夜の⑧）</td><td>🟢</td></tr>
+            <tr><td>#吉田仁人は27歳</td><td>約1万6,200件</td><td>誕生日を祝う投稿とみられる、本人の公式発表は確認できてへん</td><td>🟡</td></tr>
+            <tr><td>Skydive</td><td>約1万2,200件</td><td>OpenAIがMac操作のAI「Skydive」を発表（⑦）</td><td>🟢</td></tr>
+            <tr><td>ソランケ／クドゥス</td><td>件数不明</td><td>プレミアリーグのハル対トッテナム戦が日本時間15日にあって、その関連とみられる（急上昇ウィジェット）</td><td>🟡</td></tr>
+            <tr><td>ウィットリー</td><td>件数不明</td><td>ソフトバンクが巨人を自由契約になったウィットリー投手の獲得に動いてると報道（急上昇ウィジェット）</td><td>🟡</td></tr>
+            <tr><td>年賀郵便特別扱い開始日</td><td>約4,400件</td><td>きょう12月15日にちなんだ投稿とみられる</td><td>🟡</td></tr>
+            </tbody>
+          </table>
+        </div>
+          <h3>Googleトレンド（日本）急上昇（15日7時10分時点の急上昇ウィジェット集計）</h3>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">ワード</th><th scope="col">なぜ話題？</th><th scope="col">確度</th></tr></thead>
+            <tbody>
+            <tr><td>静岡・磐田市で住宅火災</td><td>15日朝5時ごろ磐田市の住宅で火災、男性がけが（命に別条なし）と報道</td><td>🟡</td></tr>
+            <tr><td>ウクライナも一時停戦に合意</td><td>⑥の年末年始の一時停戦</td><td>🟢</td></tr>
+            <tr><td>3尉死亡の私的訓練</td><td>陸自の私的「訓練」での死亡、特別防衛監察へ（昨夜の⑧の続き）</td><td>🟢</td></tr>
+            <tr><td>中野彰子</td><td>滝川クリステルさんについてのデマ投稿を削除して謝罪した件の続き、とまとめサイト</td><td>🟡</td></tr>
+            <tr><td>マック 鬼滅 コラボ</td><td>マクドナルドと「鬼滅の刃」のコラボフィギュア、17日14時から公式アプリで抽選応募、とまとめサイト</td><td>🟡</td></tr>
+            <tr><td>加藤あい</td><td>NHK特集ドラマ「アンダークラス」で約10年ぶりのドラマ出演と発表、とまとめサイト</td><td>🟡</td></tr>
+            <tr><td>消費税減税 給付金</td><td>昨夜の①、消費減税法の成立と就業者向け支援金</td><td>🟢</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>🔗 出典</h3>
+        <ul class="sources">
+          <li><a class="source" href="https://www.trendwidget.app/jp/trending" target="_blank" rel="noopener noreferrer"><span class="source-ico" aria-hidden="true">🔗</span><span><span class="source-title">今の急上昇ワードランキング</span><span class="source-meta">急上昇ウィジェット</span><span class="sr-only">（新しいタブで開く）</span></span></a></li>
+          <li><a class="source" href="https://9to5mac.com/2026/12/14/openai-launches-skydive-a-new-way-to-control-your-mac-by-voice-with-chatgpt/" target="_blank" rel="noopener noreferrer"><span class="source-ico" aria-hidden="true">🔗</span><span><span class="source-title" lang="en">OpenAI launches Skydive</span><span class="source-meta">9to5Mac</span><span class="sr-only">（新しいタブで開く）</span></span></a></li>
+        </ul>
+        </section>
+
+      <!-- EDITION-END -->
+      </article>
+      <footer class="site-footer">
+        <p><a href="../index.html">最新号</a> · <a href="../archive.html">バックナンバー</a></p>
+      </footer>
+    </main>
+    <button type="button" class="to-top" id="to-top" aria-hidden="true" tabindex="-1">↑ トップへ</button>
+    <script src="../assets/app.js"></script>
+  </body>
+</html>
