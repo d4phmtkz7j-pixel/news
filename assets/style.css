@@ -470,6 +470,40 @@ section[id],
   margin: 0;
 }
 
+/* Topic titles open the primary source. Keep heading color and weight. */
+.topic h2 a,
+.edition > section > h2 a,
+#fun h3 a {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.18em;
+}
+
+.topic h2 a::after,
+.edition > section > h2 a::after,
+#fun h3 a::after {
+  content: "↗";
+  display: inline-block;
+  margin-left: 0.22em;
+  font-size: 0.68em;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  color: var(--muted);
+  vertical-align: 0.18em;
+}
+
+@media (hover: hover) {
+  .topic h2 a:hover,
+  .edition > section > h2 a:hover,
+  #fun h3 a:hover {
+    color: inherit;
+    text-decoration-thickness: 0.1em;
+  }
+}
+
 h3 {
   font-size: 1.02rem;
   margin: 1.15rem 0 0.35rem;
@@ -785,4 +819,8 @@ tr:last-child td { border-bottom: none; }
   .archive-card { box-shadow: none; break-inside: avoid; }
 
   a { color: #000; }
+
+  .topic h2 a::after,
+  .edition > section > h2 a::after,
+  #fun h3 a::after { color: #000; }
 }
