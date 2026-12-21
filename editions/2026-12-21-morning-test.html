@@ -121,6 +121,60 @@
           white-space: normal;
         }
       }
+
+      .fx-note {
+        margin: 0.55rem 0 0.2rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+        line-height: 1.55;
+      }
+
+      .chart-block {
+        margin: 0.85rem 0 1rem;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .chart-svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-width: 100%;
+      }
+
+      @media (min-width: 640px) {
+        .chart-svg {
+          max-width: 420px;
+        }
+      }
+
+      .chart-caption {
+        margin: 0.35rem 0 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+        line-height: 1.5;
+      }
+
+      .chart-grid { stroke: var(--line); stroke-width: 1; }
+      .chart-line { stroke: var(--accent); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+      .chart-dot { fill: var(--accent); }
+      .chart-bar { fill: var(--accent); }
+      .chart-bar-alt { fill: var(--star); }
+      .chart-ok { fill: var(--green-fg); }
+      .chart-fail { fill: var(--accent); }
+      .chart-scrub { fill: var(--star); }
+      .chart-axis, .chart-label, .chart-value, .chart-end, .chart-flight {
+        fill: var(--ink);
+        font-family: inherit;
+      }
+      .chart-axis { font-size: 10px; fill: var(--muted); }
+      .chart-label { font-size: 11px; }
+      .chart-value, .chart-end { font-size: 11px; font-weight: 700; }
+      .chart-flight { font-size: 9px; fill: #fffdf8; font-weight: 700; }
+      html[data-theme="dark"] .chart-flight { fill: #1c1915; }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme="light"]) .chart-flight { fill: #1c1915; }
+      }
     </style>
   </head>
   <body>
@@ -147,6 +201,7 @@
         <h1 class="page-title">🧪 テスト版｜世界トレンド｜12月21日（月）朝版</h1>
         <p class="subtitle">12/21（月）朝7時台時点や、夜版（12/20夜）以降の最新ニュースをまとめたで</p>
         <p class="test-banner">このページは投資に関係する話題を中心にしたテスト版や。各ニュースは「題名 → ざっくり解説 → ざっくり投資目線」の3段で、災害・気象は1枚にまとめてる。本番の朝版は <a href="2026-12-21-morning.html">こちら</a>。</p>
+        <p class="fx-note">※1ドル＝161.70円で換算（時事通信、2026年12月21日午前9時の東京市場。このページの朝7時20分時点のドル円と同じ水準）</p>
         <section id="intro">
           <h2>今朝の結論3点と見方</h2>
         <ul>
@@ -162,6 +217,30 @@
           <h3 class="block-title">ざっくり解説</h3>
           <p class="zakuri">関東甲信の雪はピークを過ぎたけど、平地でも積もったで（21日5時、宇都宮3cm・熊谷1cm）。<a href="https://news.yahoo.co.jp/articles/4619f4675e29fc0bd37fea0698345387de74fdf1" target="_blank" rel="noopener">ANN</a>・<a href="https://news.yahoo.co.jp/articles/8b94f298a6a3a9a17ae1f655812847d0c0011154" target="_blank" rel="noopener">tenki.jp</a>・<a href="https://news.yahoo.co.jp/articles/8d1f4fd338e62ee9c50e585b9af5dbf9f8cfddac" target="_blank" rel="noopener">TBS</a>によると練馬0.4℃などこの冬一番の冷え込みで、21日朝は路面凍結に注意や。山陽新幹線は信号トラブルで博多〜小倉間を始発から運転見合わせ、復旧は早くとも9時以降やで（<a href="https://news.yahoo.co.jp/articles/208973fd55dddd7258bf9436855f89b8e4682d20" target="_blank" rel="noopener">Yahoo!ニュース</a>）。</p>
           <p class="zakuri">昭和南海地震から21日で80年、四国や関西を中心に1,400人余りが犠牲になり、南海トラフでは次の巨大地震への備えが焦点や（<a href="https://news.web.nhk/newsweb/na/nd-20261220de94743" target="_blank" rel="noopener">NHK</a>）。<a href="https://news.web.nhk/newsweb/na/nd-20261221de94791" target="_blank" rel="noopener">北海道・三陸沖後発地震注意情報</a>は継続中で、20日夜〜21日朝は最大震度1〜2程度の小さな地震のみ。大阪はくもり昼過ぎから晴れで最高11℃、警報・注意報はなし。新たな台風や津波警報も確認できてへん。</p>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 72" role="img" aria-labelledby="chart-snow-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="chart-snow-title">21日5時の積雪</title>
+  <text x="112" y="24" text-anchor="end" class="chart-label">宇都宮</text>
+  <rect x="118" y="14" width="138.0" height="16" rx="3" class="chart-bar"/>
+  <text x="261.0" y="26" class="chart-value">3cm</text>
+  <text x="112" y="52" text-anchor="end" class="chart-label">熊谷</text>
+  <rect x="118" y="42" width="46.0" height="16" rx="3" class="chart-bar"/>
+  <text x="169.0" y="54" class="chart-value">1cm</text>
+</svg>
+            <figcaption class="chart-caption">21日5時の積雪。数字はこのページの報道どおり（宇都宮3cm・熊谷1cm）。</figcaption>
+          </figure>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 72" role="img" aria-labelledby="chart-temp-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="chart-temp-title">気温の比較</title>
+  <text x="112" y="24" text-anchor="end" class="chart-label">練馬</text>
+  <rect x="118" y="14" width="6.1" height="16" rx="3" class="chart-bar-alt"/>
+  <text x="129.1" y="26" class="chart-value">0.4℃</text>
+  <text x="112" y="52" text-anchor="end" class="chart-label">大阪の最高</text>
+  <rect x="118" y="42" width="168.7" height="16" rx="3" class="chart-bar"/>
+  <text x="291.7" y="54" class="chart-value">11℃</text>
+</svg>
+            <figcaption class="chart-caption">気温の比較。練馬0.4℃はこの冬一番の冷え込み、大阪は21日の最高11℃。数字はこのページの報道どおり。</figcaption>
+          </figure>
         </article>
 
         <article class="topic" id="t2">
@@ -169,6 +248,17 @@
         <figure class="topic-figure"><img src="https://image.cnbcfm.com/api/v1/image/108573833-17975416462026-12-17t210639z_249033300_rc2w9paovus2_rtrmadp_0_usa-trump-epstein.jpeg?v=1797541697&amp;w=1920&amp;h=1080" alt="米国の連邦議会議事堂" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：CNBC（Evelyn Hockstein / Reuters）</figcaption></figure>
           <h3 class="block-title">ざっくり解説</h3>
           <p class="zakuri">20日未明（米東部）、米上院が全会一致で法案を可決したで。AI半導体の対中輸出規制を強める内容で、下院は21日にも審議へ。NVIDIAなど半導体株の中国売上に直結するで。</p>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 188" role="img" aria-labelledby="chart-nvda-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="chart-nvda-title">NVIDIA終値の推移（2026年12月1日〜18日）</title>
+  <line x1="46" y1="152.0" x2="348" y2="152.0" class="chart-grid"/><text x="42" y="155.5" text-anchor="end" class="chart-axis">110</text><line x1="46" y1="118.5" x2="348" y2="118.5" class="chart-grid"/><text x="42" y="122.0" text-anchor="end" class="chart-axis">124</text><line x1="46" y1="85.0" x2="348" y2="85.0" class="chart-grid"/><text x="42" y="88.5" text-anchor="end" class="chart-axis">138</text><line x1="46" y1="51.5" x2="348" y2="51.5" class="chart-grid"/><text x="42" y="55.0" text-anchor="end" class="chart-axis">151</text><line x1="46" y1="18.0" x2="348" y2="18.0" class="chart-grid"/><text x="42" y="21.5" text-anchor="end" class="chart-axis">165</text>
+  <polyline fill="none" class="chart-line" points="46.0,38.3 69.2,50.4 92.5,53.2 115.7,81.8 138.9,101.2 162.2,103.6 185.4,96.4 208.6,114.1 231.8,109.3 255.1,118.8 278.3,129.5 301.5,119.6 324.8,84.3 348.0,75.9"/>
+  <circle cx="46.0" cy="38.3" r="2.4" class="chart-dot"/><circle cx="69.2" cy="50.4" r="2.4" class="chart-dot"/><circle cx="92.5" cy="53.2" r="2.4" class="chart-dot"/><circle cx="115.7" cy="81.8" r="2.4" class="chart-dot"/><circle cx="138.9" cy="101.2" r="2.4" class="chart-dot"/><circle cx="162.2" cy="103.6" r="2.4" class="chart-dot"/><circle cx="185.4" cy="96.4" r="2.4" class="chart-dot"/><circle cx="208.6" cy="114.1" r="2.4" class="chart-dot"/><circle cx="231.8" cy="109.3" r="2.4" class="chart-dot"/><circle cx="255.1" cy="118.8" r="2.4" class="chart-dot"/><circle cx="278.3" cy="129.5" r="2.4" class="chart-dot"/><circle cx="301.5" cy="119.6" r="2.4" class="chart-dot"/><circle cx="324.8" cy="84.3" r="2.4" class="chart-dot"/><circle cx="348.0" cy="75.9" r="2.4" class="chart-dot"/>
+  <text x="46.0" y="176" text-anchor="start" class="chart-axis">12/1</text><text x="208.6" y="176" text-anchor="middle" class="chart-axis">12/10</text><text x="348.0" y="176" text-anchor="end" class="chart-axis">12/18</text>
+  <text x="348" y="12" text-anchor="end" class="chart-end">141.22ドル（約22,835円）</text>
+</svg>
+            <figcaption class="chart-caption">NVIDIA（NVDA）の終値。出典：Yahoo Financeの株価履歴。2026年12月1日〜18日。18日終値は141.22ドル（約22,835円）。</figcaption>
+          </figure>
           <h3 class="block-title">ざっくり投資目線</h3>
           <ul class="pills score-row">
             <li><span class="pill">投資 <span class="nowrap"><span class="stars">★★★★★</span></span></span></li>
@@ -186,6 +276,51 @@
         <figure class="topic-figure"><img src="https://image.cnbcfm.com/api/v1/image/108551595-17946921552026-11-14t212643z_1486324575_rc2xnoaitehx_rtrmadp_0_space-spacex-starship.jpeg?v=1794692167&amp;w=1920&amp;h=1080" alt="スターシップ上段が発射塔のアームで回収される様子（15回目の試験飛行）" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：CNBC（Joe Skipper / Reuters）</figcaption></figure>
           <h3 class="block-title">ざっくり解説</h3>
           <p class="zakuri">20日（米現地時間）、SpaceXがスターベースで試験飛行に挑んだで。テキサス州での16回目は、地上側の燃料漏れで中止や。次は21日・22日に再挑戦する可能性やで。</p>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 132" role="img" aria-labelledby="chart-starship-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="chart-starship-title">スターシップ試験飛行1〜16回の結果</title>
+  <rect x="8.0" y="28" width="18.7" height="36" rx="3" class="chart-fail"/>
+  <text x="17.3" y="50" text-anchor="middle" class="chart-flight">1</text>
+  <rect x="29.7" y="28" width="18.7" height="36" rx="3" class="chart-fail"/>
+  <text x="39.0" y="50" text-anchor="middle" class="chart-flight">2</text>
+  <rect x="51.4" y="28" width="18.7" height="36" rx="3" class="chart-ok"/>
+  <text x="60.7" y="50" text-anchor="middle" class="chart-flight">3</text>
+  <rect x="73.1" y="28" width="18.7" height="36" rx="3" class="chart-ok"/>
+  <text x="82.4" y="50" text-anchor="middle" class="chart-flight">4</text>
+  <rect x="94.8" y="28" width="18.7" height="36" rx="3" class="chart-ok"/>
+  <text x="104.1" y="50" text-anchor="middle" class="chart-flight">5</text>
+  <rect x="116.4" y="28" width="18.7" height="36" rx="3" class="chart-ok"/>
+  <text x="125.8" y="50" text-anchor="middle" class="chart-flight">6</text>
+  <rect x="138.1" y="28" width="18.7" height="36" rx="3" class="chart-fail"/>
+  <text x="147.5" y="50" text-anchor="middle" class="chart-flight">7</text>
+  <rect x="159.8" y="28" width="18.7" height="36" rx="3" class="chart-fail"/>
+  <text x="169.2" y="50" text-anchor="middle" class="chart-flight">8</text>
+  <rect x="181.5" y="28" width="18.7" height="36" rx="3" class="chart-fail"/>
+  <text x="190.8" y="50" text-anchor="middle" class="chart-flight">9</text>
+  <rect x="203.2" y="28" width="18.7" height="36" rx="3" class="chart-ok"/>
+  <text x="212.5" y="50" text-anchor="middle" class="chart-flight">10</text>
+  <rect x="224.9" y="28" width="18.7" height="36" rx="3" class="chart-ok"/>
+  <text x="234.2" y="50" text-anchor="middle" class="chart-flight">11</text>
+  <rect x="246.6" y="28" width="18.7" height="36" rx="3" class="chart-ok"/>
+  <text x="255.9" y="50" text-anchor="middle" class="chart-flight">12</text>
+  <rect x="268.2" y="28" width="18.7" height="36" rx="3" class="chart-ok"/>
+  <text x="277.6" y="50" text-anchor="middle" class="chart-flight">13</text>
+  <rect x="289.9" y="28" width="18.7" height="36" rx="3" class="chart-ok"/>
+  <text x="299.3" y="50" text-anchor="middle" class="chart-flight">14</text>
+  <rect x="311.6" y="28" width="18.7" height="36" rx="3" class="chart-ok"/>
+  <text x="321.0" y="50" text-anchor="middle" class="chart-flight">15</text>
+  <rect x="333.3" y="28" width="18.7" height="36" rx="3" class="chart-scrub"/>
+  <text x="342.7" y="50" text-anchor="middle" class="chart-flight">16</text>
+  <text x="8" y="18" class="chart-axis">試験飛行の番号（打ち上げ結果）</text>
+  <rect x="8" y="78" width="12" height="12" rx="2" class="chart-ok"/>
+  <text x="24" y="88" class="chart-label">成功 10</text>
+  <rect x="92" y="78" width="12" height="12" rx="2" class="chart-fail"/>
+  <text x="108" y="88" class="chart-label">失敗 5</text>
+  <rect x="176" y="78" width="12" height="12" rx="2" class="chart-scrub"/>
+  <text x="192" y="88" class="chart-label">16回目は中止</text>
+</svg>
+            <figcaption class="chart-caption">試験飛行1〜15回の打ち上げ結果はWikipedia「List of SpaceX Starship flight tests」（15回打ち上げ、成功10・失敗5）。16回目の中止は2026年12月20日、CNBC。3回目は打ち上げ成功やけど、ブースターも上段も着陸で失われた。</figcaption>
+          </figure>
           <h3 class="block-title">ざっくり投資目線</h3>
           <ul class="pills score-row">
             <li><span class="pill">投資 <span class="nowrap"><span class="stars">★★★★☆</span></span></span></li>
@@ -203,6 +338,29 @@
         <figure class="topic-figure"><img src="https://www.yomiuri.co.jp/media/2026/12/20261220-GYT1I00202-1.jpg?type=ogp" alt="記者会見に臨む高市首相（18日）" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：読売新聞</figcaption></figure>
           <h3 class="block-title">ざっくり解説</h3>
           <p class="zakuri">読売新聞が18〜20日に全国調査したで。食料品の消費税減税は「評価せず」50%やった。「評価する」44%を上回り、支持率は56%で最低タイや。</p>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 72" role="img" aria-labelledby="chart-poll-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="chart-poll-title">食料品の消費税減税への評価</title>
+  <text x="112" y="24" text-anchor="end" class="chart-label">評価せず</text>
+  <rect x="118" y="14" width="153.3" height="16" rx="3" class="chart-bar-alt"/>
+  <text x="276.3" y="26" class="chart-value">50%</text>
+  <text x="112" y="52" text-anchor="end" class="chart-label">評価する</text>
+  <rect x="118" y="42" width="134.9" height="16" rx="3" class="chart-bar"/>
+  <text x="257.9" y="54" class="chart-value">44%</text>
+</svg>
+            <figcaption class="chart-caption">食料品の消費税減税。評価せず50%、評価する44%。出典：読売新聞 全国世論調査（2026年12月18〜20日）。</figcaption>
+          </figure>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 188" role="img" aria-labelledby="chart-approval-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="chart-approval-title">読売調査の高市内閣支持率（2026年6月〜12月）</title>
+  <line x1="46" y1="152.0" x2="348" y2="152.0" class="chart-grid"/><text x="42" y="155.5" text-anchor="end" class="chart-axis">50</text><line x1="46" y1="118.5" x2="348" y2="118.5" class="chart-grid"/><text x="42" y="122.0" text-anchor="end" class="chart-axis">56</text><line x1="46" y1="85.0" x2="348" y2="85.0" class="chart-grid"/><text x="42" y="88.5" text-anchor="end" class="chart-axis">62</text><line x1="46" y1="51.5" x2="348" y2="51.5" class="chart-grid"/><text x="42" y="55.0" text-anchor="end" class="chart-axis">69</text><line x1="46" y1="18.0" x2="348" y2="18.0" class="chart-grid"/><text x="42" y="21.5" text-anchor="end" class="chart-axis">75</text>
+  <polyline fill="none" class="chart-line" points="46.0,50.2 96.3,114.5 146.7,119.8 197.0,103.8 247.3,114.5 297.7,109.1 348.0,119.8"/>
+  <circle cx="46.0" cy="50.2" r="2.4" class="chart-dot"/><circle cx="96.3" cy="114.5" r="2.4" class="chart-dot"/><circle cx="146.7" cy="119.8" r="2.4" class="chart-dot"/><circle cx="197.0" cy="103.8" r="2.4" class="chart-dot"/><circle cx="247.3" cy="114.5" r="2.4" class="chart-dot"/><circle cx="297.7" cy="109.1" r="2.4" class="chart-dot"/><circle cx="348.0" cy="119.8" r="2.4" class="chart-dot"/>
+  <text x="46.0" y="176" text-anchor="start" class="chart-axis">6月</text><text x="197.0" y="176" text-anchor="middle" class="chart-axis">9月</text><text x="348.0" y="176" text-anchor="end" class="chart-axis">12月</text>
+  <text x="348" y="12" text-anchor="end" class="chart-end">56%</text>
+</svg>
+            <figcaption class="chart-caption">高市内閣の支持率。出典：読売新聞。6月69%は7月調査記事の前回値、7月57%、8月56%、9月59%、10月57%、11月58%、12月56%。</figcaption>
+          </figure>
           <h3 class="block-title">ざっくり投資目線</h3>
           <ul class="pills score-row">
             <li><span class="pill">投資 <span class="nowrap"><span class="stars">★★★☆☆</span></span></span></li>
@@ -237,6 +395,30 @@
         <figure class="topic-figure"><img src="https://www.yomiuri.co.jp/media/2026/12/20261220-GYT1I00285-1.jpg?type=ogp" alt="MUFGの看板があるビルの外観" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：読売新聞</figcaption></figure>
           <h3 class="block-title">ざっくり解説</h3>
           <p class="zakuri">MUFGは2027年2月、エムットバンクを開くで。「貯蓄預金」の受け付けを再開するんや。1,000円以上なら利息日割りで、国内銀行では初めてや。</p>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 184" role="img" aria-labelledby="chart-banks-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="chart-banks-title">主な銀行の円預金金利（年率・税引前）</title>
+  <text x="112" y="24" text-anchor="end" class="chart-label">UFJ普通・現行</text>
+  <rect x="118" y="14" width="115.0" height="16" rx="3" class="chart-bar"/>
+  <text x="238.0" y="26" class="chart-value">0.50%</text>
+  <text x="112" y="52" text-anchor="end" class="chart-label">UFJ普通・2/1〜</text>
+  <rect x="118" y="42" width="138.0" height="16" rx="3" class="chart-bar"/>
+  <text x="261.0" y="54" class="chart-value">0.60%</text>
+  <text x="112" y="80" text-anchor="end" class="chart-label">三井住友・現行</text>
+  <rect x="118" y="70" width="115.0" height="16" rx="3" class="chart-bar"/>
+  <text x="238.0" y="82" class="chart-value">0.50%</text>
+  <text x="112" y="108" text-anchor="end" class="chart-label">みずほ普通・現行</text>
+  <rect x="118" y="98" width="115.0" height="16" rx="3" class="chart-bar"/>
+  <text x="238.0" y="110" class="chart-value">0.50%</text>
+  <text x="112" y="136" text-anchor="end" class="chart-label">みずほ貯蓄300万〜</text>
+  <rect x="118" y="126" width="126.5" height="16" rx="3" class="chart-bar"/>
+  <text x="249.5" y="138" class="chart-value">0.55%</text>
+  <text x="112" y="164" text-anchor="end" class="chart-label">みずほ貯蓄・2/1〜</text>
+  <rect x="118" y="154" width="149.5" height="16" rx="3" class="chart-bar"/>
+  <text x="272.5" y="166" class="chart-value">0.65%</text>
+</svg>
+            <figcaption class="chart-caption">円預金金利（年率・税引前）。現行は2026年12月21日時点。UFJ普通0.50%→2027年2月1日から0.60%は三菱UFJ銀行の12月18日発表。三井住友普通0.500%→0.600%は同行の12月18日発表と公式金利ページ。みずほ普通0.500%、貯蓄300万円以上0.550%→2月1日から0.650%はみずほ銀行の12月18日発表。エムットバンクの金利は未発表のため載せてへん。</figcaption>
+          </figure>
           <h3 class="block-title">ざっくり投資目線</h3>
           <ul class="pills score-row">
             <li><span class="pill">投資 <span class="nowrap"><span class="stars">★★★☆☆</span></span></span></li>
@@ -301,25 +483,48 @@
             <tr><td>日経225先物・大阪取引所 夜間取引（19日6:00終値）</td><td>61,450円</td><td>前日比 +930円、現物終値比 +967.65円（<a href="https://kabutan.jp/news/marketnews/?b=n202612190075" target="_blank" rel="noopener">株探</a>）</td></tr>
             <tr><td>CME日経平均先物・円建て（18日清算値）</td><td>61,465円</td><td>週末のため新しい値はまだなし</td></tr>
             <tr><td>ドル円（USD/JPY・21日7:20時点）</td><td>161.70円</td><td>週明け朝の取引値</td></tr>
-            <tr><td>WTI原油先物 2027年1月渡し（18日終値）</td><td>81.25ドル（約13,138円）</td><td>-0.26ドル（<a href="https://news.yahoo.co.jp/articles/0f8e858665b12bafc1af253c0b0bc4cd87880235" target="_blank" rel="noopener">共同通信</a>）</td></tr>
-            <tr><td>ビットコイン（BTC・21日7:20時点）</td><td>46,372ドル（約749.8万円）</td><td>夜版（20日21時台）の46,423ドルからほぼ横ばい</td></tr>
+            <tr><td>WTI原油先物 2027年1月渡し（18日終値）</td><td>81.25ドル（約13,138円）</td><td>-0.26ドル（約-42円） <a href="https://news.yahoo.co.jp/articles/0f8e858665b12bafc1af253c0b0bc4cd87880235" target="_blank" rel="noopener">共同通信</a></td></tr>
+            <tr><td>ビットコイン（BTC・21日7:20時点）</td><td>46,372ドル（約749.8万円）</td><td>夜版（20日21時台）の46,423ドル（約750.7万円）からほぼ横ばい</td></tr>
             </tbody>
           </table>
         </div>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 188" role="img" aria-labelledby="chart-nikkei-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="chart-nikkei-title">日経平均終値の推移（2026年12月1日〜18日）</title>
+  <line x1="46" y1="152.0" x2="348" y2="152.0" class="chart-grid"/><text x="42" y="155.5" text-anchor="end" class="chart-axis">5.60万</text><line x1="46" y1="118.5" x2="348" y2="118.5" class="chart-grid"/><text x="42" y="122.0" text-anchor="end" class="chart-axis">5.78万</text><line x1="46" y1="85.0" x2="348" y2="85.0" class="chart-grid"/><text x="42" y="88.5" text-anchor="end" class="chart-axis">5.95万</text><line x1="46" y1="51.5" x2="348" y2="51.5" class="chart-grid"/><text x="42" y="55.0" text-anchor="end" class="chart-axis">6.13万</text><line x1="46" y1="18.0" x2="348" y2="18.0" class="chart-grid"/><text x="42" y="21.5" text-anchor="end" class="chart-axis">6.30万</text>
+  <polyline fill="none" class="chart-line" points="46.0,68.6 69.2,63.3 92.5,44.6 115.7,76.5 138.9,82.6 162.2,75.2 185.4,87.8 208.6,79.0 231.8,122.0 255.1,100.6 278.3,109.9 301.5,113.1 324.8,79.9 348.0,66.2"/>
+  <circle cx="46.0" cy="68.6" r="2.4" class="chart-dot"/><circle cx="69.2" cy="63.3" r="2.4" class="chart-dot"/><circle cx="92.5" cy="44.6" r="2.4" class="chart-dot"/><circle cx="115.7" cy="76.5" r="2.4" class="chart-dot"/><circle cx="138.9" cy="82.6" r="2.4" class="chart-dot"/><circle cx="162.2" cy="75.2" r="2.4" class="chart-dot"/><circle cx="185.4" cy="87.8" r="2.4" class="chart-dot"/><circle cx="208.6" cy="79.0" r="2.4" class="chart-dot"/><circle cx="231.8" cy="122.0" r="2.4" class="chart-dot"/><circle cx="255.1" cy="100.6" r="2.4" class="chart-dot"/><circle cx="278.3" cy="109.9" r="2.4" class="chart-dot"/><circle cx="301.5" cy="113.1" r="2.4" class="chart-dot"/><circle cx="324.8" cy="79.9" r="2.4" class="chart-dot"/><circle cx="348.0" cy="66.2" r="2.4" class="chart-dot"/>
+  <text x="46.0" y="176" text-anchor="start" class="chart-axis">12/1</text><text x="208.6" y="176" text-anchor="middle" class="chart-axis">12/10</text><text x="348.0" y="176" text-anchor="end" class="chart-axis">12/18</text>
+  <text x="348" y="12" text-anchor="end" class="chart-end">60,482円</text>
+</svg>
+            <figcaption class="chart-caption">日経平均の終値。出典：日経平均プロフィル（日本経済新聞社）。2026年12月1日〜18日。18日終値は60,482.35円。</figcaption>
+          </figure>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 188" role="img" aria-labelledby="chart-usdjpy-title" xmlns="http://www.w3.org/2000/svg">
+  <title id="chart-usdjpy-title">ドル円の終値推移（2026年12月1日〜18日）</title>
+  <line x1="46" y1="152.0" x2="348" y2="152.0" class="chart-grid"/><text x="42" y="155.5" text-anchor="end" class="chart-axis">159.0</text><line x1="46" y1="118.5" x2="348" y2="118.5" class="chart-grid"/><text x="42" y="122.0" text-anchor="end" class="chart-axis">160.0</text><line x1="46" y1="85.0" x2="348" y2="85.0" class="chart-grid"/><text x="42" y="88.5" text-anchor="end" class="chart-axis">161.0</text><line x1="46" y1="51.5" x2="348" y2="51.5" class="chart-grid"/><text x="42" y="55.0" text-anchor="end" class="chart-axis">162.0</text><line x1="46" y1="18.0" x2="348" y2="18.0" class="chart-grid"/><text x="42" y="21.5" text-anchor="end" class="chart-axis">163.0</text>
+  <polyline fill="none" class="chart-line" points="46.0,131.5 69.2,94.7 92.5,99.1 115.7,87.2 138.9,93.7 162.2,107.4 185.4,93.9 208.6,81.9 231.8,66.2 255.1,71.3 278.3,59.5 301.5,58.4 324.8,46.7 348.0,68.4"/>
+  <circle cx="46.0" cy="131.5" r="2.4" class="chart-dot"/><circle cx="69.2" cy="94.7" r="2.4" class="chart-dot"/><circle cx="92.5" cy="99.1" r="2.4" class="chart-dot"/><circle cx="115.7" cy="87.2" r="2.4" class="chart-dot"/><circle cx="138.9" cy="93.7" r="2.4" class="chart-dot"/><circle cx="162.2" cy="107.4" r="2.4" class="chart-dot"/><circle cx="185.4" cy="93.9" r="2.4" class="chart-dot"/><circle cx="208.6" cy="81.9" r="2.4" class="chart-dot"/><circle cx="231.8" cy="66.2" r="2.4" class="chart-dot"/><circle cx="255.1" cy="71.3" r="2.4" class="chart-dot"/><circle cx="278.3" cy="59.5" r="2.4" class="chart-dot"/><circle cx="301.5" cy="58.4" r="2.4" class="chart-dot"/><circle cx="324.8" cy="46.7" r="2.4" class="chart-dot"/><circle cx="348.0" cy="68.4" r="2.4" class="chart-dot"/>
+  <text x="46.0" y="176" text-anchor="start" class="chart-axis">12/1</text><text x="208.6" y="176" text-anchor="middle" class="chart-axis">12/10</text><text x="348.0" y="176" text-anchor="end" class="chart-axis">12/18</text>
+  <text x="348" y="12" text-anchor="end" class="chart-end">161.50円</text>
+</svg>
+            <figcaption class="chart-caption">ドル円の終値。出典：Yahoo Finance（JPY=X）。2026年12月1日〜18日。18日終値は161.496円。円換算に使う161.70円は21日朝の取引値。</figcaption>
+          </figure>
+
           <h3>注目個別株（12/18終値・1ドル＝161.70円換算）</h3>
         <div class="table-scroll mid">
           <table>
             <thead><tr><th scope="col">銘柄</th><th scope="col">終値（ドル）</th><th scope="col">円換算</th><th scope="col">前日比</th></tr></thead>
             <tbody>
-            <tr><td>Anthropic（ANT）</td><td>155.07ドル</td><td>約25,075円</td><td><strong>+12.78%</strong></td></tr>
-            <tr><td>Tesla（TSLA）</td><td>393.33ドル</td><td>約63,601円</td><td><strong>+4.60%</strong></td></tr>
-            <tr><td>Microsoft（MSFT）</td><td>452.15ドル</td><td>約73,113円</td><td>+2.95%</td></tr>
-            <tr><td>Apple（AAPL）</td><td>337.76ドル</td><td>約54,616円</td><td>+2.75%</td></tr>
-            <tr><td>NVIDIA（NVDA）</td><td>141.22ドル</td><td>約22,835円</td><td>+2.50%</td></tr>
-            <tr><td>Amazon（AMZN）</td><td>264.38ドル</td><td>約42,750円</td><td>+1.91%</td></tr>
-            <tr><td>SpaceX（SPCX）</td><td>154.00ドル</td><td>約24,902円</td><td>+1.04%</td></tr>
-            <tr><td>Alphabet（GOOGL）</td><td>282.49ドル</td><td>約45,679円</td><td>+0.92%</td></tr>
-            <tr><td>Micron（MU）</td><td>806.37ドル</td><td>約130,390円</td><td><strong>-6.22%</strong></td></tr>
+            <tr><td>Anthropic（ANT）</td><td>155.07ドル（約25,075円）</td><td>約25,075円</td><td><strong>+12.78%</strong></td></tr>
+            <tr><td>Tesla（TSLA）</td><td>393.33ドル（約63,601円）</td><td>約63,601円</td><td><strong>+4.60%</strong></td></tr>
+            <tr><td>Microsoft（MSFT）</td><td>452.15ドル（約73,113円）</td><td>約73,113円</td><td>+2.95%</td></tr>
+            <tr><td>Apple（AAPL）</td><td>337.76ドル（約54,616円）</td><td>約54,616円</td><td>+2.75%</td></tr>
+            <tr><td>NVIDIA（NVDA）</td><td>141.22ドル（約22,835円）</td><td>約22,835円</td><td>+2.50%</td></tr>
+            <tr><td>Amazon（AMZN）</td><td>264.38ドル（約42,750円）</td><td>約42,750円</td><td>+1.91%</td></tr>
+            <tr><td>SpaceX（SPCX）</td><td>154.00ドル（約24,902円）</td><td>約24,902円</td><td>+1.04%</td></tr>
+            <tr><td>Alphabet（GOOGL）</td><td>282.49ドル（約45,679円）</td><td>約45,679円</td><td>+0.92%</td></tr>
+            <tr><td>Micron（MU）</td><td>806.37ドル（約130,390円）</td><td>約130,390円</td><td><strong>-6.22%</strong></td></tr>
             </tbody>
           </table>
         </div>
