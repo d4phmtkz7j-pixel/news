@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+(function () {
+  try {
+    var fs = localStorage.getItem("fontSize");
+    var theme = localStorage.getItem("theme");
+    if (fs === "sm" || fs === "md" || fs === "lg" || fs === "xl") {
+      document.documentElement.setAttribute("data-font-size", fs);
+    }
+    if (theme === "light" || theme === "dark") {
+      document.documentElement.setAttribute("data-theme", theme);
+    }
+  } catch (e) {}
+})();
+</script>
+    <title>☀️ 世界トレンドTOP10｜12月22日（火）朝版</title>
+    <meta name="description" content="12/22（火）朝7時台時点や、米下院がAI半導体対中輸出規制法案を331対0の全会一致で可決し議会通過、SpaceXはスターシップ16回目飛行で新型V3ブースターのタワーキャッチに約2年ぶり成功、AmazonとVistra・X-energyが小型モジュール原発12基（960MW）のAI電力計画を発表しVistra株+6.5%急伸、Google「Gemini Helium」高評価でAlphabet株+2.7%高＆S&P500は4日続伸したで">
+    <link rel="canonical" href="https://d4phmtkz7j-pixel.github.io/news/editions/2026-12-22-morning.html">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='6' fill='%23c4351b'/%3E%3Cpath stroke='%23c4351b' stroke-width='2' stroke-linecap='round' d='M16 3v4M16 25v4M3 16h4M25 16h4M7 7l2.5 2.5M22.5 22.5L25 25M25 7l-2.5 2.5M9.5 22.5L7 25'/%3E%3C/svg%3E">
+    <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="../assets/style.css?v=20261219-headlink">
+    <style>
+      .topic {
+        padding: 1.15rem 1.05rem 1.25rem;
+        overflow: hidden;
+      }
+
+      .topic h2 {
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+      }
+
+      .topic h2 a::after {
+        white-space: nowrap;
+      }
+
+      .topic-figure {
+        margin: 0.9rem 0 1rem;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .topic-figure img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+      }
+
+      .block-title {
+        display: block;
+        width: fit-content;
+        max-width: 100%;
+        margin: 1.05rem 0 0.65rem;
+        padding: 0.28rem 0.75rem;
+        border-left: 3px solid var(--accent);
+        background: var(--accent-soft);
+        border-radius: 0 10px 10px 0;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        font-weight: 700;
+      }
+
+      .zakuri {
+        margin: 0.15rem 0 0.2rem;
+        line-height: 1.7;
+      }
+
+      .zakuri + .zakuri {
+        margin-top: 0.7rem;
+      }
+
+      .zakuri a {
+        overflow-wrap: anywhere;
+      }
+
+      .score-row {
+        margin: 0.15rem 0 0.7rem;
+      }
+
+      .invest-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0.5rem;
+      }
+
+      .invest-list li {
+        margin: 0;
+        padding: 0.6rem 0.75rem;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+      }
+
+      .invest-list .conf-mark {
+        white-space: nowrap;
+      }
+
+      @media (max-width: 420px) {
+        .score-row .pill {
+          white-space: normal;
+        }
+      }
+
+      .fx-note {
+        margin: 0.55rem 0 0.2rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+        line-height: 1.55;
+      }
+
+      .chart-block {
+        margin: 0.85rem 0 1rem;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .chart-svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-width: 100%;
+      }
+
+      @media (min-width: 640px) {
+        .chart-svg {
+          max-width: 420px;
+        }
+      }
+
+      .chart-caption {
+        margin: 0.35rem 0 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+        line-height: 1.5;
+      }
+
+      .chart-grid { stroke: var(--line); stroke-width: 1; }
+      .chart-line { stroke: var(--accent); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+      .chart-dot { fill: var(--accent); }
+      .chart-bar { fill: var(--accent); }
+      .chart-bar-alt { fill: var(--star); }
+      .chart-ok { fill: var(--green-fg); }
+      .chart-fail { fill: var(--accent); }
+      .chart-scrub { fill: var(--star); }
+      .chart-axis, .chart-label, .chart-value, .chart-end, .chart-flight {
+        fill: var(--ink);
+        font-family: inherit;
+      }
+      .chart-axis { font-size: 10px; fill: var(--muted); }
+      .chart-label { font-size: 11px; }
+      .chart-value, .chart-end { font-size: 11px; font-weight: 700; }
+      .chart-flight { font-size: 9px; fill: #fffdf8; font-weight: 700; }
+      html[data-theme="dark"] .chart-flight { fill: #1c1915; }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme="light"]) .chart-flight { fill: #1c1915; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#top">本文へ</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="../index.html">☀️ 世界トレンド</a>
+        <div class="font-switch" role="group" aria-label="文字サイズ">
+          <button type="button" class="ctrl" data-font="sm" aria-pressed="false">A-</button>
+          <button type="button" class="ctrl" data-font="md" aria-pressed="true">標準</button>
+          <button type="button" class="ctrl" data-font="lg" aria-pressed="false">A+</button>
+          <button type="button" class="ctrl" data-font="xl" aria-pressed="false">特大</button>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="ctrl" id="theme-toggle" aria-label="テーマを切り替え">
+            <span class="when-light">🌙</span><span class="when-dark">☀️</span>
+          </button>
+          <a class="ctrl" href="../archive.html">バックナンバー</a>
+        </div>
+      </div>
+    </header>
+    <main id="top" tabindex="-1">
+      <article>
+        <h1 class="page-title">☀️ 世界トレンドTOP10｜12月22日（火）朝版</h1>
+        <p class="subtitle">12/22（火）朝7時台時点や、前夜（12/21夜版）以降のNY市場・世界の重要ニュースを投資目線でまとめたで</p>
+        <p class="fx-note">※1ドル＝161.59円で換算（Yahoo Finance USD/JPY、2026年12月22日07時13分時点）</p>
+        <section id="intro">
+          <h2>今朝の結論3点と見方</h2>
+        <ul>
+          <li><strong>米議会がAI半導体対中輸出規制法案を通過（下院331対0で全会一致）</strong>：前夜版で続報待ちやった米下院採決が圧倒的賛成で通り、大統領署名待ちへ。悪材料出尽くし感もあってNVIDIA株は+0.16%（141.44ドル＝約22,855円）と底堅く消化したで</li>
+          <li><strong>SpaceXスターシップ16回目、新型V3ブースターのタワーキャッチに成功</strong>：日本時間今朝6時13分に打ち上げ、約6分半後に巨大ブースターを発射塔の「箸アーム」で捕獲（約2年ぶり快挙）。あす2段目「Ship 43」の史上初ダブルキャッチに挑むで</li>
+          <li><strong>Amazon×Vistra×X-energyが原発SMR12基（960MW）計画、米国株は4日続伸</strong>：Vistra株が+6.46%急伸し、Google「Gemini Helium」高評価でAlphabet（+2.72%）が牽引。S&amp;P 500は7,349.16（+0.66%）、ナスダックは25,017と節目を突破したで</li>
+        </ul>
+        <div class="legend"><p class="legend-title"><strong>凡例（確度）</strong></p><ul class="legend-list"><li><span class="pill conf-high">🟢</span><strong>高い</strong><span>公式発表や複数の大手報道</span></li><li><span class="pill conf-mid">🟡</span><strong>中くらい</strong><span>大手1社のみ・続報待ち</span></li><li><span class="pill conf-low">🔴</span><strong>低い</strong><span>SNSや未確認情報</span></li></ul></div>
+        </section>
+
+        <article class="topic" id="t1">
+          <h2>① 🌤️ 災害・気象まとめ</h2>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">冬至の22日（火）は高気圧に覆われて厳しい寒さがいったん緩む見込みや（<a href="https://news.ntv.co.jp/category/weather/59b451c3f02b4b248435c7a29ce09919" target="_blank" rel="noopener">日テレNEWS</a>）。地震は今朝3時56分ごろ鳥島近海でM5.7・最大震度1、3時04分ごろ岩手県沖でM3.6・最大震度1を観測したけど、いずれも津波の心配はないで（<a href="https://www.jma.go.jp/bosai/quake/data/list.json" target="_blank" rel="noopener">気象庁</a>）。18日の北海道東方沖M7.4を受けた「北海道・三陸沖後発地震注意情報」は引き続き継続中や。</p>
+          <p class="zakuri">大阪は今日22日が晴れ・最高14℃で警報なし、明日23日は曇り夜遅く雨・最低5℃／最高13℃の予報や（<a href="https://www.data.jma.go.jp/multi/warn/warn_detail.html?code=270000&amp;lang=jp" target="_blank" rel="noopener">気象庁・大阪</a>）。沖縄本島（那覇）は今日22日が晴れ朝晩くもり・最高21℃、明日23日は曇り時々雨・最低18℃／最高22℃で、石垣島・八重山地方には高波への注意報が出とるで（<a href="https://tenki.jp/bousai/warn/" target="_blank" rel="noopener">tenki.jp</a>）。海外では米国で22日から中西部〜東部に大規模な冬の嵐が広がる見通しで、クリスマス帰省の航空便欠航や物流遅延が警戒されとるな（<a href="https://fx.minkabu.jp/news/387773" target="_blank" rel="noopener">みんかぶ</a>）。</p>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 116" role="img" aria-labelledby="chart-weather-temp" xmlns="http://www.w3.org/2000/svg">
+  <title id="chart-weather-temp">12月22日・23日の大阪と那覇の予想気温（気象庁）</title>
+  <text x="116" y="22" text-anchor="end" class="chart-label">大阪 22日最高</text>
+  <rect x="122" y="11" width="99.2" height="14" rx="3" class="chart-bar"/>
+  <text x="227.2" y="22" class="chart-value">14℃</text>
+  <text x="116" y="48" text-anchor="end" class="chart-label">大阪 23日最低</text>
+  <rect x="122" y="37" width="35.4" height="14" rx="3" class="chart-bar-alt"/>
+  <text x="163.4" y="48" class="chart-value">5℃</text>
+  <text x="116" y="74" text-anchor="end" class="chart-label">那覇 22日最高</text>
+  <rect x="122" y="63" width="148.8" height="14" rx="3" class="chart-bar"/>
+  <text x="276.8" y="74" class="chart-value">21℃</text>
+  <text x="116" y="100" text-anchor="end" class="chart-label">那覇 23日最低</text>
+  <rect x="122" y="89" width="127.5" height="14" rx="3" class="chart-bar-alt"/>
+  <text x="255.5" y="100" class="chart-value">18℃</text>
+</svg>
+            <figcaption class="chart-caption">出典：気象庁 府県天気予報（2026年12月22日05時00分発表）</figcaption>
+          </figure>
+        </article>
+
+        <article class="topic" id="t2">
+          <h2>② 🇺🇸🇨🇳 <a href="https://apnews.com/article/chips-china-nvidia-export-controls-c9e2cf6aa5d50855eb8328f43faa74f7" target="_blank" rel="noopener">米下院がAI半導体対中輸出規制法案を331対0で全会一致可決 — 米議会を通過し大統領署名待ち、NVIDIA株は+0.16%と底堅く消化</a></h2>
+          <figure class="topic-figure"><img src="https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/570f/live/829ab9b0-fd82-11f1-993b-a72b9521925d.jpg" alt="米議会でのAI半導体輸出規制法案に関する報道写真" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：BBC News</figcaption></figure>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 196" role="img" aria-labelledby="chart-us-bigtech" xmlns="http://www.w3.org/2000/svg">
+  <title id="chart-us-bigtech">21日の米主要ハイテク株の騰落率（前営業日比）</title>
+  <line x1="160" y1="6" x2="160" y2="190" class="chart-grid"/><text x="150" y="23" text-anchor="end" class="chart-label">Alphabet (GOOGL)</text><rect x="160" y="12" width="128.0" height="14" rx="3" class="chart-ok"/><text x="293.0" y="23" class="chart-value">+2.72%</text><text x="150" y="49" text-anchor="end" class="chart-label">Amazon (AMZN)</text><rect x="160" y="38" width="93.2" height="14" rx="3" class="chart-ok"/><text x="258.2" y="49" class="chart-value">+1.98%</text><text x="150" y="75" text-anchor="end" class="chart-label">Microsoft (MSFT)</text><rect x="160" y="64" width="68.7" height="14" rx="3" class="chart-ok"/><text x="233.7" y="75" class="chart-value">+1.46%</text><text x="150" y="101" text-anchor="end" class="chart-label">Meta (META)</text><rect x="160" y="90" width="66.4" height="14" rx="3" class="chart-ok"/><text x="231.4" y="101" class="chart-value">+1.41%</text><text x="150" y="127" text-anchor="end" class="chart-label">Apple (AAPL)</text><rect x="160" y="116" width="59.3" height="14" rx="3" class="chart-ok"/><text x="224.3" y="127" class="chart-value">+1.26%</text><text x="150" y="153" text-anchor="end" class="chart-label">NVIDIA (NVDA)</text><rect x="160" y="142" width="7.5" height="14" rx="3" class="chart-ok"/><text x="172.5" y="153" class="chart-value">+0.16%</text><text x="150" y="179" text-anchor="end" class="chart-label">Tesla (TSLA)</text><rect x="138.4" y="168" width="21.6" height="14" rx="3" class="chart-fail"/><text x="165.0" y="179" class="chart-value">-0.46%</text>
+</svg>
+            <figcaption class="chart-caption">出典：Yahoo Finance（2026年12月21日NY終値・前営業日比）</figcaption>
+          </figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">前夜版で続報待ちやった米議会のAI半導体輸出規制強化法案（98ページ）が、21日（現地）に米下院で331対0の全会一致で可決されたで。前日の上院全会一致に続いて議会を通過し、大統領拒否権も覆せる圧倒的多数や（<a href="https://www.bbc.co.uk/news/articles/ckq66r34m9z0o" target="_blank" rel="noopener">BBC News</a>）。</p>
+          <p class="zakuri">法案は先端AI半導体の中国への迂回・密輸を防ぐため、企業にチップの追跡義務を課すほか、米国製AIチップを使う機器の第三国向け規制も強化する内容や。トランプ大統領が署名するかはまだ明言してへんけど、NY市場では「織り込み済み」との見方からNVIDIAは141.44ドル（約22,855円、+0.16%）と小幅高で踏みとどまったで。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★★★ ｜ 重要度 ★★★★★ ｜ 確度 🟢</span></p>
+          <ul class="invest-list">
+            <li>📉 <strong>逆風（分析）</strong>：中国・第三国向け比率が高い半導体製造装置やNVIDIAの周辺サプライチェーンは、中国側の報復措置リスクが引き続き重しになるで <span class="conf-mark">🟡</span></li>
+            <li>📈 <strong>追い風（分析）</strong>：米国内・同盟国向けのデータセンター投資や、チップ追跡・セキュリティ管理のソフトウェア需要はむしろ底堅く推移しそうや <span class="conf-mark">🟢</span></li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t3">
+          <h2>③ 🚀 <a href="https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-super-heavy-catch-starlink-satellites" target="_blank" rel="noopener">SpaceX、スターシップ16回目飛行で新型「V3」ブースターのタワーキャッチに成功 — 約2年ぶり快挙、あす2段目の史上初ダブルキャッチへ</a></h2>
+          <figure class="topic-figure"><img src="https://cdn.mos.cms.futurecdn.net/EH3XagqSA858VsgBua2DGm-1920-80.png" alt="スターシップ16回目飛行で発射塔へ帰還するスーパーヘビー・ブースター" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：Space.com / SpaceX</figcaption></figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">前夜版で「21日に再挑戦」と伝えたSpaceXの巨大ロケット「スターシップ」16回目試験飛行が、米東部時間21日午後4時13分（日本時間22日朝6時13分）にテキサス州スターベースから打ち上げられたで。全長124m・ラプター3エンジン33基を積む最新型「バージョン3」のスーパーヘビー・ブースター（Booster 23）は、打ち上げ約6分半後に発射塔の「箸（チョップスティック）」アームでピタッと捕獲成功や。</p>
+          <p class="zakuri">ブースター捕獲は2025年3月の8回目飛行以来ほぼ2年ぶり、V3ブースターとしては史上初やで（<a href="https://www.reuters.com/business/media-telecom/spacex-launches-16th-starship-aiming-first-tower-catch-entire-vehicle-2026-12-21/" target="_blank" rel="noopener">Reuters</a>）。上段の宇宙船「Ship 43」は低軌道でスターリンク衛星24基の展開などを進めたあと、現地22日（日本時間23日）に発射塔への帰還キャッチに挑み、成功すればロケット全体の「完全ダブルキャッチ」という歴史的マイルストーンになるで。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★★☆ ｜ 重要度 ★★★★★ ｜ 確度 🟢</span></p>
+          <ul class="invest-list">
+            <li>📈 <strong>追い風（分析）</strong>：V3の完全再使用が現実味を帯びれば、Starlinkの次世代衛星配備コストが劇的に下がり、宇宙通信・衛星データ関連（日本のQPS研究所やスカパーJSATなど）にも連想買いが波及しやすいで <span class="conf-mark">🟢</span></li>
+            <li>📉 <strong>逆風（分析）</strong>：既存の中小型ロケット事業者や従来型の静止衛星通信キャリアにとっては、打ち上げ単価の価格破壊プレッシャーが一段と強まる見通しや <span class="conf-mark">🟡</span></li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t4">
+          <h2>④ ⚡☢️ <a href="https://www.prnewswire.com/news-releases/vistra-amazon-and-x-energy-partner-to-advance-development-of-1-gigawatt-advanced-nuclear-project-in-pjm-302972446.html" target="_blank" rel="noopener">Amazon・Vistra・X-energy、米ペンシルベニア州で小型モジュール原発（SMR）12基・最大960MWのAI電力計画を発表 — Vistra株が+6.46%急伸</a></h2>
+          <figure class="topic-figure"><img src="https://www.nuclearnewsnetwork.com/images/amazon-vistra-beaver-valley-xe-100-smr-ppa.webp" alt="AmazonとVistra・X-energyの小型モジュール原発SMR計画イメージ" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：Nuclear News Network</figcaption></figure>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 118" role="img" aria-labelledby="chart-us-nuclear" xmlns="http://www.w3.org/2000/svg">
+  <title id="chart-us-nuclear">21日の米原発・AI電力関連株の騰落率（前営業日比）</title>
+  <line x1="160" y1="6" x2="160" y2="112" class="chart-grid"/><text x="150" y="23" text-anchor="end" class="chart-label">Vistra (VST)</text><rect x="160" y="12" width="128.0" height="14" rx="3" class="chart-ok"/><text x="293.0" y="23" class="chart-value">+6.46%</text><text x="150" y="49" text-anchor="end" class="chart-label">Constellation (CEG)</text><rect x="160" y="38" width="51.1" height="14" rx="3" class="chart-ok"/><text x="216.1" y="49" class="chart-value">+2.58%</text><text x="150" y="75" text-anchor="end" class="chart-label">Amazon (AMZN)</text><rect x="160" y="64" width="39.2" height="14" rx="3" class="chart-ok"/><text x="204.2" y="75" class="chart-value">+1.98%</text><text x="150" y="101" text-anchor="end" class="chart-label">Oklo (OKLO)</text><rect x="156.0" y="90" width="4.0" height="14" rx="3" class="chart-fail"/><text x="165.0" y="101" class="chart-value">-0.05%</text>
+</svg>
+            <figcaption class="chart-caption">出典：Yahoo Finance（2026年12月21日NY終値・前営業日比）</figcaption>
+          </figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">米電力大手Vistra、Amazon、次世代原発のX-energyの3社は21日、ペンシルベニア州のビーバーバレー原発敷地内で、小型モジュール原発（SMR）「Xe-100」12基（合計出力最大960MW＝約1GW）の開発に向けた商業契約を結んだと発表したで。AIデータセンターの急増で逼迫する米東部PJM送電網向けに、Amazonが開発資金を拠出して長期の電力購入契約（PPA）を結ぶ仕組みや（<a href="https://www.bloomberg.com/news/articles/2026-12-21/x-energy-surges-on-deal-to-power-amazon-s-ai-with-12-reactors" target="_blank" rel="noopener">Bloomberg</a>）。</p>
+          <p class="zakuri">あわせてAmazonは既存のビーバーバレー原発からも20年間の長期電力購入契約を締結したで。前夜版で伝えた日本の「パワーGX戦略（DC電力が5年後に原発15基分）」と同じ構図が米国でも一気に具体化し、21日のNY市場ではVistra株が148.90ドル（約24,061円、+6.46%）と急伸、Constellation Energyも+2.58%と原発株に買いが広がったわ。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★★★ ｜ 重要度 ★★★★★ ｜ 確度 🟢</span></p>
+          <ul class="invest-list">
+            <li>📈 <strong>追い風（分析）</strong>：米国の独立系発電事業者（Vistra、Constellation）やSMR・ウラン・送変電設備メーカーに加え、日本の重電・原子力関連（三菱重工・日立・東芝系サプライヤー）にも中期的なテーマ追い風やで <span class="conf-mark">🟢</span></li>
+            <li>📉 <strong>逆風（分析）</strong>：最終投資決定（FID）や規制許認可、建設コスト超過のリスクは残るため、実績のない新興SMR専業株はボラティリティに注意が必要や <span class="conf-mark">🟡</span></li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t5">
+          <h2>⑤ 🤖📈 <a href="https://www.fool.com/coverage/stock-market-today/2026/12/21/stock-market-today-dec-21-google-parent-alphabet-rises-on-praise-for-gemini-helium-ai-model/" target="_blank" rel="noopener">Google「Gemini Helium」高評価でAlphabet株+2.72%高 — 米国株はS&amp;P 500が4日続伸（7,349.16）、ナスダック25,000の大台突破</a></h2>
+          <figure class="topic-figure"><img src="https://g.foolcdn.com/image/?url=https%3A%2F%2Fcdn.content.foolcdn.com%2Fimages%2F1umn9qeh%2Fproduction%2F46d0aa12d85410898a3cc3a4f391d8c1faf4a63e-2000x1200.jpg&amp;w=1200&amp;op=resize" alt="Google親会社Alphabetの株価上昇に関するイメージ" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：The Motley Fool</figcaption></figure>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 180" role="img" aria-labelledby="chart-sp500" xmlns="http://www.w3.org/2000/svg">
+  <title id="chart-sp500">S&P 500 終値の推移（12月11日〜21日）</title>
+  <line x1="54" y1="148.0" x2="338" y2="148.0" class="chart-grid"/><text x="50" y="151.5" text-anchor="end" class="chart-axis">6,839</text><line x1="54" y1="105.3" x2="338" y2="105.3" class="chart-grid"/><text x="50" y="108.8" text-anchor="end" class="chart-axis">7,027</text><line x1="54" y1="62.7" x2="338" y2="62.7" class="chart-grid"/><text x="50" y="66.2" text-anchor="end" class="chart-axis">7,215</text><line x1="54" y1="20.0" x2="338" y2="20.0" class="chart-grid"/><text x="50" y="23.5" text-anchor="end" class="chart-axis">7,404</text>
+  <polyline fill="none" points="54.0,96.5 101.3,115.0 148.7,135.6 196.0,117.4 243.3,66.9 290.7,43.2 338.0,32.4" class="chart-line"/>
+  <circle cx="54.0" cy="96.5" r="3" class="chart-dot"/><circle cx="101.3" cy="115.0" r="3" class="chart-dot"/><circle cx="148.7" cy="135.6" r="3" class="chart-dot"/><circle cx="196.0" cy="117.4" r="3" class="chart-dot"/><circle cx="243.3" cy="66.9" r="3" class="chart-dot"/><circle cx="290.7" cy="43.2" r="3" class="chart-dot"/><circle cx="338.0" cy="32.4" r="3" class="chart-dot"/>
+  <text x="54.0" y="168" text-anchor="middle" class="chart-axis">12/11</text><text x="196.0" y="168" text-anchor="middle" class="chart-axis">12/16</text><text x="338.0" y="168" text-anchor="middle" class="chart-axis">12/21</text>
+  <text x="338" y="24.4" text-anchor="end" class="chart-end">7349.16</text>
+</svg>
+            <figcaption class="chart-caption">出典：Yahoo Finance（S&amp;P 500 終値、2026年12月11日〜21日）</figcaption>
+          </figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">21日のNY株式市場は大型ハイテク株が主導して4日続伸し、S&amp;P 500は前営業日比+0.66%の7,349.16と10月初旬以来の長さとなる連勝を記録したで（<a href="https://apnews.com/article/wall-street-stocks-dow-nasdaq-716b4025c51d5d07e58a6dbe9dd2dd18" target="_blank" rel="noopener">AP News</a>）。ナスダック総合も+0.52%の25,017.28と25,000の大台を突破し、NYダウは+225.20ドル（+0.45%）の49,799.83と5万ドル目前まで迫っとる。</p>
+          <p class="zakuri">主役になったのはGoogle親会社Alphabet（GOOGL）で、新公開のAIモデル「Gemini Helium」が競合モデルと同等の性能を低コストで実現していると高評価を受け、出来高を伴って290.16ドル（約46,887円、+2.72%、時価総額3.45兆ドル＝約557兆円）へ上昇したで。年末ラリー期待が強く、きょう22日の東京市場（CME日経先物は61,525円）にも安心感を与えそうや。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★★☆ ｜ 重要度 ★★★★☆ ｜ 確度 🟢</span></p>
+          <ul class="invest-list">
+            <li>📈 <strong>追い風（分析）</strong>：AIの「低コスト化・効率化」が進むと、クラウド基盤と自社AIを両方握るAlphabet・Amazon・Microsoftの利益率改善期待が高まりやすいで <span class="conf-mark">🟢</span></li>
+            <li>📉 <strong>逆風（分析）</strong>：推論コストの価格競争が激化すると、独自エコシステムを持たないAIモデル専業スタートアップの収益化ハードルは上がるな <span class="conf-mark">🟡</span></li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t6">
+          <h2>⑥ 🏦⚠️ <a href="https://www.wsj.com/finance/investing/warning-signs-in-ai-debt-are-making-stock-investors-nervous-5a7c4515" target="_blank" rel="noopener">NY連銀が銀行の「AI関連債務」を重点調査、社債市場にも警戒サイン — トランプ大統領はFRBに3%pt利下げを改めて要求</a></h2>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">NY連銀が米銀の「AI関連債務（データセンターや半導体投資を支える融資）」へのエクスポージャーを重点的に調査しとると、米ニュースサイト・セマフォーが関係者の話として報じたで（<a href="https://fx.minkabu.jp/news/387773" target="_blank" rel="noopener">みんかぶ</a>）。米WSJも21日、オラクルなどAI巨額投資を社債で賄う企業に対し、債券投資家が上乗せ利回り（スプレッド）を強く求め始めていると伝えたわ。</p>
+          <p class="zakuri">一方でトランプ大統領は21日、自身のSNSでFRBに対し改めて利下げを要求。「政策金利を3%ポイント下げれば年間2兆ドル（約323兆円）、10年で20兆ドル（約3,232兆円）の恩恵がある」と主張したけど、具体的な算出根拠は示してへん。株高の裏で「AI投資の借金コスト」と「FRBの独立性」がじわじわ意識されとるで。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★★☆ ｜ 重要度 ★★★★☆ ｜ 確度 🟡</span></p>
+          <ul class="invest-list">
+            <li>📉 <strong>逆風（分析）</strong>：手元キャッシュではなく借入・社債に頼ってAIデータセンターを急拡大させている企業や、融資が偏る一部金融機関は、信用スプレッド拡大局面で売られやすいで <span class="conf-mark">🟡</span></li>
+            <li>📈 <strong>追い風（分析）</strong>：潤沢な自己資金でAI投資を回せる超大型キャッシュリッチ企業（Alphabet・Apple・Microsoftなど）への「質への逃避」が強まりやすいな <span class="conf-mark">🟢</span></li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t7">
+          <h2>⑦ 🛢️🌍 <a href="https://www.reuters.com/business/energy/oil-prices-rise-supply-worries-stoked-by-middle-east-attacks-2026-12-21/" target="_blank" rel="noopener">WTI原油は81.81ドル（約13,220円）へ小幅続伸 — 中東情勢・ホルムズ海峡の輸送リスクと米在庫減少が下支え</a></h2>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 180" role="img" aria-labelledby="chart-oil" xmlns="http://www.w3.org/2000/svg">
+  <title id="chart-oil">WTI原油先物の推移（12月11日〜21日・ドル）</title>
+  <line x1="54" y1="148.0" x2="338" y2="148.0" class="chart-grid"/><text x="50" y="151.5" text-anchor="end" class="chart-axis">$75.4</text><line x1="54" y1="105.3" x2="338" y2="105.3" class="chart-grid"/><text x="50" y="108.8" text-anchor="end" class="chart-axis">$77.8</text><line x1="54" y1="62.7" x2="338" y2="62.7" class="chart-grid"/><text x="50" y="66.2" text-anchor="end" class="chart-axis">$80.1</text><line x1="54" y1="20.0" x2="338" y2="20.0" class="chart-grid"/><text x="50" y="23.5" text-anchor="end" class="chart-axis">$82.5</text>
+  <polyline fill="none" points="54.0,115.4 101.3,109.7 148.7,135.6 196.0,94.9 243.3,37.8 290.7,42.5 338.0,32.4" class="chart-line"/>
+  <circle cx="54.0" cy="115.4" r="3" class="chart-dot"/><circle cx="101.3" cy="109.7" r="3" class="chart-dot"/><circle cx="148.7" cy="135.6" r="3" class="chart-dot"/><circle cx="196.0" cy="94.9" r="3" class="chart-dot"/><circle cx="243.3" cy="37.8" r="3" class="chart-dot"/><circle cx="290.7" cy="42.5" r="3" class="chart-dot"/><circle cx="338.0" cy="32.4" r="3" class="chart-dot"/>
+  <text x="54.0" y="168" text-anchor="middle" class="chart-axis">12/11</text><text x="196.0" y="168" text-anchor="middle" class="chart-axis">12/16</text><text x="338.0" y="168" text-anchor="middle" class="chart-axis">12/21</text>
+  <text x="338" y="24.4" text-anchor="end" class="chart-end">$81.81</text>
+</svg>
+            <figcaption class="chart-caption">出典：Yahoo Finance（WTI原油先物 CL=F、2026年12月11日〜21日）</figcaption>
+          </figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">21日のNY原油先物（WTI）は前営業日比+0.69%の1バレル＝81.81ドル（約13,220円）で引け、先週の8月以来の安値圏から81ドル台後半まで持ち直した状態が続いとるで。中東での攻撃を受けたホルムズ海峡周辺の輸送リスクと米国の原油在庫減少が相場を下支えしとる一方、2027年にかけての需給緩和見通しが上値を抑える綱引きや（<a href="https://www.reuters.com/jp/video/watch/idRW686421122026RP1/" target="_blank" rel="noopener">ロイター</a>）。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★★☆ ｜ 重要度 ★★★☆☆ ｜ 確度 🟢</span></p>
+          <ul class="invest-list">
+            <li>📈 <strong>追い風（分析）</strong>：原油80ドル台＋161円台の円安という組み合わせは、INPEXなど日本の資源・エネルギー株や商社の収益を押し上げやすい環境やで <span class="conf-mark">🟢</span></li>
+            <li>📉 <strong>逆風（分析）</strong>：空運・陸運・化学など燃料コスト比率が高いセクターには、円安とのダブルパンチで利益圧迫要因になるな <span class="conf-mark">🟢</span></li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t8">
+          <h2>⑧ ₿📉 <a href="https://en.macromicro.me/series/4249/bitcoin-usd" target="_blank" rel="noopener">ビットコインは4.5万ドル割れ（44,924ドル＝約726万円、-3.19%）が続く — 株式4連騰の陰で暗号資産は上値重く</a></h2>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 180" role="img" aria-labelledby="chart-btc" xmlns="http://www.w3.org/2000/svg">
+  <title id="chart-btc">ビットコイン（BTC/USD）の推移（12月15日〜21日）</title>
+  <line x1="54" y1="148.0" x2="338" y2="148.0" class="chart-grid"/><text x="50" y="151.5" text-anchor="end" class="chart-axis">$43.6k</text><line x1="54" y1="105.3" x2="338" y2="105.3" class="chart-grid"/><text x="50" y="108.8" text-anchor="end" class="chart-axis">$44.9k</text><line x1="54" y1="62.7" x2="338" y2="62.7" class="chart-grid"/><text x="50" y="66.2" text-anchor="end" class="chart-axis">$46.1k</text><line x1="54" y1="20.0" x2="338" y2="20.0" class="chart-grid"/><text x="50" y="23.5" text-anchor="end" class="chart-axis">$47.4k</text>
+  <polyline fill="none" points="54.0,127.3 101.3,135.6 148.7,109.2 196.0,77.8 243.3,32.4 290.7,54.0 338.0,104.0" class="chart-line"/>
+  <circle cx="54.0" cy="127.3" r="3" class="chart-dot"/><circle cx="101.3" cy="135.6" r="3" class="chart-dot"/><circle cx="148.7" cy="109.2" r="3" class="chart-dot"/><circle cx="196.0" cy="77.8" r="3" class="chart-dot"/><circle cx="243.3" cy="32.4" r="3" class="chart-dot"/><circle cx="290.7" cy="54.0" r="3" class="chart-dot"/><circle cx="338.0" cy="104.0" r="3" class="chart-dot"/>
+  <text x="54.0" y="168" text-anchor="middle" class="chart-axis">12/15</text><text x="196.0" y="168" text-anchor="middle" class="chart-axis">12/18</text><text x="338.0" y="168" text-anchor="middle" class="chart-axis">12/21</text>
+  <text x="338" y="96.0" text-anchor="end" class="chart-end">$44,924</text>
+</svg>
+            <figcaption class="chart-caption">出典：Yahoo Finance（BTC-USD、2026年12月15日〜21日）</figcaption>
+          </figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">前夜版で「米現物ETFからの資金流出で4.5万ドル割れ」と伝えたビットコインは、22日朝時点でも44,923.93ドル（約725.9万円、前日比-3.19%）と弱含みの推移が続いとるで。米国株が4日続伸してナスダックが25,000を突破するリスクオン地合いの中でも、暗号資産だけは年末の換金売りやETF流出の重しが抜けきってへん状況や。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★☆☆ ｜ 重要度 ★★★☆☆ ｜ 確度 🟢</span></p>
+          <ul class="invest-list">
+            <li>📉 <strong>逆風（分析）</strong>：株高に連動できてへん点は短期的な需給の弱さを示しとって、ETFのフローが純流入に転じるまでは暗号資産関連株（マイニング・取引所など）の戻りは鈍そうやで <span class="conf-mark">🟡</span></li>
+          </ul>
+        </article>
+
+        <section id="market">
+          <h2>株式市場・マーケット</h2>
+        <ul class="notes">
+          <li><strong>基準時点</strong>：米国株・個別株は<strong>2026年12月21日（月）のNY終値</strong>に更新したで<br>日本株（日経平均）は<strong>12月21日（月）の東証大引け</strong>、CME日経225先物・ドル円・WTI原油・ビットコインは<strong>22日朝7時13分ごろ時点</strong>の最新値や（円換算はすべて1ドル＝161.59円、出典：Yahoo Finance）</li>
+        </ul>
+          <h3>主要指数</h3>
+        <div class="table-scroll mid">
+          <table>
+            <thead><tr><th scope="col">指標</th><th scope="col">最新値</th><th scope="col">前日比／変化</th></tr></thead>
+            <tbody>
+            <tr><td>S&amp;P 500（21日NY終値）</td><td>7,349.16</td><td>+0.66%（+47.83、4日続伸）</td></tr>
+            <tr><td>ナスダック総合（21日NY終値）</td><td>25,017.28</td><td>+0.52%（+129.10、25,000突破）</td></tr>
+            <tr><td>NYダウ（21日NY終値）</td><td>49,799.83</td><td>+0.45%（+225.20）</td></tr>
+            <tr><td>日経平均（21日東証終値）</td><td>61,438.76円</td><td>+1.58%（+956.41円、3日続伸）</td></tr>
+            <tr><td>CME日経225先物（22日朝）</td><td>61,525円</td><td>+0.04%（現物終値比 +86円）</td></tr>
+            <tr><td>ドル円（USD/JPY・22日07:13）</td><td>161.59円</td><td>+0.06%（前夜161.51円から小幅に円安）</td></tr>
+            <tr><td>WTI原油先物（21日終値）</td><td>81.81ドル（約13,220円）</td><td>+0.69%（+0.56ドル／約+90円）</td></tr>
+            <tr><td>ビットコイン（BTC・22日07:14）</td><td>44,924ドル（約725.9万円）</td><td>-3.19%（-1,482ドル／約-24.0万円）</td></tr>
+            </tbody>
+          </table>
+        </div>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 180" role="img" aria-labelledby="chart-nikkei" xmlns="http://www.w3.org/2000/svg">
+  <title id="chart-nikkei">日経平均終値の推移（12月11日〜21日）</title>
+  <line x1="54" y1="148.0" x2="338" y2="148.0" class="chart-grid"/><text x="50" y="151.5" text-anchor="end" class="chart-axis">5.71万</text><line x1="54" y1="105.3" x2="338" y2="105.3" class="chart-grid"/><text x="50" y="108.8" text-anchor="end" class="chart-axis">5.87万</text><line x1="54" y1="62.7" x2="338" y2="62.7" class="chart-grid"/><text x="50" y="66.2" text-anchor="end" class="chart-axis">6.03万</text><line x1="54" y1="20.0" x2="338" y2="20.0" class="chart-grid"/><text x="50" y="23.5" text-anchor="end" class="chart-axis">6.19万</text>
+  <polyline fill="none" points="54.0,135.6 101.3,105.8 148.7,118.7 196.0,123.1 243.3,77.0 290.7,57.9 338.0,32.4" class="chart-line"/>
+  <circle cx="54.0" cy="135.6" r="3" class="chart-dot"/><circle cx="101.3" cy="105.8" r="3" class="chart-dot"/><circle cx="148.7" cy="118.7" r="3" class="chart-dot"/><circle cx="196.0" cy="123.1" r="3" class="chart-dot"/><circle cx="243.3" cy="77.0" r="3" class="chart-dot"/><circle cx="290.7" cy="57.9" r="3" class="chart-dot"/><circle cx="338.0" cy="32.4" r="3" class="chart-dot"/>
+  <text x="54.0" y="168" text-anchor="middle" class="chart-axis">12/11</text><text x="196.0" y="168" text-anchor="middle" class="chart-axis">12/16</text><text x="338.0" y="168" text-anchor="middle" class="chart-axis">12/21</text>
+  <text x="338" y="24.4" text-anchor="end" class="chart-end">61,439円</text>
+</svg>
+            <figcaption class="chart-caption">出典：Yahoo Finance（日経平均 ^N225 終値、2026年12月11日〜21日）</figcaption>
+          </figure>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 180" role="img" aria-labelledby="chart-usdjpy" xmlns="http://www.w3.org/2000/svg">
+  <title id="chart-usdjpy">ドル円（USD/JPY）の推移（12月11日〜21日）</title>
+  <line x1="54" y1="148.0" x2="338" y2="148.0" class="chart-grid"/><text x="50" y="151.5" text-anchor="end" class="chart-axis">161.3円</text><line x1="54" y1="105.3" x2="338" y2="105.3" class="chart-grid"/><text x="50" y="108.8" text-anchor="end" class="chart-axis">161.6円</text><line x1="54" y1="62.7" x2="338" y2="62.7" class="chart-grid"/><text x="50" y="66.2" text-anchor="end" class="chart-axis">161.9円</text><line x1="54" y1="20.0" x2="338" y2="20.0" class="chart-grid"/><text x="50" y="23.5" text-anchor="end" class="chart-axis">162.2円</text>
+  <polyline fill="none" points="54.0,114.4 101.3,135.6 148.7,86.1 196.0,81.9 243.3,32.4 290.7,122.9 338.0,110.2" class="chart-line"/>
+  <circle cx="54.0" cy="114.4" r="3" class="chart-dot"/><circle cx="101.3" cy="135.6" r="3" class="chart-dot"/><circle cx="148.7" cy="86.1" r="3" class="chart-dot"/><circle cx="196.0" cy="81.9" r="3" class="chart-dot"/><circle cx="243.3" cy="32.4" r="3" class="chart-dot"/><circle cx="290.7" cy="122.9" r="3" class="chart-dot"/><circle cx="338.0" cy="110.2" r="3" class="chart-dot"/>
+  <text x="54.0" y="168" text-anchor="middle" class="chart-axis">12/11</text><text x="196.0" y="168" text-anchor="middle" class="chart-axis">12/16</text><text x="338.0" y="168" text-anchor="middle" class="chart-axis">12/21</text>
+  <text x="338" y="102.2" text-anchor="end" class="chart-end">161.59円</text>
+</svg>
+            <figcaption class="chart-caption">出典：Yahoo Finance（ドル円 JPY=X、2026年12月11日〜21日）</figcaption>
+          </figure>
+
+          <h3>注目個別株（21日NY終値・円換算付き）</h3>
+        <div class="table-scroll mid">
+          <table>
+            <thead><tr><th scope="col">銘柄</th><th scope="col">最新値</th><th scope="col">前日比</th></tr></thead>
+            <tbody>
+            <tr><td>NVIDIA（NVDA）</td><td>141.44ドル（約22,855円）</td><td>+0.16%</td></tr>
+            <tr><td>Tesla（TSLA）</td><td>391.54ドル（約63,269円）</td><td>-0.46%</td></tr>
+            <tr><td>Apple（AAPL）</td><td>342.01ドル（約55,265円）</td><td>+1.26%</td></tr>
+            <tr><td>Alphabet（GOOGL）</td><td>290.16ドル（約46,887円）</td><td>+2.72%</td></tr>
+            <tr><td>Amazon（AMZN）</td><td>269.62ドル（約43,568円）</td><td>+1.98%</td></tr>
+            <tr><td>Microsoft（MSFT）</td><td>458.76ドル（約74,131円）</td><td>+1.46%</td></tr>
+            <tr><td>Meta（META）</td><td>722.49ドル（約116,747円）</td><td>+1.41%</td></tr>
+            <tr><td>Vistra（VST・米電力/原発）</td><td>148.90ドル（約24,061円）</td><td>+6.46%</td></tr>
+            <tr><td>Constellation Energy（CEG）</td><td>280.73ドル（約45,363円）</td><td>+2.58%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </section>
+
+        <section id="future">
+          <h2>5〜10年後に効く技術</h2>
+        <ul>
+          <li><strong>完全再使用ロケット（V3ブースター＋宇宙船ダブルキャッチ）と軌道インフラ革命</strong>：スターシップ16回目のV3ブースター捕獲成功で、超大型ロケットの「飛行機並みの高頻度運用」が一歩近づいたで。5〜10年後には衛星通信・宇宙データセンター・軌道製造の参入障壁が根本から書き換わるはずや</li>
+          <li><strong>AIデータセンター直結の次世代小型モジュール原発（SMR・1GW級）</strong>：Amazon×Vistra×X-energyの12基・960MW計画は、ビッグテックが「自社AI専用の無炭素ベースロード電源」を直接確保する時代の幕開けや。日本の原発立地DCと合わせ、電力×AIインフラは今後10年の最重要投資軸になるで</li>
+        </ul>
+        </section>
+
+        <section id="summary">
+          <h2>今朝のまとめ 3点</h2>
+        <ul>
+          <li><strong>米下院がAI半導体対中規制法案を331対0で可決も、NVIDIAは+0.16%と底堅く通過</strong>：悪材料を冷静に消化して米国株は4日続伸、きょうの東京市場も61,500円台スタートが視野に入っとるで</li>
+          <li><strong>「宇宙（SpaceX V3キャッチ成功）」と「AI電力（Amazon×SMR12基）」で実体のある前進</strong>：AI相場は半導体チップ単体から、電力（原発・送配電）と宇宙通信インフラへと裾野が広がっとるな</li>
+          <li><strong>株高の裏で「AI関連債務（NY連銀調査・社債スプレッド）」は要チェック</strong>：キャッシュ創出力の強い超大型テックと、借入依存のAI関連企業の選別がこれから一段と進みそうやで</li>
+        </ul>
+        </section>
+      </article>
+      <footer class="site-footer">
+        <p><a href="../index.html">最新号</a> · <a href="../archive.html">バックナンバー</a></p>
+      </footer>
+    </main>
+    <button type="button" class="to-top" id="to-top" aria-hidden="true" tabindex="-1">↑ トップへ</button>
+    <script src="../assets/app.js"></script>
+    <script>
+(function () {
+  function dropBlankFigure(img) {
+    if (!img || img.naturalWidth >= 8) return;
+    var fig = img.closest("figure");
+    if (fig) fig.remove();
+  }
+  var imgs = document.querySelectorAll(".topic-figure img");
+  for (var i = 0; i < imgs.length; i++) {
+    imgs[i].addEventListener("load", function () { dropBlankFigure(this); });
+    imgs[i].addEventListener("error", function () {
+      var fig = this.closest("figure");
+      if (fig) fig.remove();
+    });
+    if (imgs[i].complete) dropBlankFigure(imgs[i]);
+  }
+})();
+    </script>
+  </body>
+</html>
