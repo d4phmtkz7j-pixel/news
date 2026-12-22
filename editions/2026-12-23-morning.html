@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+(function () {
+  try {
+    var fs = localStorage.getItem("fontSize");
+    var theme = localStorage.getItem("theme");
+    if (fs === "sm" || fs === "md" || fs === "lg" || fs === "xl") {
+      document.documentElement.setAttribute("data-font-size", fs);
+    }
+    if (theme === "light" || theme === "dark") {
+      document.documentElement.setAttribute("data-theme", theme);
+    }
+  } catch (e) {}
+})();
+</script>
+    <title>☀️ 世界トレンドTOP10｜12月23日（水）朝版</title>
+    <meta name="description" content="12/23（水）朝7時台時点や、SpaceXスターシップ16回目がShip 43のタワーキャッチに成功して史上初の完全ダブルキャッチ達成、S&PがNVIDIAをAA-へ1段階格下げし米半導体株急落＆ナスダック-1.08%、WTI原油は+3.15%の84.52ドル、ビットコインは朝方に48,739ドル（+8.35%）へ急騰したで">
+    <link rel="canonical" href="https://d4phmtkz7j-pixel.github.io/news/editions/2026-12-23-morning.html">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='6' fill='%23c4351b'/%3E%3Cpath stroke='%23c4351b' stroke-width='2' stroke-linecap='round' d='M16 3v4M16 25v4M3 16h4M25 16h4M7 7l2.5 2.5M22.5 22.5L25 25M25 7l-2.5 2.5M9.5 22.5L7 25'/%3E%3C/svg%3E">
+    <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="../assets/style.css?v=20261219-headlink">
+    <style>
+      .topic {
+        padding: 1.15rem 1.05rem 1.25rem;
+        overflow: hidden;
+      }
+
+      .topic h2 {
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+      }
+
+      .topic h2 a::after {
+        white-space: nowrap;
+      }
+
+      .topic-figure {
+        margin: 0.9rem 0 1rem;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .topic-figure img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+      }
+
+      .block-title {
+        display: block;
+        width: fit-content;
+        max-width: 100%;
+        margin: 1.05rem 0 0.65rem;
+        padding: 0.28rem 0.75rem;
+        border-left: 3px solid var(--accent);
+        background: var(--accent-soft);
+        border-radius: 0 10px 10px 0;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        font-weight: 700;
+      }
+
+      .zakuri {
+        margin: 0.15rem 0 0.2rem;
+        line-height: 1.7;
+      }
+
+      .zakuri + .zakuri {
+        margin-top: 0.7rem;
+      }
+
+      .zakuri a {
+        overflow-wrap: anywhere;
+      }
+
+      .score-row {
+        margin: 0.15rem 0 0.7rem;
+      }
+
+      .invest-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0.5rem;
+      }
+
+      .invest-list li {
+        margin: 0;
+        padding: 0.6rem 0.75rem;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+      }
+
+      .invest-list .conf-mark {
+        white-space: nowrap;
+      }
+
+      @media (max-width: 420px) {
+        .score-row .pill {
+          white-space: normal;
+        }
+      }
+
+      .fx-note {
+        margin: 0.55rem 0 0.2rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+        line-height: 1.55;
+      }
+
+      .chart-block {
+        margin: 0.85rem 0 1rem;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .chart-svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-width: 100%;
+      }
+
+      @media (min-width: 640px) {
+        .chart-svg {
+          max-width: 420px;
+        }
+      }
+
+      .chart-caption {
+        margin: 0.35rem 0 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+        line-height: 1.5;
+      }
+
+      .chart-grid { stroke: var(--line); stroke-width: 1; }
+      .chart-line { stroke: var(--accent); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+      .chart-dot { fill: var(--accent); }
+      .chart-bar { fill: var(--accent); }
+      .chart-bar-alt { fill: var(--star); }
+      .chart-ok { fill: var(--green-fg); }
+      .chart-fail { fill: var(--accent); }
+      .chart-scrub { fill: var(--star); }
+      .chart-axis, .chart-label, .chart-value, .chart-end, .chart-flight {
+        fill: var(--ink);
+        font-family: inherit;
+      }
+      .chart-axis { font-size: 10px; fill: var(--muted); }
+      .chart-label { font-size: 11px; }
+      .chart-value, .chart-end { font-size: 11px; font-weight: 700; }
+      .chart-flight { font-size: 9px; fill: #fffdf8; font-weight: 700; }
+      html[data-theme="dark"] .chart-flight { fill: #1c1915; }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme="light"]) .chart-flight { fill: #1c1915; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#top">本文へ</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="../index.html">☀️ 世界トレンド</a>
+        <div class="font-switch" role="group" aria-label="文字サイズ">
+          <button type="button" class="ctrl" data-font="sm" aria-pressed="false">A-</button>
+          <button type="button" class="ctrl" data-font="md" aria-pressed="true">標準</button>
+          <button type="button" class="ctrl" data-font="lg" aria-pressed="false">A+</button>
+          <button type="button" class="ctrl" data-font="xl" aria-pressed="false">特大</button>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="ctrl" id="theme-toggle" aria-label="テーマを切り替え">
+            <span class="when-light">🌙</span><span class="when-dark">☀️</span>
+          </button>
+          <a class="ctrl" href="../archive.html">バックナンバー</a>
+        </div>
+      </div>
+    </header>
+    <main id="top" tabindex="-1">
+      <article>
+        <h1 class="page-title">☀️ 世界トレンドTOP10｜12月23日（水）朝版</h1>
+        <p class="subtitle">12/23（水）朝7時台時点や、昨夜版（12/22夜）以降の米国市場・宇宙・AI・エネルギーの重要ニュースを投資目線でまとめたで</p>
+        <p class="fx-note">※1ドル＝161.61円で換算（Yahoo Finance USD/JPY、2026年12月23日7時台時点）</p>
+        <section id="intro">
+          <h2>今朝の結論3点と見方</h2>
+        <ul>
+          <li><strong>SpaceXスターシップ16回目、史上初の「完全ダブルキャッチ」達成</strong>：ブースター（Booster 23）に続いて、2段目「Ship 43」も日本時間23日朝4時45分ごろに発射タワーのロボットアームでキャッチ成功や。Starlink V3衛星24基の軌道投入も含め、軌道ロケット史上初の完全回収をやり遂げたで</li>
+          <li><strong>S&amp;PがNVIDIAを1段階格下げ（AA→AA-）＆対中規制の余波で米半導体株が急落</strong>：NVIDIAが-4.60%、AMDが-5.80%、Intelが-3.94%と売られ、ナスダックは-1.08%、S&amp;P500は5日ぶり反落（-0.42%）や。大阪取引所の夜間取引で日経平均先物も230円安の6万810円まで下げとる</li>
+          <li><strong>WTI原油が+3.15%急伸し84.52ドル（約13,659円）、ビットコインは朝方に48,739ドル（約787.7万円）へ+8.35%急騰</strong>：中東・ホルムズ海峡の船舶攻撃激化で原油が跳ね、米10年債利回りも2日連続5%超え（5.011%）や。今夜（23日夜）発表の米11月PCE物価指数が最大のヤマ場になるで</li>
+        </ul>
+        <div class="legend"><p class="legend-title"><strong>凡例（確度）</strong></p><ul class="legend-list"><li><span class="pill conf-high">🟢</span><strong>高い</strong><span>公式発表や複数の大手報道</span></li><li><span class="pill conf-mid">🟡</span><strong>中くらい</strong><span>大手1社のみ・続報待ち</span></li><li><span class="pill conf-low">🔴</span><strong>低い</strong><span>SNSや未確認情報</span></li></ul></div>
+        </section>
+
+        <article class="topic" id="t1">
+          <h2>① 🌨️ 災害・気象まとめ</h2>
+          <figure class="topic-figure"><img src="https://gvs.weathernews.jp/s/topics/img/202612/202612230031_top_img_A.png?1797969975" alt="12月23日の全国天気予報マップ" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：ウェザーニュース</figcaption></figure>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 116" role="img" aria-labelledby="chart-weather-temp" xmlns="http://www.w3.org/2000/svg">
+  <title id="chart-weather-temp">12月23〜24日の大阪と那覇の予想気温（気象庁）</title>
+  <text x="116" y="22" text-anchor="end" class="chart-label">大阪 23日最高</text>
+  <rect x="122" y="11" width="98.0" height="14" rx="3" class="chart-bar"/>
+  <text x="226.0" y="22" class="chart-value">14℃</text>
+  <text x="116" y="48" text-anchor="end" class="chart-label">大阪 24日最低</text>
+  <rect x="122" y="37" width="56.0" height="14" rx="3" class="chart-bar-alt"/>
+  <text x="184.0" y="48" class="chart-value">8℃</text>
+  <text x="116" y="74" text-anchor="end" class="chart-label">那覇 23日最高</text>
+  <rect x="122" y="63" width="161.0" height="14" rx="3" class="chart-bar"/>
+  <text x="289.0" y="74" class="chart-value">23℃</text>
+  <text x="116" y="100" text-anchor="end" class="chart-label">那覇 24日最低</text>
+  <rect x="122" y="89" width="133.0" height="14" rx="3" class="chart-bar-alt"/>
+  <text x="261.0" y="100" class="chart-value">19℃</text>
+</svg>
+            <figcaption class="chart-caption">出典：気象庁（大阪・那覇の12月23日〜24日予想気温）</figcaption>
+          </figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">昨夜21時01分の茨城県南部（M3.3・最大震度1）以降、今朝7時台までに国内で目立った新しい地震は観測されてへんで（<a href="https://www.jma.go.jp/bosai/quake/data/list.json" target="_blank" rel="noopener">気象庁</a>）。今日23日（水）は全国的にゆっくり天気下り坂やけど、昼間の寒さは控えめな見込みや（<a href="https://weathernews.jp/news/202612/230031/" target="_blank" rel="noopener">ウェザーニュース</a>）。</p>
+          <p class="zakuri">大阪は「晴れ 後 くもり 夜遅く 雨」で最高14℃（夜18〜24時の降水確率60%）、沖縄本島（那覇）は前線の影響で「くもり 時々 雨」・最高23℃（24日朝最低19℃）の予報やで（<a href="https://www.jma.go.jp/bosai/forecast/" target="_blank" rel="noopener">気象庁</a>）。注意したいのは今週末で、26日（土）〜27日（日）ごろは強い寒気で西日本でも警報級の大雪のおそれが出とるから、年末の移動予定は早めに確認しとくと安心や（<a href="https://newsdig.tbs.co.jp/articles/-/3174106" target="_blank" rel="noopener">TBS NEWS DIG</a>）。</p>
+        </article>
+
+        <article class="topic" id="t2">
+          <h2>② 🚀 <a href="https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-ship-upper-stage-chopsticks-catch-starbase" target="_blank" rel="noopener">SpaceXスターシップ16回目、2段目「Ship 43」もタワーキャッチ成功 — 軌道ロケット史上初の完全ダブルキャッチ達成</a></h2>
+          <figure class="topic-figure"><img src="https://cdn.mos.cms.futurecdn.net/o3LMm9U3zJFcvCQ8dFvajk-2560-80.jpg" alt="SpaceXスターシップの発射・回収の様子" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：Space.com</figcaption></figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">昨夜版で「日本時間23日朝4時台に予定」と伝えた続報や！SpaceXは22日19時45分UTC（日本時間23日4時45分）ごろ、米テキサス州スターベースの発射タワーでスターシップ2段目「Ship 43」のロボットアームによるキャッチに成功したで（<a href="https://www.drohnen.de/112906/starship-flight-16-double-catch-en/" target="_blank" rel="noopener">Drohnen.de</a>）。前日に回収した1段目「Booster 23」と合わせ、同一フライトで上下2段とも発射タワーに回収したのは軌道ロケット史上初や（<a href="https://asia.nikkei.com/business/aerospace-defense-industries/spacex-scores-its-first-double-catch-of-starship" target="_blank" rel="noopener">Nikkei Asia</a>）。</p>
+          <p class="zakuri">Ship 43は約22.5時間の飛行中に次世代通信衛星「Starlink V3」24基の軌道投入も完了したんよ。イーロン・マスクCEOは「シップもブースターも状態は良好で、再飛行させる」とコメントし、SpaceX幹部も「ロケット工学の聖杯（Holy Grail）を達成した」と語っとる。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★★★ ｜ 重要度 ★★★★★ ｜ 確度 🟢</span></p>
+          <ul class="invest-list">
+            <li>📈 <strong>追い風（分析）</strong>：完全再使用の実証で打ち上げ単価の劇的な低下に現実味が出たで。Starlink V3の大量展開が加速すれば、宇宙通信インフラ・衛星部品・地上局サプライチェーンや宇宙関連株の評価見直しにつながりやすい <span class="conf-mark">🟢</span></li>
+            <li>📉 <strong>逆風（分析）</strong>：使い捨て型や部分再使用型の競合ロケット事業者、既存の静止衛星通信勢にとってはコスト競争力の格差が一段と広がる逆風になるかもしれん <span class="conf-mark">🟡</span></li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t3">
+          <h2>③ 🇺🇸📉 <a href="https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html" target="_blank" rel="noopener">S&amp;PがNVIDIAを「AA-」へ1段階格下げ — 半導体株急落でナスダック-1.08%、S&amp;P500は5日ぶり反落</a></h2>
+          <figure class="topic-figure"><img src="https://image.cnbcfm.com/api/v1/image/108564005-1796329524505-gettyimages-2308121644-090a2947_mh5kozwl.jpeg?v=1796329571&w=1920&h=1080" alt="米議会での聴聞会を後にするNVIDIAのジェンスン・フアンCEO" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：CNBC（Reuters写真）</figcaption></figure>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 182" role="img" aria-labelledby="chart-us-stocks" xmlns="http://www.w3.org/2000/svg">
+  <title id="chart-us-stocks">12月22日の米国市場・主な半導体・ハイテク株の騰落率（前日比）</title>
+  <line x1="250" y1="6" x2="250" y2="176" class="chart-grid"/>
+  <text x="4" y="23" class="chart-label">AMD</text><rect x="134.0" y="12" width="116.0" height="14" rx="3" class="chart-fail"/><text x="129.0" y="23" text-anchor="end" class="chart-value">-5.80%</text>
+  <text x="4" y="47" class="chart-label">NVIDIA</text><rect x="158.0" y="36" width="92.0" height="14" rx="3" class="chart-fail"/><text x="153.0" y="47" text-anchor="end" class="chart-value">-4.60%</text>
+  <text x="4" y="71" class="chart-label">Intel</text><rect x="171.2" y="60" width="78.8" height="14" rx="3" class="chart-fail"/><text x="166.2" y="71" text-anchor="end" class="chart-value">-3.94%</text>
+  <text x="4" y="95" class="chart-label">Apple</text><rect x="247.2" y="84" width="2.8" height="14" rx="3" class="chart-fail"/><text x="242.2" y="95" text-anchor="end" class="chart-value">-0.14%</text>
+  <text x="4" y="119" class="chart-label">Alphabet</text><rect x="248.0" y="108" width="2.0" height="14" rx="3" class="chart-fail"/><text x="243.0" y="119" text-anchor="end" class="chart-value">-0.08%</text>
+  <text x="4" y="143" class="chart-label">Microsoft</text><rect x="250.0" y="132" width="2.0" height="14" rx="3" class="chart-ok"/><text x="257.0" y="143" text-anchor="start" class="chart-value">+0.03%</text>
+  <text x="4" y="167" class="chart-label">Tesla</text><rect x="250.0" y="156" width="3.2" height="14" rx="3" class="chart-ok"/><text x="258.2" y="167" text-anchor="start" class="chart-value">+0.16%</text>
+</svg>
+            <figcaption class="chart-caption">出典：Yahoo Finance（12月22日NY終値・前日比）</figcaption>
+          </figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">昨夜版で伝えた米議会のAI半導体対中輸出規制法案に追い打ちをかける動きが出たで。格付け大手S&amp;Pグローバル・レーティングスは22日、NVIDIAの長期信用格付けを「AA」から「AA-」へ1段階引き下げ、見通しも「ネガティブ」にしたんや。輸出管理違反の疑いや進行中の調査、経営陣の監督体制の不備を理由に挙げとる。</p>
+          <p class="zakuri">これを受けて22日のNY市場は半導体株が全面安となり、NVIDIAは-4.60%の134.93ドル（約21,806円）、AMDは-5.80%、Intelは-3.94%と急落したで（<a href="https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212427266.html" target="_blank" rel="noopener">AP / Yahoo Finance</a>）。S&amp;P500は-0.42%の7,318.07と5日ぶり反落、ナスダックは-1.08%、大取夜間取引の日経平均先物も230円安の6万810円で引けとる（<a href="https://www.nikkei.com/article/DGXZQOFL230240T21C26A2000000/" target="_blank" rel="noopener">日経新聞</a>）。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★★★ ｜ 重要度 ★★★★★ ｜ 確度 🟢</span></p>
+          <ul class="invest-list">
+            <li>📉 <strong>逆風（分析）</strong>：輸出規制法案＋格下げのダブルパンチで、今日の東京市場でもアドバンテストや東京エレクトロンなど半導体関連は寄り付きから売られやすい地合いや。AIクレジット市場全体のリスクプレミアム上昇にも要注意やで <span class="conf-mark">🟢</span></li>
+            <li>📈 <strong>追い風（分析）</strong>：一方でS&amp;P500構成銘柄の過半数は値上がりし、NYダウも-0.04%とほぼ横ばいやった。半導体から内需・ディフェンシブ・自動車などへの資金ローテーションは進みやすいかもしれん <span class="conf-mark">🟡</span></li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t4">
+          <h2>④ 🛢️🌍 <a href="https://www.cnbctv18.com/market/commodities/crude-oil-prices-today-brent-wti-strait-of-hormuz-attacks-us-iran-war-eisenkot-trump-meeting-irgc-blockade-20058509.htm" target="_blank" rel="noopener">WTI原油が+3.15%急伸し84.52ドル（約13,659円） — ホルムズ海峡の船舶攻撃激化でブレントは91.52ドル（約14,791円）</a></h2>
+          <figure class="topic-figure"><img src="https://images.cnbctv18.com/uploads/2026/10/crude-oil-coal-2026-10-552eac687ced1703972232cff80eda51.jpg?im=FitAndFill,width=1200,height=675" alt="原油関連施設のイメージ" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：CNBC TV18</figcaption></figure>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 180" role="img" aria-labelledby="chart-oil" xmlns="http://www.w3.org/2000/svg">
+  <title id="chart-oil">WTI原油先物の終値推移（12月15日〜22日・ドル）</title>
+  <line x1="56" y1="148.0" x2="336" y2="148.0" class="chart-grid"/>
+  <text x="50" y="151.5" text-anchor="end" class="chart-axis">$74.8</text>
+  <line x1="56" y1="85.0" x2="336" y2="85.0" class="chart-grid"/>
+  <text x="50" y="88.5" text-anchor="end" class="chart-axis">$80.3</text>
+  <line x1="56" y1="22.0" x2="336" y2="22.0" class="chart-grid"/>
+  <text x="50" y="25.5" text-anchor="end" class="chart-axis">$85.8</text>
+  <polyline fill="none" points="56.0,133.5 112.0,107.5 168.0,71.1 224.0,74.1 280.0,66.2 336.0,36.5" class="chart-line"/>
+  <circle cx="56.0" cy="133.5" r="2.8" class="chart-dot"/>
+  <text x="56.0" y="164" text-anchor="middle" class="chart-axis">12/15</text>
+  <circle cx="112.0" cy="107.5" r="2.8" class="chart-dot"/>
+  <text x="112.0" y="164" text-anchor="middle" class="chart-axis">12/16</text>
+  <circle cx="168.0" cy="71.1" r="2.8" class="chart-dot"/>
+  <text x="168.0" y="164" text-anchor="middle" class="chart-axis">12/17</text>
+  <circle cx="224.0" cy="74.1" r="2.8" class="chart-dot"/>
+  <text x="224.0" y="164" text-anchor="middle" class="chart-axis">12/18</text>
+  <circle cx="280.0" cy="66.2" r="2.8" class="chart-dot"/>
+  <text x="280.0" y="164" text-anchor="middle" class="chart-axis">12/21</text>
+  <circle cx="336.0" cy="36.5" r="3.8" class="chart-dot"/>
+  <text x="336.0" y="164" text-anchor="middle" class="chart-axis">12/22</text>
+  <text x="332.0" y="28.5" text-anchor="end" class="chart-end">$84.5</text>
+</svg>
+            <figcaption class="chart-caption">出典：Yahoo Finance（WTI原油先物 CL=F、12月15日〜22日終値）</figcaption>
+          </figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">昨夜版時点で82.74ドルやったWTI原油先物が、22日の米市場でさらに一段高となって+3.15%の84.52ドル（約13,659円）まで跳ね上がったで。ブレント原油も91.52ドル（約14,791円）まで上昇しとる（<a href="https://finance.yahoo.com/quote/CL=F/" target="_blank" rel="noopener">Yahoo Finance</a>）。</p>
+          <p class="zakuri">背景にあるんはペルシャ湾・ホルムズ海峡での商業船舶への攻撃激化と、米・イスラエルによるイラン情勢の次の一手をめぐる緊張再燃や（<a href="https://www.wsj.com/business/energy-oil/oil-prices-rise-as-escalating-middle-east-shipping-risks-threaten-flows-5e0bae13" target="_blank" rel="noopener">WSJ</a>）。ブレント原油は年初来で50%超の上昇ペースになっていて、インフレ再燃リスクとして株式・債券市場の重しになりつつあるで。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★★☆ ｜ 重要度 ★★★★☆ ｜ 確度 🟢</span></p>
+          <ul class="invest-list">
+            <li>📈 <strong>追い風（分析）</strong>：INPEXなどエネルギー開発・資源株、タンカー運賃上昇の恩恵を受けやすい海運株、さらにエネルギー自給・再エネ・原子力関連には短期的な追い風になりやすいで <span class="conf-mark">🟢</span></li>
+            <li>📉 <strong>逆風（分析）</strong>：原油高×1ドル161円台の円安の組み合わせは日本の輸入コストを直撃するから、航空・陸運・電力・食品など燃料コスト負担の重い業種には逆風や <span class="conf-mark">🟢</span></li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t5">
+          <h2>⑤ 🤖 <a href="https://www.cnet.com/tech/services-and-software/anthropic-releases-claude-opus-5-6-and-claude-sonnet-5-6/" target="_blank" rel="noopener">Anthropicが「Claude Opus 5.6」「Sonnet 5.6」をリリース — OpenAIとのモデル攻勢が加速し2027年はさらに激戦へ</a></h2>
+          <figure class="topic-figure"><img src="https://www.cnet.com/wp-content/uploads/sites/2/Hero-Claude-Opus-5.6-and-Sonnet-5.6.jpg" alt="Anthropic Claude Opus 5.6とSonnet 5.6の発表イメージ" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：CNET（Anthropic）</figcaption></figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">米AI大手のAnthropicが新モデル「Claude Opus 5.6」と「Claude Sonnet 5.6」を発表したで。前世代を上回る性能に加え、悪用を防ぐセキュリティ面のセーフガードを大幅強化したのが特徴で、Opus 5.6は性能の高さを踏まえて安全対策を詰めるため意図的に公開を遅らせとったんや。</p>
+          <p class="zakuri">また年末年始のホリデー期間中は一部有料プランの利用上限を2倍にするキャンペーンも打ち出しとる。年末にかけてOpenAIとAnthropicが矢継ぎ早に新モデルを投入しとる状況で、2027年はさらに激しいモデル開発・顧客争奪戦になりそうやで（<a href="https://www.cnbc.com/2026/12/22/openai-anthropic-prep-for-chaotic-2027-with-numerous-model-rollouts.html" target="_blank" rel="noopener">CNBC</a>）。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★★☆ ｜ 重要度 ★★★★☆ ｜ 確度 🟢</span></p>
+          <ul class="invest-list">
+            <li>📈 <strong>追い風（分析）</strong>：モデル更新ペースが落ちへんということは、推論・学習用のデータセンター電力やクラウド基盤の需要が2027年も底堅い裏付けになるで。AWS（Amazon）やGoogle Cloudなど提携クラウド勢にもプラス材料や <span class="conf-mark">🟡</span></li>
+            <li>📉 <strong>逆風（分析）</strong>：利用上限2倍など実質的な値下げ競争が続くと、AIモデル専業の粗利率が圧迫されやすく、差別化できへん中堅SaaS企業には厳しい環境が続きそうやな <span class="conf-mark">🟡</span></li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t6">
+          <h2>⑥ 🇺🇸🏦 <a href="https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html" target="_blank" rel="noopener">米10年債利回りが2日連続で5.0%超え（5.011%） — 今夜（23日夜）の米11月PCE物価指数待ちで金利高止まり</a></h2>
+          <figure class="topic-figure"><img src="https://image.cnbcfm.com/api/v1/image/108575664-1797878586460-gettyimages-2310393861-ANTHROPIC_NASDAQ_100.jpeg?v=1797878709&w=1920&h=1080" alt="ニューヨーク証券取引所のトレーダーたち" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：CNBC（Reuters写真）</figcaption></figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">22日の米国債市場では、指標の10年債利回りが5.011%と2日連続で節目の5%を上回って引けたで。30年債は5.409%、2年債は4.848%と軒並み高水準で推移しとる。</p>
+          <p class="zakuri">クリスマス週で取引参加者が減るなか、市場の視線は今夜（23日夜）に発表される11月の米個人消費支出（PCE）物価指数に一点集中や。FRBが最も重視するインフレ指標なだけに、原油高と重なって予想を上振れすれば、利下げ期待の後退とハイテク株売りにつながりかねへん場面やで。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★★☆ ｜ 重要度 ★★★★☆ ｜ 確度 🟢</span></p>
+          <ul class="invest-list">
+            <li>📉 <strong>逆風（分析）</strong>：米10年債5%台が定着すると、PERの高いグロース株やAI関連株のバリュエーションには強い下押し圧力がかかるで。今夜のPCE結果次第でボラティリティが跳ねやすい <span class="conf-mark">🟢</span></li>
+            <li>📈 <strong>追い風（分析）</strong>：金利高止まりは日米金利差を通じて1ドル161円台の円安を支えやすく、日本の輸出株や利ざや改善が見込める銀行株には下支え要因になり得るで <span class="conf-mark">🟡</span></li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t7">
+          <h2>⑦ 🚗⚡ <a href="https://www.tipranks.com/news/tesla-stock-tsla-price-target-raised-at-piper-sandler-heres-whats-driving-the-optimism" target="_blank" rel="noopener">Tesla株がハイテク安の中で逆行高（+0.16%、392.16ドル＝約63,377円） — Piper Sandlerが目標株価を490ドル（約79,189円）へ引き上げ</a></h2>
+          <figure class="topic-figure"><img src="https://blog.tipranks.com/cdn-cgi/image/width=1200,height=675,fit=cover/wp-content/uploads/2026/12/shutterstock_2833748975.jpg" alt="Tesla車両のイメージ" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：TipRanks</figcaption></figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">半導体株を中心にナスダックが1%超下げた22日の米市場で、Tesla株は+0.16%の392.16ドル（約63,377円）と逆行高で踏ん張ったで。米調査会社Piper Sandlerのアナリスト、アレクサンダー・ポッター氏が投資判断「買い（Buy）」を据え置いたうえで、1株当たり利益（EPS）予想の上方修正に伴い目標株価を475ドル（約76,765円）から490ドル（約79,189円）へ引き上げたんや。</p>
+          <p class="zakuri">先週にもSeaport Researchが2027年に向けたFSD（完全自動運転）の進展を評価して目標株価を475ドルから483ドル（約78,058円）へ引き上げとって、自動運転や収益性への強気な見方が相次いどるで。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★★☆ ｜ 重要度 ★★★☆☆ ｜ 確度 🟢</span></p>
+          <ul class="invest-list">
+            <li>📈 <strong>追い風（分析）</strong>：半導体輸出規制の直接的な打撃を受けにくい点に加え、アナリストの目標株価引き上げが続くことで、ハイテク内の資金逃避先として買われやすい地合いや <span class="conf-mark">🟡</span></li>
+            <li>📉 <strong>逆風（分析）</strong>：米10年債5%超えの高金利は自動車ローン金利を通じてEV販売の重しになりやすいから、2027年の納車台数とFSD収益化の実績確認が欠かせへんで <span class="conf-mark">🟡</span></li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t8">
+          <h2>⑧ ₿ <a href="https://finance.yahoo.com/quote/BTC-USD/" target="_blank" rel="noopener">ビットコインが日本時間23日朝方に48,739ドル（約787.7万円）へ+8.35%急騰 — 昨夜の4.5万ドル台から3時間で3,000ドル超の急反発</a></h2>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 180" role="img" aria-labelledby="chart-btc" xmlns="http://www.w3.org/2000/svg">
+  <title id="chart-btc">ビットコイン（BTC-USD）の推移（12月17日〜23日朝・ドル）</title>
+  <line x1="56" y1="148.0" x2="336" y2="148.0" class="chart-grid"/>
+  <text x="50" y="151.5" text-anchor="end" class="chart-axis">$44.2k</text>
+  <line x1="56" y1="85.0" x2="336" y2="85.0" class="chart-grid"/>
+  <text x="50" y="88.5" text-anchor="end" class="chart-axis">$46.8k</text>
+  <line x1="56" y1="22.0" x2="336" y2="22.0" class="chart-grid"/>
+  <text x="50" y="25.5" text-anchor="end" class="chart-axis">$49.3k</text>
+  <polyline fill="none" points="56.0,133.5 112.0,110.7 168.0,77.9 224.0,93.6 280.0,128.3 336.0,36.5" class="chart-line"/>
+  <circle cx="56.0" cy="133.5" r="2.8" class="chart-dot"/>
+  <text x="56.0" y="164" text-anchor="middle" class="chart-axis">12/17</text>
+  <circle cx="112.0" cy="110.7" r="2.8" class="chart-dot"/>
+  <text x="112.0" y="164" text-anchor="middle" class="chart-axis">12/18</text>
+  <circle cx="168.0" cy="77.9" r="2.8" class="chart-dot"/>
+  <text x="168.0" y="164" text-anchor="middle" class="chart-axis">12/19</text>
+  <circle cx="224.0" cy="93.6" r="2.8" class="chart-dot"/>
+  <text x="224.0" y="164" text-anchor="middle" class="chart-axis">12/20</text>
+  <circle cx="280.0" cy="128.3" r="2.8" class="chart-dot"/>
+  <text x="280.0" y="164" text-anchor="middle" class="chart-axis">12/21</text>
+  <circle cx="336.0" cy="36.5" r="3.8" class="chart-dot"/>
+  <text x="336.0" y="164" text-anchor="middle" class="chart-axis">23朝</text>
+  <text x="332.0" y="28.5" text-anchor="end" class="chart-end">$48.7k</text>
+</svg>
+            <figcaption class="chart-caption">出典：Yahoo Finance（BTC-USD、12月17日〜23日朝7時台）</figcaption>
+          </figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">昨夜版時点で45,341ドル（約732.8万円）やったビットコインが、日本時間23日午前4時〜7時台にかけて急伸し、前日比+8.35%の48,739ドル（約787.7万円）まで跳ね上がったで。22日夕方までは米現物ETFからの資金流出を背景に45,000ドル前後でもみ合っとったんや（<a href="https://crypto.news/bitcoin-weekly-price-47000-rally-fades/" target="_blank" rel="noopener">crypto.news</a>）。</p>
+          <p class="zakuri">なお、この直近数時間の急騰を裏付ける単一の公式ニュースや大手報道は朝7時台時点ではまだ確認できてへん。クリスマス前の薄商いのなかでショートカバー（売り方の買い戻し）が連鎖した可能性もあるけど、材料の続報待ちやで。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★☆☆ ｜ 重要度 ★★★☆☆ ｜ 確度 🟡</span></p>
+          <ul class="invest-list">
+            <li>📈 <strong>追い風（分析）</strong>：4.5万ドル台での底堅さを確認して一気に4.8万ドル台後半へ抜けたことで、暗号資産関連株やマイニング株には短期的な買い戻しが入りやすいで <span class="conf-mark">🟡</span></li>
+            <li>📉 <strong>逆風（分析）</strong>：年末の薄商い＋明確な材料未確認の急騰は往々にして値幅が大きく振れやすいから、今夜の米PCE発表前後の反落リスクには警戒が必要や <span class="conf-mark">🟡</span></li>
+          </ul>
+        </article>
+
+        <section id="market">
+          <h2>株式市場・マーケット</h2>
+        <ul class="notes">
+          <li><strong>基準時点</strong>：米国株・米個別株・WTI原油・ブレント原油・米10年債利回りは<strong>2026年12月22日（火）のNY終値</strong>、日経平均・日本個別株は<strong>12月22日（火）の東証大引け</strong>、大阪日経平均先物は<strong>23日早朝終了の夜間取引終値</strong>、ドル円・ビットコインは<strong>23日朝7時台</strong>の最新値やで（円換算はすべて1ドル＝161.61円、出典：Yahoo Finance・日経新聞）</li>
+        </ul>
+          <h3>主要指数</h3>
+        <div class="table-scroll mid">
+          <table>
+            <thead><tr><th scope="col">指標</th><th scope="col">最新値</th><th scope="col">前日比／変化</th></tr></thead>
+            <tbody>
+            <tr><td>S&amp;P 500（22日NY終値）</td><td>7,318.07</td><td>-0.42%（-31.09、5日ぶり反落）</td></tr>
+            <tr><td>ナスダック総合（22日NY終値）</td><td>24,745.98</td><td>-1.08%（-271.30）</td></tr>
+            <tr><td>NYダウ（22日NY終値）</td><td>49,781.23</td><td>-0.04%（-18.60ドル／約-3,006円）</td></tr>
+            <tr><td>日経平均（22日東証終値）</td><td>61,013.60円</td><td>-0.69%（-425.16円、4日ぶり反落）</td></tr>
+            <tr><td>大取・日経平均先物（23日早朝夜間終値）</td><td>60,810円</td><td>前日清算値比 -230円</td></tr>
+            <tr><td>ドル円（USD/JPY・23日朝）</td><td>161.61円</td><td>-0.05%（前日161.69円から横ばい）</td></tr>
+            <tr><td>米10年債利回り（22日NY終値）</td><td>5.011%</td><td>+0.001pt（2日連続5%超え）</td></tr>
+            <tr><td>WTI原油先物（22日NY終値）</td><td>84.52ドル（約13,659円）</td><td>+3.15%（+2.58ドル／約+417円）</td></tr>
+            <tr><td>ブレント原油先物（22日NY終値）</td><td>91.52ドル（約14,791円）</td><td>大幅上昇（90ドル台定着）</td></tr>
+            <tr><td>ビットコイン（BTC・23日朝）</td><td>48,739ドル（約787.7万円）</td><td>+8.35%（+3,755ドル／約+60.7万円）</td></tr>
+            </tbody>
+          </table>
+        </div>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 180" role="img" aria-labelledby="chart-nikkei" xmlns="http://www.w3.org/2000/svg">
+  <title id="chart-nikkei">日経平均終値の推移（12月14日〜22日・円）</title>
+  <line x1="56" y1="148.0" x2="336" y2="148.0" class="chart-grid"/>
+  <text x="50" y="151.5" text-anchor="end" class="chart-axis">57,522</text>
+  <line x1="56" y1="85.0" x2="336" y2="85.0" class="chart-grid"/>
+  <text x="50" y="88.5" text-anchor="end" class="chart-axis">59,736</text>
+  <line x1="56" y1="22.0" x2="336" y2="22.0" class="chart-grid"/>
+  <text x="50" y="25.5" text-anchor="end" class="chart-axis">61,950</text>
+  <polyline fill="none" points="56.0,114.9 102.7,128.8 149.3,133.5 196.0,84.1 242.7,63.8 289.3,36.5 336.0,48.6" class="chart-line"/>
+  <circle cx="56.0" cy="114.9" r="2.8" class="chart-dot"/>
+  <text x="56.0" y="164" text-anchor="middle" class="chart-axis">12/14</text>
+  <circle cx="102.7" cy="128.8" r="2.8" class="chart-dot"/>
+  <text x="102.7" y="164" text-anchor="middle" class="chart-axis">12/15</text>
+  <circle cx="149.3" cy="133.5" r="2.8" class="chart-dot"/>
+  <text x="149.3" y="164" text-anchor="middle" class="chart-axis">12/16</text>
+  <circle cx="196.0" cy="84.1" r="2.8" class="chart-dot"/>
+  <text x="196.0" y="164" text-anchor="middle" class="chart-axis">12/17</text>
+  <circle cx="242.7" cy="63.8" r="2.8" class="chart-dot"/>
+  <text x="242.7" y="164" text-anchor="middle" class="chart-axis">12/18</text>
+  <circle cx="289.3" cy="36.5" r="2.8" class="chart-dot"/>
+  <text x="289.3" y="164" text-anchor="middle" class="chart-axis">12/21</text>
+  <circle cx="336.0" cy="48.6" r="3.8" class="chart-dot"/>
+  <text x="336.0" y="164" text-anchor="middle" class="chart-axis">12/22</text>
+  <text x="332.0" y="40.6" text-anchor="end" class="chart-end">61,014</text>
+</svg>
+            <figcaption class="chart-caption">出典：Yahoo Finance（日経平均 ^N225、12月14日〜22日終値）</figcaption>
+          </figure>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 180" role="img" aria-labelledby="chart-fx" xmlns="http://www.w3.org/2000/svg">
+  <title id="chart-fx">ドル円（USD/JPY）の推移（12月15日〜22日・円）</title>
+  <line x1="56" y1="148.0" x2="336" y2="148.0" class="chart-grid"/>
+  <text x="50" y="151.5" text-anchor="end" class="chart-axis">161.40</text>
+  <line x1="56" y1="85.0" x2="336" y2="85.0" class="chart-grid"/>
+  <text x="50" y="88.5" text-anchor="end" class="chart-axis">161.82</text>
+  <line x1="56" y1="22.0" x2="336" y2="22.0" class="chart-grid"/>
+  <text x="50" y="25.5" text-anchor="end" class="chart-axis">162.24</text>
+  <polyline fill="none" points="56.0,94.1 112.0,89.5 168.0,36.5 224.0,133.5 280.0,104.7 336.0,116.8" class="chart-line"/>
+  <circle cx="56.0" cy="94.1" r="2.8" class="chart-dot"/>
+  <text x="56.0" y="164" text-anchor="middle" class="chart-axis">12/15</text>
+  <circle cx="112.0" cy="89.5" r="2.8" class="chart-dot"/>
+  <text x="112.0" y="164" text-anchor="middle" class="chart-axis">12/16</text>
+  <circle cx="168.0" cy="36.5" r="2.8" class="chart-dot"/>
+  <text x="168.0" y="164" text-anchor="middle" class="chart-axis">12/17</text>
+  <circle cx="224.0" cy="133.5" r="2.8" class="chart-dot"/>
+  <text x="224.0" y="164" text-anchor="middle" class="chart-axis">12/18</text>
+  <circle cx="280.0" cy="104.7" r="2.8" class="chart-dot"/>
+  <text x="280.0" y="164" text-anchor="middle" class="chart-axis">12/21</text>
+  <circle cx="336.0" cy="116.8" r="3.8" class="chart-dot"/>
+  <text x="336.0" y="164" text-anchor="middle" class="chart-axis">12/22</text>
+  <text x="332.0" y="108.8" text-anchor="end" class="chart-end">161.61</text>
+</svg>
+            <figcaption class="chart-caption">出典：Yahoo Finance（ドル円 JPY=X、12月15日〜22日終値）</figcaption>
+          </figure>
+
+          <h3>注目個別株・米国株（22日NY終値、円換算付き）</h3>
+        <div class="table-scroll mid">
+          <table>
+            <thead><tr><th scope="col">銘柄</th><th scope="col">22日NY終値（円換算）</th><th scope="col">前日比</th></tr></thead>
+            <tbody>
+            <tr><td>NVIDIA（NVDA）</td><td>134.93ドル（約21,806円）</td><td>-4.60%</td></tr>
+            <tr><td>AMD（AMD）</td><td>475.64ドル（約76,868円）</td><td>-5.80%</td></tr>
+            <tr><td>Intel（INTC）</td><td>56.87ドル（約9,191円）</td><td>-3.94%</td></tr>
+            <tr><td>Tesla（TSLA）</td><td>392.16ドル（約63,377円）</td><td>+0.16%</td></tr>
+            <tr><td>Apple（AAPL）</td><td>341.54ドル（約55,196円）</td><td>-0.14%</td></tr>
+            <tr><td>Alphabet（GOOGL）</td><td>289.92ドル（約46,854円）</td><td>-0.08%</td></tr>
+            <tr><td>Microsoft（MSFT）</td><td>458.91ドル（約74,164円）</td><td>+0.03%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+          <h3>注目個別株・日本株（22日東証終値）</h3>
+        <div class="table-scroll mid">
+          <table>
+            <thead><tr><th scope="col">銘柄</th><th scope="col">22日終値</th><th scope="col">前日比</th></tr></thead>
+            <tbody>
+            <tr><td>トヨタ自動車（7203）</td><td>3,573円</td><td>+3.87%</td></tr>
+            <tr><td>ソフトバンクG（9984）</td><td>4,429円</td><td>-2.01%</td></tr>
+            <tr><td>東京エレクトロン（8035）</td><td>8,270円</td><td>-3.22%</td></tr>
+            <tr><td>アドバンテスト（6857）</td><td>28,885円</td><td>-3.64%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </section>
+
+        <section id="future">
+          <h2>5〜10年後に効く技術</h2>
+        <ul>
+          <li><strong>軌道ロケットの「完全再使用」がいよいよ実用フェーズへ</strong>：SpaceXがBooster 23とShip 43の両方を同一フライトで発射タワーに回収し、イーロン・マスク氏も両機体の再飛行を明言したで。飛行機のように繰り返し飛ばせるようになれば、5〜10年後には衛星通信・宇宙太陽光・軌道データセンターのコスト構造が根本から変わる可能性があるな</li>
+          <li><strong>高性能AIの「安全制御（セーフガード）」競争</strong>：AnthropicがClaude Opus 5.6の公開を意図的に遅らせてまで安全対策を強化したように、2027年以降は性能だけでなく「企業や政府が安心して任せられる安全設計」がAI導入の決定打になっていきそうやで</li>
+        </ul>
+        </section>
+
+        <section id="summary">
+          <h2>今朝のまとめ 3点</h2>
+        <ul>
+          <li><strong>SpaceXが史上初の完全ダブルキャッチを達成</strong>：宇宙インフラのコスト革命が一歩進んだ歴史的な朝や。Starlink V3の大量配備スピードにも注目やで</li>
+          <li><strong>NVIDIAのS&amp;P格下げ＋対中輸出規制で半導体株が急落</strong>：今日の東京市場も日経先物（60,810円）が示す通り半導体主導で弱含みのスタートになりやすいけど、米市場でも全面安やない点は冷静に見たいところや</li>
+          <li><strong>原油84.52ドル＆米10年債5.011%、今夜の米PCE物価指数が最大のヤマ場</strong>：エネルギー高がインフレ懸念を再燃させるか、今夜23日の米PCEの結果が年末相場の方向を決めそうやで</li>
+        </ul>
+        </section>
+      </article>
+      <footer class="site-footer">
+        <p><a href="../index.html">最新号</a> · <a href="../archive.html">バックナンバー</a></p>
+      </footer>
+    </main>
+    <button type="button" class="to-top" id="to-top" aria-hidden="true" tabindex="-1">↑ トップへ</button>
+    <script src="../assets/app.js"></script>
+    <script>
+(function () {
+  function dropBlankFigure(img) {
+    if (!img || img.naturalWidth >= 8) return;
+    var fig = img.closest("figure");
+    if (fig) fig.remove();
+  }
+  var imgs = document.querySelectorAll(".topic-figure img");
+  for (var i = 0; i < imgs.length; i++) {
+    imgs[i].addEventListener("load", function () { dropBlankFigure(this); });
+    imgs[i].addEventListener("error", function () {
+      var fig = this.closest("figure");
+      if (fig) fig.remove();
+    });
+    if (imgs[i].complete) dropBlankFigure(imgs[i]);
+  }
+})();
+    </script>
+  </body>
+</html>
