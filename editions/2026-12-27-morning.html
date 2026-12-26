@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+(function () {
+  try {
+    var fs = localStorage.getItem("fontSize");
+    var theme = localStorage.getItem("theme");
+    if (fs === "sm" || fs === "md" || fs === "lg" || fs === "xl") {
+      document.documentElement.setAttribute("data-font-size", fs);
+    }
+    if (theme === "light" || theme === "dark") {
+      document.documentElement.setAttribute("data-theme", theme);
+    }
+  } catch (e) {}
+})();
+</script>
+    <title>☀️ 世界トレンドTOP10｜12月27日（日）朝版</title>
+    <meta name="description" content="12/27（日）朝7時台時点。大阪の大雪注意報は解除、岐阜は大雪警報。リヤドで迎撃ミサイルの破片により女性2人死亡、キーウにも停戦明けの攻撃。テスラFSD v15.2が先行配信、BTCは49,278ドル（約797.3万円）やで">
+    <link rel="canonical" href="https://d4phmtkz7j-pixel.github.io/news/editions/2026-12-27-morning.html">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='6' fill='%23c4351b'/%3E%3Cpath stroke='%23c4351b' stroke-width='2' stroke-linecap='round' d='M16 3v4M16 25v4M3 16h4M25 16h4M7 7l2.5 2.5M22.5 22.5L25 25M25 7l-2.5 2.5M9.5 22.5L7 25'/%3E%3C/svg%3E">
+    <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="../assets/style.css?v=20261219-headlink">
+    <style>
+      .topic {
+        padding: 1.15rem 1.05rem 1.25rem;
+        overflow: hidden;
+      }
+
+      .topic h2 {
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+      }
+
+      .topic h2 a::after {
+        white-space: nowrap;
+      }
+
+      .topic-figure {
+        margin: 0.9rem 0 1rem;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .topic-figure img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+      }
+
+      .block-title {
+        display: block;
+        width: fit-content;
+        max-width: 100%;
+        margin: 1.05rem 0 0.65rem;
+        padding: 0.28rem 0.75rem;
+        border-left: 3px solid var(--accent);
+        background: var(--accent-soft);
+        border-radius: 0 10px 10px 0;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        font-weight: 700;
+      }
+
+      .zakuri {
+        margin: 0.15rem 0 0.2rem;
+        line-height: 1.7;
+      }
+
+      .zakuri + .zakuri {
+        margin-top: 0.7rem;
+      }
+
+      .zakuri a {
+        overflow-wrap: anywhere;
+      }
+
+      .score-row {
+        margin: 0.15rem 0 0.7rem;
+      }
+
+      .invest-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0.5rem;
+      }
+
+      .invest-list li {
+        margin: 0;
+        padding: 0.6rem 0.75rem;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+      }
+
+      .invest-list .conf-mark {
+        white-space: nowrap;
+      }
+
+      @media (max-width: 420px) {
+        .score-row .pill {
+          white-space: normal;
+        }
+      }
+
+      .fx-note {
+        margin: 0.55rem 0 0.2rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+        line-height: 1.55;
+      }
+
+      .chart-block {
+        margin: 0.85rem 0 1rem;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .chart-svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-width: 100%;
+      }
+
+      @media (min-width: 640px) {
+        .chart-svg {
+          max-width: 420px;
+        }
+      }
+
+      .chart-caption {
+        margin: 0.35rem 0 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+        line-height: 1.5;
+      }
+
+      .chart-grid { stroke: var(--line); stroke-width: 1; }
+      .chart-line { stroke: var(--accent); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+      .chart-line-alt { stroke: var(--star); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+      .chart-dot { fill: var(--accent); }
+      .chart-dot-alt { fill: var(--star); }
+      .chart-bar { fill: var(--accent); }
+      .chart-bar-alt { fill: var(--star); }
+      .chart-ok { fill: var(--green-fg); }
+      .chart-fail { fill: var(--accent); }
+      .chart-scrub { fill: var(--star); }
+      .chart-axis, .chart-label, .chart-value, .chart-end, .chart-flight {
+        fill: var(--ink);
+        font-family: inherit;
+      }
+      .chart-axis { font-size: 10px; fill: var(--muted); }
+      .chart-label { font-size: 11px; }
+      .chart-value, .chart-end { font-size: 11px; font-weight: 700; }
+      .chart-flight { font-size: 9px; fill: #fffdf8; font-weight: 700; }
+      html[data-theme="dark"] .chart-flight { fill: #1c1915; }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme="light"]) .chart-flight { fill: #1c1915; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#top">本文へ</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="../index.html">☀️ 世界トレンド</a>
+        <div class="font-switch" role="group" aria-label="文字サイズ">
+          <button type="button" class="ctrl" data-font="sm" aria-pressed="false">A-</button>
+          <button type="button" class="ctrl" data-font="md" aria-pressed="true">標準</button>
+          <button type="button" class="ctrl" data-font="lg" aria-pressed="false">A+</button>
+          <button type="button" class="ctrl" data-font="xl" aria-pressed="false">特大</button>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="ctrl" id="theme-toggle" aria-label="テーマを切り替え">
+            <span class="when-light">🌙</span><span class="when-dark">☀️</span>
+          </button>
+          <a class="ctrl" href="../archive.html">バックナンバー</a>
+        </div>
+      </div>
+    </header>
+        <main id="top" tabindex="-1">
+      <article>
+        <h1 class="page-title">☀️ 世界トレンドTOP10｜12月27日（日）朝版</h1>
+        <p class="subtitle">2026年12月27日（日）朝7時台時点（日本時間）</p>
+
+        <section id="lead">
+          <h2>今朝の結論3点</h2>
+          <ul>
+            <li><strong>昨夜の大雪は西日本で峠を越えつつあるけど、岐阜は27日朝に大雪警報、大阪は強風注意報や</strong>：大阪の大雪注意報は27日4:21に解除。沖縄の波浪警報は26日21:22に注意報へ下がったけど、本島は北風が強く波は4mのち3mやで。</li>
+            <li><strong>サウジ首都リヤドで迎撃ミサイルの破片により女性2人が死亡、クリスマス停戦明けのキーウにもミサイル攻撃</strong>：中東とウクライナの地政学リスクが週末に再び目立ったで。原油は24日のブレント終値90.80ドル（約14,691円）。</li>
+            <li><strong>テスラはFSD v15.2でGrokの音声操作を先行配信、BTCは27日朝49,278ドル（約797.3万円）で5万ドルを回復できず</strong>：週末で日米株は休み。日経平均の直近終値は25日の60,245.04円（-0.61%）や。</li>
+          </ul>
+          <p class="fx-note">※1ドル＝161.80円で換算（Yahoo Finance USDJPY=X、2026年12月25日 17:19 JST時点。週末のためこれが確認できた最新値）</p>
+          <div class="legend"><p class="legend-title"><strong>凡例（確度）</strong></p><ul class="legend-list"><li><span class="pill conf-high">🟢</span><strong>高い</strong><span>公式発表や複数の大手報道</span></li><li><span class="pill conf-mid">🟡</span><strong>中くらい</strong><span>大手1社のみ・続報待ち</span></li><li><span class="pill conf-low">🔴</span><strong>低い</strong><span>SNSや未確認情報</span></li></ul></div>
+        </section>
+
+        <article class="topic" id="t1">
+          <h2>① 🌨️ 災害・気象まとめ</h2>
+          <figure class="topic-figure"><img src="https://imgu.web.nhk/news/u/news/nd/kiji/20261226de98216/20261226de98216_E0000317375_1_l.jpg" alt="雪の中を車が走る近畿の様子を伝えるNHKの報道画像" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：NHK</figcaption></figure>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 240" role="img" aria-labelledby="chart-snow" xmlns="http://www.w3.org/2000/svg">
+              <title id="chart-snow">気象庁 予想24時間降雪量（26日18時〜27日18時・多い所・cm）</title>
+              <text x="72" y="27" text-anchor="end" class="chart-label">北陸</text>
+              <rect x="80" y="16" width="200.0" height="14" rx="3" class="chart-bar-alt"/>
+              <text x="286.0" y="27" class="chart-value">80cm</text>
+              <text x="72" y="51" text-anchor="end" class="chart-label">近畿</text>
+              <rect x="80" y="40" width="150.0" height="14" rx="3" class="chart-bar"/>
+              <text x="236.0" y="51" class="chart-value">60cm</text>
+              <text x="72" y="75" text-anchor="end" class="chart-label">中国</text>
+              <rect x="80" y="64" width="150.0" height="14" rx="3" class="chart-bar"/>
+              <text x="236.0" y="75" class="chart-value">60cm</text>
+              <text x="72" y="99" text-anchor="end" class="chart-label">東海</text>
+              <rect x="80" y="88" width="150.0" height="14" rx="3" class="chart-bar"/>
+              <text x="236.0" y="99" class="chart-value">60cm</text>
+              <text x="72" y="123" text-anchor="end" class="chart-label">東北</text>
+              <rect x="80" y="112" width="100.0" height="14" rx="3" class="chart-bar"/>
+              <text x="186.0" y="123" class="chart-value">40cm</text>
+              <text x="72" y="147" text-anchor="end" class="chart-label">北海道</text>
+              <rect x="80" y="136" width="75.0" height="14" rx="3" class="chart-bar"/>
+              <text x="161.0" y="147" class="chart-value">30cm</text>
+              <text x="72" y="171" text-anchor="end" class="chart-label">九州北部</text>
+              <rect x="80" y="160" width="75.0" height="14" rx="3" class="chart-bar"/>
+              <text x="161.0" y="171" class="chart-value">30cm</text>
+              <text x="72" y="195" text-anchor="end" class="chart-label">四国</text>
+              <rect x="80" y="184" width="62.5" height="14" rx="3" class="chart-bar"/>
+              <text x="148.5" y="195" class="chart-value">25cm</text>
+              <text x="72" y="219" text-anchor="end" class="chart-label">関東甲信</text>
+              <rect x="80" y="208" width="25.0" height="14" rx="3" class="chart-bar"/>
+              <text x="111.0" y="219" class="chart-value">10cm</text>
+            </svg>
+            <figcaption class="chart-caption">出典：気象庁／読売新聞（2026年12月26日夕方発表）。26日18時〜27日18時の予想24時間降雪量（多い所）は北陸80cm、近畿・中国・東海60cm、東北40cm、北海道・九州北部30cm、四国25cm、関東甲信10cm。</figcaption>
+          </figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">昨夜伝えた今冬最強寒気の続きや。大阪は26日に初雪を観測し、<a href="https://news.web.nhk/newsweb/na/nd-20261226de98216" target="_blank" rel="noopener">NHK</a>は27日にかけて近畿の広い範囲で大雪のおそれがあると伝えとった。27日朝の気象庁データでは、大阪の<strong>大雪注意報は4:21に解除</strong>され、いまは強風注意報や。大阪府の27日の予報は「晴れ時々くもり、所により朝まで雪か雨」や（<a href="https://www.jma.go.jp/bosai/forecast/" target="_blank" rel="noopener">気象庁</a>、27日5:00発表）。</p>
+          <p class="zakuri">一方、岐阜県では27日6:44に美濃地方・飛騨地方へ<strong>大雪警報</strong>が出た。兵庫県北部の大雪警報は4:10に注意報へ切り替わっとる。日本海側では石川・福井・京都北部・兵庫北部に波浪警報が残っとるで（気象庁の警報データ、27日7:07時点）。<a href="https://www.yomiuri.co.jp/national/20261226-GYT1T00214/" target="_blank" rel="noopener">読売新聞</a>によると、26日18時〜27日18時の予想降雪量は多い所で北陸80cm、近畿・中国・東海60cmや。</p>
+          <p class="zakuri">交通は、<a href="https://news.infoseek.co.jp/article/abcnews_64383/" target="_blank" rel="noopener">ABCニュース</a>が26日夕方、神戸淡路鳴門道・阪和道・関西空港自動車道で通行止めが始まったと伝えとった。今朝時点で解除されたかは、ここでは確認できへんかった。<a href="https://news.yahoo.co.jp/articles/7190934424ccdf54f8f57499a49019a8fd5a7d49" target="_blank" rel="noopener">京都新聞</a>によると、JR西日本は27日早朝、山陰線の豊岡〜浜坂間や舞鶴線、播但線の一部列車を運休する予定やった。空の便は26日、JALとANAで計204便が欠航し、27日も一部欠航が決まっとったで（<a href="https://www.asahi.com/articles/ASVDV1HWDVDVPTIL006M.html" target="_blank" rel="noopener">朝日新聞</a>）。</p>
+          <p class="zakuri">沖縄は、26日夜21:22に本島の<strong>波浪警報が注意報へ</strong>切り替わり、強風注意報が続いとる。27日の本島中南部はくもりで昼過ぎから時々晴れ、所により昼前まで雨。北風が強く、波は4mのち3mでうねりを伴う予報や（気象庁、27日5:00発表）。地震は27日6:06ごろ茨城県北部でM2.5・最大震度1、26日16:44ごろ新潟県下越でM2.3・最大震度1があった程度で、大きな被害の情報は見当たらへんかった。</p>
+        </article>
+
+        <article class="topic" id="t2">
+          <h2>② 🇸🇦🛢️ <a href="https://www.aljazeera.com/news/2026/12/26/missile-debris-kills-two-women-in-riyadh-as-yemen-fighting-intensifies" target="_blank" rel="noopener">サウジ首都リヤドで迎撃ミサイルの破片が落下、女性2人死亡・24人負傷 — フーシ派の攻撃と当局</a></h2>
+          <figure class="topic-figure"><img src="https://www.aljazeera.com/wp-content/uploads/2026/12/AP26347533450431-1798304958.jpg?resize=1920%2C1440" alt="サウジアラビア・リヤドのランドマーク、キングダムタワー前を車が通る様子" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：Al Jazeera / AP（資料写真）</figcaption></figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">12月26日、サウジアラビアの首都リヤドで、迎撃されたミサイルの破片が落ちて女性2人が死亡し、24人が負傷したで。当局はイエメンのフーシ派による攻撃と発表していて、リヤドでこの種の攻撃による死者が出たのは10月以来や。フーシ派は同じ日、リヤドの発電所2カ所を攻撃したと主張しとる（<a href="https://www.sankei.com/article/20261227-BVBM6BCUBJPA7E3BJA4WGEULAY/" target="_blank" rel="noopener">産経ニュース / 共同</a>）。</p>
+          <p class="zakuri">サウジ主導の連合軍は、フーシ派へ物資を運んだとする船4隻に対処したと説明した。イエメン南西部のタイズでは、フーシ派の攻撃で避難民が身を寄せる学校が狙われ、7人が死亡、60人が負傷したと政府側が発表しとる。昨夜の号で伝えたブレント原油90.80ドル（約14,691円、24日終値）の背景にある中東リスクが、週末にまた強まった形やで。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★★☆ ｜ 重要度 ★★★★☆ ｜ 確度 🟢</span></p>
+          <ul class="invest-list">
+            <li>📈 <strong>追い風（分析）</strong>：産油国の首都への攻撃が続けば、原油の供給不安が意識されて原油高・エネルギー株に追い風になりやすいで <span class="conf-mark">🟡</span></li>
+            <li>📉 <strong>逆風（分析）</strong>：地政学リスクの高まりは、週明けの株やリスク資産には重しになりやすい。燃料費が上がれば航空や運輸にも逆風やで <span class="conf-mark">🟡</span></li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t3">
+          <h2>③ 🇺🇦🚀 <a href="https://meduza.io/en/feature/2026/12/26/russia-attacks-kyiv-immediately-after-first-christmas-ceasefire-ends" target="_blank" rel="noopener">クリスマス停戦の終了直後、ロシアがキーウをミサイル攻撃 — 1人死亡・13人負傷、一部で停電・断水</a></h2>
+          <figure class="topic-figure"><img src="https://meduza.io/imgly/share/1798277870/en/feature/2026/12/26/russia-attacks-kyiv-immediately-after-first-christmas-ceasefire-ends" alt="ロシアの攻撃の際に避難するキーウの住民" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：Meduza</figcaption></figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">米国の仲介で決まった48時間のクリスマス停戦は、12月25日午後9時1分（GMT、日本時間26日午前6時1分）に終わったで。その約1時間後、ロシアはキーウを弾道ミサイルで攻撃し、デスニャンスキー地区のインフラ施設と5階建て住宅が被害を受け、1人が死亡、13人が負傷した。<a href="https://www.theheadline.jp/paper/20261227?edition=morning" target="_blank" rel="noopener">The HEADLINE</a>も、キーウの一部で停電と断水が起きたと伝えとる。</p>
+          <p class="zakuri">ロシア国防省は、停戦終了後にキーウのダルニツャ火力発電所を攻撃したと説明し、ウクライナの防衛企業を支えている施設だと主張した。年末年始と1月6〜7日にも短い停戦が予定されとるけど、和平への道は険しいままや。エネルギー施設が狙われとる点は、欧州の電力・ガスにも関係する話やで。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★☆☆ ｜ 重要度 ★★★★☆ ｜ 確度 🟢</span></p>
+          <ul class="invest-list">
+            <li>📈 <strong>追い風（分析）</strong>：停戦が長続きせえへんなら、防衛関連やエネルギー安全保障への投資テーマは続きやすいで <span class="conf-mark">🟡</span></li>
+            <li>📉 <strong>逆風（分析）</strong>：発電所への攻撃が続けば、欧州のエネルギー価格や景気の先行きに不安が残りやすいで <span class="conf-mark">🟡</span></li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t4">
+          <h2>④ 🚗🤖 <a href="https://driveteslacanada.ca/news/tesla-fsd-v15-2-grok-voice-control-rollout/" target="_blank" rel="noopener">テスラ、FSD v15.2を先行配信 — Grokへの音声で運転開始やルート変更、Tap to Goも追加</a></h2>
+          <figure class="topic-figure"><img src="https://driveteslacanada.ca/wp-content/uploads/2026/12/model-3-fsd-reality-view.jpg" alt="テスラ車内の画面に表示されたFSDの走行ビュー" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：Drive Tesla</figcaption></figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">テスラは12月25日（現地）、米国とカナダの早期アクセス利用者向けに、AI4（HW4）搭載車へ<strong>FSD（Supervised）v15.2</strong>の配信を始めたで。ソフト更新2026.44.25.15で、Grokに話しかけるとFSDを開始したり、速度プロファイルを変えたり、出口や経由地、目的地を変えたりできる。画面の駐車枠をタップして自動で停める「Tap to Go」も入っとる。</p>
+          <p class="zakuri">マスク氏は26日、「プロの運転手に話すようにテスラに話しかけられる」と投稿した。ただ配信はまだ全体の1%未満（Teslascope、土曜朝時点）で、広い配信時期は未発表や。あくまで運転手が監督する機能で、完全無人ではないで。テスラ株の直近終値は24日の393.52ドル（約63,672円、-0.13%）やった。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★★☆ ｜ 重要度 ★★★★☆ ｜ 確度 🟡</span></p>
+          <ul class="invest-list">
+            <li>📈 <strong>追い風（分析）</strong>：音声で行き先を変えられる体験は、FSDの利用価値やロボタクシー構想への期待を支えやすいで <span class="conf-mark">🟡</span></li>
+            <li>📉 <strong>逆風（分析）</strong>：配信はまだごく一部で、監督付きのまま。安全面や規制の評価が追いつかなければ、期待が先行しすぎるリスクもあるで <span class="conf-mark">🟡</span></li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t5">
+          <h2>⑤ 🛢️⚓ <a href="https://www.nikkei.com/article/DGXZQOUB200IL0Q6A221C2000000/" target="_blank" rel="noopener">中東のエネルギー供給の目詰まりが緩和 — ホルムズ海峡のLNG輸送は平時の5割まで回復、原油輸送は紛争前水準へ</a></h2>
+          <figure class="topic-figure"><img src="https://article-image-ix.nikkei.com/https%3A%2F%2Fimgix-proxy.n8s.jp%2FDSXZQO4059404020122026000000-1.jpg?auto=compress&amp;bg=FFFF&amp;crop=focalpoint&amp;fit=crop&amp;fm=jpg&amp;h=630&amp;w=1200&amp;s=abc95a90163ca71c2daffa050cd2d717" alt="中東のエネルギー供給回復を伝える日本経済新聞の報道画像" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：日本経済新聞</figcaption></figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">日本経済新聞は27日朝刊で、中東危機で滞っていた世界のエネルギー供給の回復が進んでいると報じたで。ホルムズ海峡では原油やLNGの輸送が徐々に再開し、迂回路も含む中東産原油の輸送量は紛争前の水準に戻った。LNGも平時の<strong>5割まで回復</strong>したという。</p>
+          <p class="zakuri">主要調査機関は、2027年の世界供給量が石油で前年比約6%、LNGで約10%増えると予測しとる。供給が戻る流れは原油の上値を抑える材料やけど、同じ週末にリヤドへの攻撃も起きとるから、回復と地政学リスクが綱引きしとる状態やで。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★★☆ ｜ 重要度 ★★★★☆ ｜ 確度 🟡</span></p>
+          <ul class="invest-list">
+            <li>📈 <strong>追い風（分析）</strong>：供給の回復が続けば燃料コストが落ち着き、航空・運輸・化学などエネルギーを多く使う業種には追い風になりやすいで <span class="conf-mark">🟡</span></li>
+            <li>📉 <strong>逆風（分析）</strong>：供給増の見通しは原油価格の上値を抑えやすく、資源株には逆風になりうる。ただ紅海・ホルムズ周辺の攻撃が再燃すれば話は変わるで <span class="conf-mark">🟡</span></li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t6">
+          <h2>⑥ 🇰🇵🤖 <a href="https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/" target="_blank" rel="noopener">北朝鮮ハッカー、米国製AIと偽のビデオ通話で暗号資産を窃取 — FBIは被害4億ドル超（約647億円）</a></h2>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">ウォール・ストリート・ジャーナルの報道を伝えた<a href="https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/" target="_blank" rel="noopener">TechCrunch</a>によると、FBIが「FaceStealer」と呼ぶ北朝鮮の作戦で、1,400人超から盗まれたファイルが見つかったで。FBIは被害を<strong>4億ドル超（約647億円）</strong>としとる。侵入先には、幹部2人を含むBinance従業員少なくとも5人のパソコンも含まれとった。</p>
+          <p class="zakuri">攻撃側のサーバーに残ったデータから、GoogleのGemini、AnthropicのClaude、OpenAIのChatGPT、xAIのGrokなど米国製AIの利用が確認されたという。AIはほぼ全ての段階で使われとる一方、偽のビデオ会議で相手のパソコンを乗っ取り顔を記録する、昔ながらのだましも組み合わされとった。Binanceは侵害を把握し、当時対処したと説明しとるで。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★☆☆ ｜ 重要度 ★★★☆☆ ｜ 確度 🟡</span></p>
+          <ul class="invest-list">
+            <li>📈 <strong>追い風（分析）</strong>：AIを使った詐欺や侵入が増えるほど、本人確認やサイバーセキュリティへの需要は強まりやすいで <span class="conf-mark">🟡</span></li>
+            <li>📉 <strong>逆風（分析）</strong>：取引所や暗号資産まわりの信頼が揺らぐと、週末も動きやすいBTCなどには重荷になりやすいで <span class="conf-mark">🟡</span></li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t7">
+          <h2>⑦ 🇰🇷⚓ <a href="https://en.yna.co.kr/view/AEN20261226001400315" target="_blank" rel="noopener">韓国、原子力潜水艦の国産建造プロセスに着手 — 李在明大統領、詳細設計の予算確保へ</a></h2>
+          <figure class="topic-figure"><img src="https://img5.yna.co.kr/photo/yna/YH/2026/05/26/PYH2026052613930001300_P4.jpg" alt="原子力潜水艦計画の説明を受ける韓国の李在明大統領（5月の資料写真）" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：聯合ニュース（5月の資料写真）</figcaption></figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">韓国の李在明大統領は12月26日、国産の原子力潜水艦を建造するプロセスをすでに始めたとXに書いたで。その一環として予算を確保し、詳細設計に入る段階やという。計画名は「張保皐N」で、通常兵器を積む原子力推進の攻撃型潜水艦を国内で造り、2030年代半ばに1番艦を進水、2030年代後半以降に配備する構想や。</p>
+          <p class="zakuri">最大の課題は燃料で、濃縮ウランは米国から調達する必要があり、手続きの協議が続いとる。米国は2025年末に計画を承認したけど、6月以降は外交摩擦で交渉が止まっとった。先週の米韓首脳会談では、安保協議を加速する必要性で一致したと韓国高官が説明しとるで。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★☆☆ ｜ 重要度 ★★★☆☆ ｜ 確度 🟢</span></p>
+          <ul class="invest-list">
+            <li>📈 <strong>追い風（分析）</strong>：設計段階に入れば、韓国の造船・防衛関連や、関連する原子力・素材分野への期待につながりやすいで <span class="conf-mark">🟡</span></li>
+            <li>📉 <strong>逆風（分析）</strong>：燃料調達が米国次第で、交渉が再び止まれば計画は遅れやすい。周辺国との緊張が高まるリスクもあるで <span class="conf-mark">🟡</span></li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t8">
+          <h2>⑧ 🚀🛰️ <a href="https://spaceflightnow.com/2026/12/26/live-coverage-falcon-9-to-launch-27-starlink-satellites-from-the-west-coast-after-delays/" target="_blank" rel="noopener">SpaceXのStarlink 27基、打ち上げは日本時間27日朝7:28に設定 — 昨夜の「26日予定」からさらに後ろ倒し</a></h2>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">昨夜の号では、SpaceXが12月26日にバンデンバーグからFalcon 9でStarlink衛星27基を打ち上げる予定と伝えたけど、その後も時刻が動いたで。<a href="https://spaceflightnow.com/2026/12/26/live-coverage-falcon-9-to-launch-27-starlink-satellites-from-the-west-coast-after-delays/" target="_blank" rel="noopener">Spaceflight Now</a>の26日午後の更新では、打ち上げは2:28 p.m. PST、つまり<strong>日本時間27日午前7:28</strong>に設定されとる。この朝版の時点では、まだ結果は確認できへん。</p>
+          <p class="zakuri">延期の理由は、先週の回収船の荒天退避、23日の打ち上げ危険区域内への航空機侵入による中止、クリスマス期間の射場休止や。第1段B1095は10回目の飛行で、成功すればメキシコ・バハ沖のドローン船に着陸する予定や。10月30日以来となるV2 mini衛星の打ち上げになる、とSpaceflight Nowは書いとるで。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★☆☆ ｜ 重要度 ★★★☆☆ ｜ 確度 🟡</span></p>
+          <ul class="invest-list">
+            <li>📈 <strong>追い風（分析）</strong>：打ち上げが成功すれば、Starlinkの衛星網の増強が続き、宇宙・通信インフラの実行力を示す材料になるで <span class="conf-mark">🟡</span></li>
+            <li>📉 <strong>逆風（分析）</strong>：延期が重なっとるので、さらに遅れればスケジュールへの見方は慎重になりやすいで <span class="conf-mark">🟡</span></li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t9">
+          <h2>⑨ ₿📉 <a href="https://maxbit.cc/news/bitcoin-slides-48705-saturday-christmas-50000-fades" target="_blank" rel="noopener">ビットコイン、5万ドル回復ならず — 27日朝は49,278ドル（約797.3万円）、26日未明に一時48,705ドル</a></h2>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 180" role="img" aria-labelledby="chart-btc" xmlns="http://www.w3.org/2000/svg">
+              <title id="chart-btc">ビットコイン（BTC-USD）日次推移（12/17〜12/27朝・ドル）</title>
+              <line x1="56" y1="148.0" x2="336" y2="148.0" class="chart-grid"/>
+              <text x="50" y="151.5" text-anchor="end" class="chart-axis">44,000</text>
+              <line x1="56" y1="85.0" x2="336" y2="85.0" class="chart-grid"/>
+              <text x="50" y="88.5" text-anchor="end" class="chart-axis">48,000</text>
+              <line x1="56" y1="22.0" x2="336" y2="22.0" class="chart-grid"/>
+              <text x="50" y="25.5" text-anchor="end" class="chart-axis">52,000</text>
+              <polyline fill="none" points="56.0,135.8 87.1,121.2 118.2,100.0 149.3,110.1 180.4,132.5 211.6,85.3 242.7,100.8 273.8,66.3 304.9,55.8 336.0,64.9" class="chart-line"/>
+              <circle cx="56.0" cy="135.8" r="2.8" class="chart-dot"/>
+              <circle cx="87.1" cy="121.2" r="2.8" class="chart-dot"/>
+              <circle cx="118.2" cy="100.0" r="2.8" class="chart-dot"/>
+              <circle cx="149.3" cy="110.1" r="2.8" class="chart-dot"/>
+              <circle cx="180.4" cy="132.5" r="2.8" class="chart-dot"/>
+              <circle cx="211.6" cy="85.3" r="2.8" class="chart-dot"/>
+              <circle cx="242.7" cy="100.8" r="2.8" class="chart-dot"/>
+              <circle cx="273.8" cy="66.3" r="2.8" class="chart-dot"/>
+              <circle cx="304.9" cy="55.8" r="2.8" class="chart-dot"/>
+              <circle cx="336.0" cy="64.9" r="2.8" class="chart-dot"/>
+              <text x="56.0" y="164" text-anchor="middle" class="chart-axis">12/17</text>
+              <text x="149.3" y="164" text-anchor="middle" class="chart-axis">12/20</text>
+              <text x="242.7" y="164" text-anchor="middle" class="chart-axis">12/23</text>
+              <text x="336.0" y="164" text-anchor="middle" class="chart-axis">12/26</text>
+              <text x="336.0" y="56.9" text-anchor="end" class="chart-end">49,278</text>
+            </svg>
+            <figcaption class="chart-caption">出典：Yahoo Finance BTC-USD（2026年12月27日07:16 JST取得）。12/17 44,772.54ドル（約724.4万円）、12/18 45,702.83ドル（約739.5万円）、12/19 47,046.84ドル（約761.2万円）、12/20 46,406.33ドル（約750.9万円）、12/21 44,984.32ドル（約727.8万円）、12/22 47,983.52ドル（約776.4万円）、12/23 46,998.79ドル（約760.4万円）、12/24 49,187.50ドル（約795.9万円）、12/25 49,856.13ドル（約806.7万円）、12/26の日足は27日07:16 JST時点で49,278.37ドル（約797.3万円）。円換算は1ドル＝161.80円。</figcaption>
+          </figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">昨夜の号では、クリスマスに一時50,681ドル（約820万円）を付けたあと、26日夜21:17時点で49,213.85ドル（約796.3万円）へ反落したと伝えたで。その後の27日朝7:16 JST、Yahoo FinanceのBTC-USDは<strong>49,278.37ドル（約797.3万円）</strong>で、前日比は-1.16%や。5万ドル台は回復できてへん。</p>
+          <p class="zakuri">MaxBitによると、26日の02:00〜04:00 UTC（日本時間11〜13時）にCoinbaseでは50,106ドルから一時48,705ドル（約788.0万円）まで下げた。はっきりしたきっかけの報道は見当たらんかったという。米国の現物ETFの取引は28日に再開する予定で、5万ドルを取り戻せるかが次の焦点やで。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★☆☆ ｜ 重要度 ★★★☆☆ ｜ 確度 🟢</span></p>
+          <ul class="invest-list">
+            <li>📈 <strong>追い風（分析）</strong>：24日の現物ETFには2億8,170万ドル（約456億円）の純流入があったとされ、週明けに買いが戻れば5万ドル回復の余地はあるで <span class="conf-mark">🟡</span></li>
+            <li>📉 <strong>逆風（分析）</strong>：5万ドル超えが今月2回とも続かへんかったので、上値は重いままになりやすいで <span class="conf-mark">🟡</span></li>
+          </ul>
+        </article>
+
+        <section id="market">
+          <h2>株式市場・マーケット</h2>
+          <p class="fx-note">12月27日（日）は日米株式市場ともに休場や。米国の最新終値は12月24日（25日はクリスマス休場、26日・27日は週末）、日本は12月25日終値。ビットコインは12月27日07:16 JST時点や。円換算は1ドル＝161.80円。</p>
+          <h3>主要指数・為替・コモディティ・BTC</h3>
+          <div class="table-scroll mid">
+            <table>
+              <thead><tr><th scope="col">指標</th><th scope="col">最新値（円換算）</th><th scope="col">前日比</th></tr></thead>
+              <tbody>
+              <tr><td>日経平均株価（25日終値）</td><td>60,245.04円</td><td>-370.35円（-0.61%）</td></tr>
+              <tr><td>S&amp;P500（24日終値・25日休場）</td><td>7,430.93</td><td>+0.71%</td></tr>
+              <tr><td>ナスダック総合（24日終値・25日休場）</td><td>25,187.15</td><td>+0.63%</td></tr>
+              <tr><td>NYダウ（24日終値・25日休場）</td><td>50,539.15</td><td>+0.86%</td></tr>
+              <tr><td>ドル円（USD/JPY・25日17:19）</td><td>161.80円</td><td>-0.01円（24日終値161.81円）</td></tr>
+              <tr><td>ブレント原油（24日終値・25日休場）</td><td>90.80ドル（約14,691円）</td><td>+0.17%</td></tr>
+              <tr><td>WTI原油先物（24日終値・25日休場）</td><td>80.93ドル（約13,094円）</td><td>-0.44%</td></tr>
+              <tr><td>金先物（GC=F・24日終値・25日休場）</td><td>3,646.70ドル（約590,036円）</td><td>+0.78%</td></tr>
+              <tr><td>ビットコイン（BTC/USD・27日07:16）</td><td>49,278.37ドル（約797.3万円）</td><td>-1.16%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fx-note">※出典：Yahoo Finance。円換算は1ドル＝161.80円（2026年12月25日17:19 JST時点）。ブレントの直近気配はYahoo Financeの表示で87.94ドル（約14,229円）やけど、取引時間外の値なので表は24日終値を載せとる。</p>
+
+          <h3>注目個別株（米株は12/24終値、日本株は12/25終値、1ドル＝161.80円換算）</h3>
+          <div class="table-scroll mid">
+            <table>
+              <thead><tr><th scope="col">銘柄</th><th scope="col">終値（円換算）</th><th scope="col">前日比</th></tr></thead>
+              <tbody>
+              <tr><td>NVIDIA（NVDA）</td><td>141.83ドル（約22,948円）</td><td>+0.72%</td></tr>
+              <tr><td>Tesla（TSLA）</td><td>393.52ドル（約63,672円）</td><td>-0.13%</td></tr>
+              <tr><td>Apple（AAPL）</td><td>345.67ドル（約55,929円）</td><td>+0.95%</td></tr>
+              <tr><td>Microsoft（MSFT）</td><td>466.63ドル（約75,501円）</td><td>+1.40%</td></tr>
+              <tr><td>ソフトバンクG（9984.T）</td><td>4,439円</td><td>-1.73%</td></tr>
+              <tr><td>トヨタ自動車（7203.T）</td><td>3,540円</td><td>-0.31%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 180" role="img" aria-labelledby="chart-nk" xmlns="http://www.w3.org/2000/svg">
+              <title id="chart-nk">日経平均株価 直近10営業日終値（12/14〜12/25・円）</title>
+              <line x1="56" y1="148.0" x2="336" y2="148.0" class="chart-grid"/>
+              <text x="50" y="151.5" text-anchor="end" class="chart-axis">57,800</text>
+              <line x1="56" y1="85.0" x2="336" y2="85.0" class="chart-grid"/>
+              <text x="50" y="88.5" text-anchor="end" class="chart-axis">59,800</text>
+              <line x1="56" y1="22.0" x2="336" y2="22.0" class="chart-grid"/>
+              <text x="50" y="25.5" text-anchor="end" class="chart-axis">61,800</text>
+              <polyline fill="none" points="56.0,120.2 87.1,135.5 118.2,140.7 149.3,86.1 180.4,63.5 211.6,33.4 242.7,46.8 273.8,72.5 304.9,59.3 336.0,71.0" class="chart-line"/>
+              <circle cx="56.0" cy="120.2" r="2.8" class="chart-dot"/>
+              <circle cx="87.1" cy="135.5" r="2.8" class="chart-dot"/>
+              <circle cx="118.2" cy="140.7" r="2.8" class="chart-dot"/>
+              <circle cx="149.3" cy="86.1" r="2.8" class="chart-dot"/>
+              <circle cx="180.4" cy="63.5" r="2.8" class="chart-dot"/>
+              <circle cx="211.6" cy="33.4" r="2.8" class="chart-dot"/>
+              <circle cx="242.7" cy="46.8" r="2.8" class="chart-dot"/>
+              <circle cx="273.8" cy="72.5" r="2.8" class="chart-dot"/>
+              <circle cx="304.9" cy="59.3" r="2.8" class="chart-dot"/>
+              <circle cx="336.0" cy="71.0" r="2.8" class="chart-dot"/>
+              <text x="56.0" y="164" text-anchor="middle" class="chart-axis">12/14</text>
+              <text x="180.4" y="164" text-anchor="middle" class="chart-axis">12/18</text>
+              <text x="273.8" y="164" text-anchor="middle" class="chart-axis">12/23</text>
+              <text x="336.0" y="164" text-anchor="middle" class="chart-axis">12/25</text>
+              <text x="336.0" y="63.0" text-anchor="end" class="chart-end">60,245円</text>
+            </svg>
+            <figcaption class="chart-caption">出典：Yahoo Finance ^N225（2026年12月14日〜25日終値）。12/14 58,683.56円、12/15 58,198.21円、12/16 58,033.11円、12/17 59,765.96円、12/18 60,482.35円、12/21 61,438.76円、12/22 61,013.60円、12/23 60,196.63円、12/24 60,615.39円、12/25 60,245.04円。</figcaption>
+          </figure>
+
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 180" role="img" aria-labelledby="chart-fx" xmlns="http://www.w3.org/2000/svg">
+              <title id="chart-fx">ドル円（USDJPY=X）直近10日間推移（12/11〜12/24・円）</title>
+              <line x1="56" y1="148.0" x2="336" y2="148.0" class="chart-grid"/>
+              <text x="50" y="151.5" text-anchor="end" class="chart-axis">161.30</text>
+              <line x1="56" y1="85.0" x2="336" y2="85.0" class="chart-grid"/>
+              <text x="50" y="88.5" text-anchor="end" class="chart-axis">161.80</text>
+              <line x1="56" y1="22.0" x2="336" y2="22.0" class="chart-grid"/>
+              <text x="50" y="25.5" text-anchor="end" class="chart-axis">162.30</text>
+              <polyline fill="none" points="56.0,115.2 87.1,134.1 118.2,90.0 149.3,86.3 180.4,42.2 211.6,122.8 242.7,98.9 273.8,98.9 304.9,108.9 336.0,83.7" class="chart-line"/>
+              <circle cx="56.0" cy="115.2" r="2.8" class="chart-dot"/>
+              <circle cx="87.1" cy="134.1" r="2.8" class="chart-dot"/>
+              <circle cx="118.2" cy="90.0" r="2.8" class="chart-dot"/>
+              <circle cx="149.3" cy="86.3" r="2.8" class="chart-dot"/>
+              <circle cx="180.4" cy="42.2" r="2.8" class="chart-dot"/>
+              <circle cx="211.6" cy="122.8" r="2.8" class="chart-dot"/>
+              <circle cx="242.7" cy="98.9" r="2.8" class="chart-dot"/>
+              <circle cx="273.8" cy="98.9" r="2.8" class="chart-dot"/>
+              <circle cx="304.9" cy="108.9" r="2.8" class="chart-dot"/>
+              <circle cx="336.0" cy="83.7" r="2.8" class="chart-dot"/>
+              <text x="56.0" y="164" text-anchor="middle" class="chart-axis">12/11</text>
+              <text x="149.3" y="164" text-anchor="middle" class="chart-axis">12/16</text>
+              <text x="242.7" y="164" text-anchor="middle" class="chart-axis">12/21</text>
+              <text x="336.0" y="164" text-anchor="middle" class="chart-axis">12/24</text>
+              <text x="336.0" y="75.7" text-anchor="end" class="chart-end">161.81円</text>
+            </svg>
+            <figcaption class="chart-caption">出典：Yahoo Finance USDJPY=X。12/11 161.56円、12/14 161.41円、12/15 161.76円、12/16 161.79円、12/17 162.14円、12/18 161.50円、12/21 161.69円、12/22 161.69円、12/23 161.61円、12/24 161.81円。25日17:19 JST時点は161.80円。</figcaption>
+          </figure>
+          <p class="zakuri">週明け28日〜30日は年内最後の取引で、大納会は30日や。<a href="https://www.gaitame.com/media/entry/2026/12/25/163956" target="_blank" rel="noopener">外為どっとコム</a>は、半導体輸出規制への懸念が後退すれば日経平均は6万1,000円を試す一方、懸念やFRBの追加利上げ観測が強まれば6万円割れもありうると見とる。28日には日銀の12月会合の「主な意見」も出るで。</p>
+        </section>
+
+        <section id="future">
+          <h2>5〜10年後に効く技術</h2>
+          <h3><a href="https://timesofinnovation.com/articles/ai-compiler-cuts-ibm-quantum-chip-errors-by-up-to-three-times" target="_blank" rel="noopener">🇺🇸🔬 ストーニーブルック大学、AIコンパイラでIBM量子チップの誤りを最大3分の1に</a></h3>
+          <p class="zakuri">ストーニーブルック大学のZian Wang氏とHimanshu Gupta氏が、IBM Heronプロセッサ向けに学習した量子コンパイラをarXivで公開したで（The Times of Innovation、12月26日）。学習に使ってへん32回路で、平均誤差を<strong>1.7〜3倍</strong>減らしたという。ただ試験は156量子ビットのうち11量子ビットだけで、補正には新しい測定が必要で、約6時間たった測定では補正しない場合より悪くなった。実用化には規模を広げる必要があるけど、量子計算の誤り訂正を人手から自動化へ寄せる一歩やで。</p>
+        </section>
+
+        <section id="summary">
+          <h2>今朝のまとめ 3点</h2>
+          <ul>
+            <li><strong>大阪の大雪注意報は解除、岐阜は大雪警報、沖縄は波浪注意報と強い北風や</strong>：通行止めの今朝の状況は確認できへんかったから、移動するなら最新の交通情報を見ときたいで。</li>
+            <li><strong>リヤドとキーウへの攻撃で、週末の地政学リスクが再び目立った</strong>：一方で中東の原油輸送は紛争前水準、LNGは平時の5割まで戻ったとされ、原油は供給回復とリスクの綱引きや。</li>
+            <li><strong>テスラFSD v15.2は音声操作を先行配信、BTCは49,278ドル（約797.3万円）で5万ドルを回復できず</strong>：週明けは日銀の主な意見と、年内最後の3営業日の値動きが焦点やで。</li>
+          </ul>
+        </section>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <p>世界トレンド｜<a href="../archive.html">バックナンバー</a></p>
+    </footer>
+    <script src="../assets/app.js?v=20261219-headlink"></script>
+  </body>
+</html>
