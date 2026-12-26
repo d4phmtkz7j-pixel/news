@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+(function () {
+  try {
+    var fs = localStorage.getItem("fontSize");
+    var theme = localStorage.getItem("theme");
+    if (fs === "sm" || fs === "md" || fs === "lg" || fs === "xl") {
+      document.documentElement.setAttribute("data-font-size", fs);
+    }
+    if (theme === "light" || theme === "dark") {
+      document.documentElement.setAttribute("data-theme", theme);
+    }
+  } catch (e) {}
+})();
+</script>
+    <title>🌙 世界トレンドTOP10｜12月26日（土）夜版</title>
+    <meta name="description" content="12/26（土）夜21時台時点。今冬最強寒気で西日本は初雪ラッシュ、27日は16府県で警報級大雪の可能性。2027年度予算案151兆6,587億円と官民5年160兆円の成長戦略を閣議決定。キオクシア+151.6%など日本株AI相場は明暗、BTCは49,213.85ドル（約796.3万円）へ反落したで">
+    <link rel="canonical" href="https://d4phmtkz7j-pixel.github.io/news/editions/2026-12-26-night.html">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='6' fill='%23c4351b'/%3E%3Cpath stroke='%23c4351b' stroke-width='2' stroke-linecap='round' d='M16 3v4M16 25v4M3 16h4M25 16h4M7 7l2.5 2.5M22.5 22.5L25 25M25 7l-2.5 2.5M9.5 22.5L7 25'/%3E%3C/svg%3E">
+    <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="../assets/style.css?v=20261219-headlink">
+    <style>
+      .topic {
+        padding: 1.15rem 1.05rem 1.25rem;
+        overflow: hidden;
+      }
+
+      .topic h2 {
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+      }
+
+      .topic h2 a::after {
+        white-space: nowrap;
+      }
+
+      .topic-figure {
+        margin: 0.9rem 0 1rem;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .topic-figure img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+      }
+
+      .block-title {
+        display: block;
+        width: fit-content;
+        max-width: 100%;
+        margin: 1.05rem 0 0.65rem;
+        padding: 0.28rem 0.75rem;
+        border-left: 3px solid var(--accent);
+        background: var(--accent-soft);
+        border-radius: 0 10px 10px 0;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        font-weight: 700;
+      }
+
+      .zakuri {
+        margin: 0.15rem 0 0.2rem;
+        line-height: 1.7;
+      }
+
+      .zakuri + .zakuri {
+        margin-top: 0.7rem;
+      }
+
+      .zakuri a {
+        overflow-wrap: anywhere;
+      }
+
+      .score-row {
+        margin: 0.15rem 0 0.7rem;
+      }
+
+      .invest-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0.5rem;
+      }
+
+      .invest-list li {
+        margin: 0;
+        padding: 0.6rem 0.75rem;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+      }
+
+      .invest-list .conf-mark {
+        white-space: nowrap;
+      }
+
+      @media (max-width: 420px) {
+        .score-row .pill {
+          white-space: normal;
+        }
+      }
+
+      .fx-note {
+        margin: 0.55rem 0 0.2rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+        line-height: 1.55;
+      }
+
+      .chart-block {
+        margin: 0.85rem 0 1rem;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .chart-svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-width: 100%;
+      }
+
+      @media (min-width: 640px) {
+        .chart-svg {
+          max-width: 420px;
+        }
+      }
+
+      .chart-caption {
+        margin: 0.35rem 0 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+        line-height: 1.5;
+      }
+
+      .chart-grid { stroke: var(--line); stroke-width: 1; }
+      .chart-line { stroke: var(--accent); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+      .chart-line-alt { stroke: var(--star); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+      .chart-dot { fill: var(--accent); }
+      .chart-dot-alt { fill: var(--star); }
+      .chart-bar { fill: var(--accent); }
+      .chart-bar-alt { fill: var(--star); }
+      .chart-ok { fill: var(--green-fg); }
+      .chart-fail { fill: var(--accent); }
+      .chart-scrub { fill: var(--star); }
+      .chart-axis, .chart-label, .chart-value, .chart-end, .chart-flight {
+        fill: var(--ink);
+        font-family: inherit;
+      }
+      .chart-axis { font-size: 10px; fill: var(--muted); }
+      .chart-label { font-size: 11px; }
+      .chart-value, .chart-end { font-size: 11px; font-weight: 700; }
+      .chart-flight { font-size: 9px; fill: #fffdf8; font-weight: 700; }
+      html[data-theme="dark"] .chart-flight { fill: #1c1915; }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme="light"]) .chart-flight { fill: #1c1915; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#top">本文へ</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="../index.html">🌙 世界トレンド</a>
+        <div class="font-switch" role="group" aria-label="文字サイズ">
+          <button type="button" class="ctrl" data-font="sm" aria-pressed="false">A-</button>
+          <button type="button" class="ctrl" data-font="md" aria-pressed="true">標準</button>
+          <button type="button" class="ctrl" data-font="lg" aria-pressed="false">A+</button>
+          <button type="button" class="ctrl" data-font="xl" aria-pressed="false">特大</button>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="ctrl" id="theme-toggle" aria-label="テーマを切り替え">
+            <span class="when-light">🌙</span><span class="when-dark">☀️</span>
+          </button>
+          <a class="ctrl" href="../archive.html">バックナンバー</a>
+        </div>
+      </div>
+    </header>
+    <main id="top" tabindex="-1">
+      <article>
+        <h1 class="page-title">🌙 世界トレンドTOP10｜12月26日（土）夜版</h1>
+        <p class="subtitle">2026年12月26日（土）夜21時台時点（日本時間）</p>
+
+        <section id="lead">
+          <h2>今夜の結論3点</h2>
+          <ul>
+            <li><strong>今冬最強寒気で西日本は初雪ラッシュ、27日は16府県で警報級の大雪の可能性</strong>：大阪は大雪注意報、京都・兵庫は大雪警報。沖縄は波浪警報や。関空道・阪和道の一部は今夜にも予防的通行止めの可能性があるで。</li>
+            <li><strong>2027年度予算案151兆6,587億円と、官民5年160兆円の成長戦略実行計画を閣議決定</strong>：防衛費13.3兆円、想定金利3.9%。半導体39.4兆円などAI・半導体への集中投資がはっきりしたで。</li>
+            <li><strong>日本株のAI相場はキオクシア+151.6%など明暗、BTCはクリスマス高値のあと49,213.85ドル（約796.3万円）へ反落</strong>：日経平均は25日終値60,245.04円（-0.61%）。週末の暗号資産は5万ドルを再び割り込んだで。</li>
+          </ul>
+          <p class="fx-note">※1ドル＝161.80円で換算（Yahoo Finance USDJPY=X、2026年12月25日 17:19 JST時点）</p>
+          <div class="legend"><p class="legend-title"><strong>凡例（確度）</strong></p><ul class="legend-list"><li><span class="pill conf-high">🟢</span><strong>高い</strong><span>公式発表や複数の大手報道</span></li><li><span class="pill conf-mid">🟡</span><strong>中くらい</strong><span>大手1社のみ・続報待ち</span></li><li><span class="pill conf-low">🔴</span><strong>低い</strong><span>SNSや未確認情報</span></li></ul></div>
+        </section>
+
+        <article class="topic" id="t1">
+          <h2>① 🌨️ 災害・気象まとめ</h2>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 128" role="img" aria-labelledby="chart-snow" xmlns="http://www.w3.org/2000/svg">
+              <title id="chart-snow">気象庁 予想24時間降雪量（27日にかけて・cm）</title>
+              <text x="72" y="27" text-anchor="end" class="chart-label">北陸</text>
+              <rect x="80" y="16" width="200.0" height="14" rx="3" class="chart-bar-alt"/>
+              <text x="286.0" y="27" class="chart-value">80cm</text>
+              <text x="72" y="51" text-anchor="end" class="chart-label">東海</text>
+              <rect x="80" y="40" width="150.0" height="14" rx="3" class="chart-bar"/>
+              <text x="236.0" y="51" class="chart-value">60cm</text>
+              <text x="72" y="75" text-anchor="end" class="chart-label">近畿</text>
+              <rect x="80" y="64" width="150.0" height="14" rx="3" class="chart-bar"/>
+              <text x="236.0" y="75" class="chart-value">60cm</text>
+              <text x="72" y="99" text-anchor="end" class="chart-label">中国</text>
+              <rect x="80" y="88" width="150.0" height="14" rx="3" class="chart-bar"/>
+              <text x="236.0" y="99" class="chart-value">60cm</text>
+            </svg>
+            <figcaption class="chart-caption">出典：気象庁／TBS NEWS DIG（2026年12月26日17時発表）。27日にかけての予想降雪量は北陸80cm、東海・近畿・中国60cm。</figcaption>
+          </figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">12月26日（土）は強い冬型で、西日本は初雪ラッシュや。25日深夜に長崎、26日朝に熊本・松江・下関・岡山・神戸などで初雪を観測したで。<a href="https://newsdig.tbs.co.jp/articles/-/3185946?page=3" target="_blank" rel="noopener">TBS NEWS DIG</a>によると、気象庁の26日17時発表では26日夜は15府県、27日（日）は16府県で警報級の大雪の可能性がある。予想降雪量は北陸80cm、東海・近畿・中国60cmや。</p>
+          <p class="zakuri">26日15:17時点で、大雪警報（レベル3）は道央・富山・京都・兵庫・鳥取・島根・岡山・広島、暴風雪警報は道央・道東に出とる（<a href="https://tenki.jp/bousai/warn/" target="_blank" rel="noopener">tenki.jp</a>）。大阪は<strong>大雪注意報</strong>、京都・兵庫は大雪警報と波浪警報や。交通は<a href="https://news.yahoo.co.jp/articles/565f234f37787ccb21cb2b5e182951d41ed042f2" target="_blank" rel="noopener">読売テレビ / Yahoo!ニュース</a>によると、伊丹発の北海道・東北・出雲方面などで午前から欠航が相次ぎ、ネクスコ西日本は舞鶴若狭道・京都縦貫道の一部で冬用タイヤ装着・チェーン携行を呼びかけとる。関西空港自動車道・阪和道の一部は26日18:00〜27日0:00に予防的通行止めの可能性があり、JR西日本も山陰線・福知山線などで運転取りやめの可能性を出しとるで。</p>
+          <p class="zakuri">沖縄県には<strong>波浪警報（レベル3）</strong>が出とって、沿岸の高波と船の運航に注意や（tenki.jp、26日15:17時点）。地震は26日12:30ごろ千葉県北東部で深さ約40km・M3.4があり、茨城県（稲敷市、かすみがうら市）と千葉県（成田市）で最大震度2やった（<a href="https://newsdig.tbs.co.jp/articles/-/3186238" target="_blank" rel="noopener">TBS NEWS DIG</a>）。大きな被害や津波の心配はなしやで。</p>
+        </article>
+
+        <article class="topic" id="t2">
+          <h2>② 🇯🇵💴 <a href="https://news.infoseek.co.jp/article/jiji_2026122500213/" target="_blank" rel="noopener">2027年度予算案151兆6,587億円を閣議決定 — 3年連続過去最大、防衛費13.3兆円＆想定金利3.9%へ</a></h2>
+          <figure class="topic-figure"><img src="https://media.image.infoseek.co.jp/isnews/photos/jiji/jiji_2026122500213_0-enlarge.jpg" alt="2027年度予算案の閣議決定を伝える時事通信の報道画像" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：時事通信</figcaption></figure>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 156" role="img" aria-labelledby="chart-budget" xmlns="http://www.w3.org/2000/svg">
+              <title id="chart-budget">2027年度一般会計予算案の主要歳出（兆円）</title>
+              <text x="108" y="27" text-anchor="end" class="chart-label">社会保障</text>
+              <rect x="116" y="16" width="170.0" height="14" rx="3" class="chart-bar"/>
+              <text x="292.0" y="27" class="chart-value">41.47</text>
+              <text x="108" y="51" text-anchor="end" class="chart-label">国債費</text>
+              <rect x="116" y="40" width="142.1" height="14" rx="3" class="chart-bar"/>
+              <text x="264.1" y="51" class="chart-value">34.67</text>
+              <text x="108" y="75" text-anchor="end" class="chart-label">防衛費</text>
+              <rect x="116" y="64" width="54.7" height="14" rx="3" class="chart-bar-alt"/>
+              <text x="176.7" y="75" class="chart-value">13.34</text>
+              <text x="108" y="99" text-anchor="end" class="chart-label">成長投資</text>
+              <rect x="116" y="88" width="32.4" height="14" rx="3" class="chart-bar"/>
+              <text x="154.4" y="99" class="chart-value">7.91</text>
+              <text x="108" y="123" text-anchor="end" class="chart-label">予備費</text>
+              <rect x="116" y="112" width="12.3" height="14" rx="3" class="chart-bar"/>
+              <text x="134.3" y="123" class="chart-value">3.00</text>
+              <text x="116" y="146" class="chart-axis">単位：兆円　国債費の想定金利は3.9%</text>
+            </svg>
+            <figcaption class="chart-caption">出典：時事通信（2026年12月25日報道）。2027年度一般会計の主要歳出。社会保障41.47兆円、国債費34.67兆円（想定金利3.9%）、防衛関係費13.34兆円、成長投資枠（一般会計）7.91兆円、国際情勢等対応予備費3.00兆円。総額は151.66兆円。</figcaption>
+          </figure>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 80" role="img" aria-labelledby="chart-budget-yoy" xmlns="http://www.w3.org/2000/svg">
+              <title id="chart-budget-yoy">一般会計当初予算総額の年度比較（兆円）</title>
+              <text x="108" y="27" text-anchor="end" class="chart-label">2026当初</text>
+              <rect x="116" y="16" width="145.2" height="14" rx="3" class="chart-bar"/>
+              <text x="267.2" y="27" class="chart-value">122.31</text>
+              <text x="108" y="51" text-anchor="end" class="chart-label">2027案</text>
+              <rect x="116" y="40" width="180.0" height="14" rx="3" class="chart-bar-alt"/>
+              <text x="302.0" y="51" class="chart-value">151.66</text>
+            </svg>
+            <figcaption class="chart-caption">出典：時事通信（2026年12月25日報道）。一般会計当初予算総額は2026年度122.31兆円、2027年度案151.66兆円。</figcaption>
+          </figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">政府は12月25日、2027年度（令和9年度）予算案を閣議決定したで。一般会計は<strong>151兆6,587億円</strong>で、26年度当初の122兆3,092億円から大幅増、3年連続の過去最大や。同時に決まった26年度第2次補正14兆1,055億円と合わせると約165兆8,000億円になる（<a href="https://www.sankei.com/article/20261225-2FIVFIGVGJK67MDOTG7D2UYEWE/?outputType=asynd" target="_blank" rel="noopener">産経新聞</a>）。</p>
+          <p class="zakuri">歳出は社会保障41兆4,682億円（+6.2%・過去最大）、国債費34兆6,657億円で利払いの想定金利を3.0%から<strong>3.9%</strong>へ引き上げ、防衛関係費13兆3,359億円（+48.4%）や。成長投資枠の一般会計分は7兆9,080億円、国際情勢等対応予備費は3兆円。税収は99兆7,610億円で過去最高、新規国債は39兆5,120億円で「40兆円程度」以内に抑えたで（<a href="https://www.fnn.jp/articles/-/1178744" target="_blank" rel="noopener">FNNプライムオンライン</a>）。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★★★ ｜ 重要度 ★★★★★ ｜ 確度 🟢</span></p>
+          <ul class="invest-list">
+            <li>📈 <strong>追い風（分析）</strong>：防衛関連（重工・AI指揮支援・無人機）、成長投資枠の恩恵を受けやすい半導体・インフラ、想定金利3.9%を背景にしたメガバンク・保険に資金が向かいやすいで <span class="conf-mark">🟢</span></li>
+            <li>📉 <strong>逆風（分析）</strong>：積極財政と国債費膨張で長期金利が上がりやすく、金利に敏感な不動産・REITや高PERグロース株は重しになりやすいで <span class="conf-mark">🟢</span></li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t3">
+          <h2>③ 🇯🇵🤖 <a href="https://www.nikkei.com/article/DGXZQOUA23C0D0T21C26A2000000/" target="_blank" rel="noopener">官民5年で160兆円「日本成長戦略実行計画」閣議決定 — 半導体39.4兆円・DC/蓄電池21.9兆円</a></h2>
+          <figure class="topic-figure"><img src="https://article-image-ix.nikkei.com/https%3A%2F%2Fimgix-proxy.n8s.jp%2FDSXZQO4086953024122026000000-1.jpg?auto=compress&amp;bg=FFFF&amp;crop=focalpoint&amp;fit=crop&amp;fm=jpg&amp;fp-x=0.93&amp;fp-y=0.09&amp;h=630&amp;w=1200&amp;s=e3bbce8921976e999be44397607c2d41" alt="日本成長戦略実行計画を伝える日本経済新聞の報道画像" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：日本経済新聞</figcaption></figure>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 128" role="img" aria-labelledby="chart-growth" xmlns="http://www.w3.org/2000/svg">
+              <title id="chart-growth">官民5年集中投資160兆円の内訳（兆円）</title>
+              <text x="118" y="27" text-anchor="end" class="chart-label">半導体</text>
+              <rect x="126" y="16" width="69.3" height="14" rx="3" class="chart-bar-alt"/>
+              <text x="201.3" y="27" class="chart-value">39.4</text>
+              <text x="118" y="51" text-anchor="end" class="chart-label">DC・蓄電池</text>
+              <rect x="126" y="40" width="38.5" height="14" rx="3" class="chart-bar"/>
+              <text x="170.5" y="51" class="chart-value">21.9</text>
+              <text x="118" y="75" text-anchor="end" class="chart-label">縦型AI</text>
+              <rect x="126" y="64" width="13.5" height="14" rx="3" class="chart-bar"/>
+              <text x="145.5" y="75" class="chart-value">7.7</text>
+              <text x="118" y="99" text-anchor="end" class="chart-label">その他</text>
+              <rect x="126" y="88" width="160.0" height="14" rx="3" class="chart-bar"/>
+              <text x="292.0" y="99" class="chart-value">91.0</text>
+            </svg>
+            <figcaption class="chart-caption">出典：日本経済新聞・日本インタビュ新聞（2026年12月24〜26日報道）。官民5年160兆円の内訳。半導体39.4兆円、クラウド・データセンター・蓄電池21.9兆円、バーティカルAI 7.7兆円、その他重点・戦略分野91.0兆円。</figcaption>
+          </figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">政府は12月25日、AI・半導体など戦略17分野への集中投資を掲げる「日本成長戦略実行計画」を閣議決定したで。2027〜2031年度の5年で<strong>官民計160兆円</strong>（2040年度までに370兆円超）を見込む。政府支出は関連施策込みで約38兆円、新設の特別会計で5年20兆円程度の財源確保を目指すんや。</p>
+          <p class="zakuri">重点3項目だけで69.0兆円（全体の4割超）。半導体39.4兆円、クラウド・データセンター・蓄電池21.9兆円、バーティカルAI 7.7兆円や。経産省は製造業・介護・災害・廃炉向けのフィジカルAI基盤モデル開発<strong>8,577億円</strong>で財務相の了承を得てて（<a href="https://news.yahoo.co.jp/articles/648bb7f0c2adb701dcb741d9d5ecce0c4b132a65" target="_blank" rel="noopener">ロイター / Yahoo!ニュース</a>）、国産開発のNoetraは12月18日に初のLLMを発表しとるで（<a href="https://www.media-ir.com/news/?p=192785" target="_blank" rel="noopener">日本インタビュ新聞</a>）。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★★★ ｜ 重要度 ★★★★★ ｜ 確度 🟢</span></p>
+          <ul class="invest-list">
+            <li>📈 <strong>追い風（分析）</strong>：半導体製造装置・素材、データセンター向け電力インフラ・蓄電池・電線、フィジカルAI（ロボティクス・FA・産業用AI）に中期の追い風になりやすいで <span class="conf-mark">🟢</span></li>
+            <li>📉 <strong>逆風（分析）</strong>：補助金頼みで商業化の裏付けが弱い案件や、特別会計・国債など財源の持続性懸念は重しになりやすいで <span class="conf-mark">🟡</span></li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t4">
+          <h2>④ 🇯🇵📈 <a href="https://www.nikkei.com/article/DGXZQOCD17AZ50X11C26A2000000/" target="_blank" rel="noopener">2026年日本株AI相場の明暗 — キオクシア+151.6%も高値から7割超急落、古河電工+96% vs フジクラ-21%</a></h2>
+          <figure class="topic-figure"><img src="https://article-image-ix.nikkei.com/https%3A%2F%2Fimgix-proxy.n8s.jp%2FDSXZQO4093183025122026000000-1.png?auto=compress&amp;bg=FFFF&amp;crop=focalpoint&amp;fit=crop&amp;fm=jpg&amp;h=630&amp;w=1200&amp;s=aa8ac7718b00d3f8a01a415d2ebf7966" alt="2026年の日本株AI相場を伝える日本経済新聞の報道画像" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：日本経済新聞</figcaption></figure>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 196" role="img" aria-labelledby="chart-ai-stocks" xmlns="http://www.w3.org/2000/svg">
+              <title id="chart-ai-stocks">2026年 日本AI関連株の年間騰落率比較（%）</title>
+              <line x1="78" y1="28" x2="78" y2="176" class="chart-grid"/>
+              <text x="8" y="18" class="chart-label">キオクシアHD</text>
+              <text x="352" y="18" text-anchor="end" class="chart-value">+151.6%</text>
+              <rect x="78" y="24" width="227.4" height="14" rx="3" class="chart-bar"/>
+              <text x="8" y="62" class="chart-label">古河電気工業</text>
+              <text x="352" y="62" text-anchor="end" class="chart-value">+96.0%</text>
+              <rect x="78" y="68" width="144.0" height="14" rx="3" class="chart-bar"/>
+              <text x="8" y="106" class="chart-label">フジクラ</text>
+              <text x="352" y="106" text-anchor="end" class="chart-value">-21.0%</text>
+              <rect x="46.5" y="112" width="31.5" height="14" rx="3" class="chart-bar-alt"/>
+              <text x="8" y="150" class="chart-label">ソフトバンクG</text>
+              <text x="352" y="150" text-anchor="end" class="chart-value">-25.0%</text>
+              <rect x="40.5" y="156" width="37.5" height="14" rx="3" class="chart-bar-alt"/>
+              <text x="78" y="190" text-anchor="middle" class="chart-axis">0%</text>
+            </svg>
+            <figcaption class="chart-caption">出典：日本経済新聞（2026年12月25日報道、12月11日時点等）。キオクシアHD +151.6%、古河電気工業 +96.0%、フジクラ -21.0%、ソフトバンクG 約-25.0%。</figcaption>
+          </figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">2026年の日経平均構成銘柄で年初来上昇率首位はメモリー大手の<strong>キオクシアHD</strong>で、12月11日時点<strong>+151.6%</strong>や。AIデータセンター需要で7〜9月期営業利益は前年同期比23倍に伸びた一方、株価は6月高値から7割以上下落するなど乱高下が激しかったで。</p>
+          <p class="zakuri">同じAIでも電線の<strong>古河電工は+96%</strong>、<strong>フジクラは-21%</strong>と117ポイント差。巨額投資を続けるソフトバンクGは約25%下落し、「AIで稼ぐ企業」と「投資負担を負う企業」がはっきり分かれたんや。12月25日の日経平均は60,245.04円（-0.61%）、東証プライム売買代金は今年最低やった（<a href="https://www.nikkei.com/article/DGXZQOFL2553G0V21C26A2000000/" target="_blank" rel="noopener">日本経済新聞</a>）。フィスコの来週〜再来週の予想レンジは59,000〜62,500円で、年明けは国内主力決算、米雇用統計、CESが焦点やで（<a href="https://www.zaikei.co.jp/article/20261226/884543.html" target="_blank" rel="noopener">財経新聞 / フィスコ</a>）。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★★★ ｜ 重要度 ★★★★☆ ｜ 確度 🟢</span></p>
+          <ul class="invest-list">
+            <li>📈 <strong>追い風（分析）</strong>：AI需要が実利益に直結し始めた半導体・電線・FAと、年末の節税売り一巡後の需給改善に注目が集まりやすいで <span class="conf-mark">🟢</span></li>
+            <li>📉 <strong>逆風（分析）</strong>：期待先行で過熱した高ボラAI銘柄や、投資回収が見えにくい巨額投資組は選別売りが続きやすいで <span class="conf-mark">🟢</span></li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t5">
+          <h2>⑤ 🇰🇷📈 <a href="https://www.nikkei.com/article/DGXZQOGM077SU0X01C26A2000000/" target="_blank" rel="noopener">韓国KOSPI、AI半導体ブームで年初4,200台→6月史上最高9,385へ急騰後に乱高下</a></h2>
+          <figure class="topic-figure"><img src="https://article-image-ix.nikkei.com/https%3A%2F%2Fimgix-proxy.n8s.jp%2FDSXZQO4002636009122026000000-1.jpg?auto=compress&amp;bg=FFFF&amp;crop=focalpoint&amp;fit=crop&amp;fm=jpg&amp;fp-x=0.54&amp;fp-y=0.63&amp;h=630&amp;w=1200&amp;s=a97e37f5c0326e3b41c753a6c2c785ff" alt="韓国KOSPIと個人投資の過熱を伝える日本経済新聞の報道画像" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：日本経済新聞</figcaption></figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">2026年の韓国市場ではAIブームを追い風に、KOSPIが年初の<strong>4,200台</strong>から急伸し、6月には史上最高の<strong>9,385</strong>を付けたで。サムスン電子やSKハイニックスなど半導体大手が牽引したあと、AI相場の乱高下に翻弄されたんや。</p>
+          <p class="zakuri">それでも韓国の20〜40代会社員の投資熱は冷めず、株式や不動産・節税を学ぶ有料講座「給料取りの金持ちたち」は深夜まで活況で、YouTube登録者は<strong>212万人</strong>に達しとるで。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★★☆ ｜ 重要度 ★★★★☆ ｜ 確度 🟢</span></p>
+          <ul class="invest-list">
+            <li>📈 <strong>追い風（分析）</strong>：アジアの個人マネーが支える半導体メモリー（HBM・DRAM）と、日韓の半導体サプライチェーン銘柄に資金が向かいやすいで <span class="conf-mark">🟢</span></li>
+            <li>📉 <strong>逆風（分析）</strong>：個人主導のモメンタム相場は急落や信用投げ売りが起きやすく、日本のキオクシア同様に高値掴みリスクが高めで <span class="conf-mark">🟡</span></li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t6">
+          <h2>⑥ 🚀🛰️ <a href="https://starlink-news.com/2026/12/26/spacex-aims-to-add-27-starlink-internet-satellites-in-saturday-vandenberg-launch/" target="_blank" rel="noopener">SpaceX、12月26日にFalcon 9でStarlink衛星27基打ち上げ予定 — ブースター10回目再使用</a></h2>
+          <figure class="topic-figure"><img src="https://starlink-news.com/wp-content/uploads/2026/12/spacex-aims-to-add-27-starlink-internet-satellites-95bd7957.png" alt="SpaceXのStarlink衛星打ち上げ予定を伝える報道画像" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：Starlink News</figcaption></figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">SpaceXは12月26日（土）、米カリフォルニア州バンデンバーグ宇宙軍基地（SLC-4E）からFalcon 9で<strong>Starlink衛星27基</strong>（Group 15-21）を打ち上げる予定や。窓は現地11:18〜15:18で、バンデンバーグのPST基準なら<strong>日本時間12月27日04:18〜08:18</strong>に相当するで。</p>
+          <p class="zakuri">第1段ブースターは通算<strong>10回目の飛行</strong>（GPS III-8、USSF-432、OneWeb Launch 21、Starlink 6回）で、打ち上げ後は太平洋のドローン船「Of Course I Still Love You」へ着陸回収予定や（<a href="https://www.spacecuriosity.com/launches/starlink-group-15-21/" target="_blank" rel="noopener">Space Curiosity</a>）。まだ打ち上げ前の予定情報やから、確度は中くらいやで。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★★☆ ｜ 重要度 ★★★★☆ ｜ 確度 🟡</span></p>
+          <ul class="invest-list">
+            <li>📈 <strong>追い風（分析）</strong>：SpaceXの高頻度打ち上げと再使用のコスト優位、衛星通信インフラ・地上端末、宇宙防衛エコシステムに追い風になりやすいで <span class="conf-mark">🟡</span></li>
+            <li>📉 <strong>逆風（分析）</strong>：低軌道コンステレーションで打ち上げ頻度やコストに劣る競合ロケット・従来型衛星通信には逆風になりやすいで <span class="conf-mark">🟡</span></li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t7">
+          <h2>⑦ 🔋🚗 <a href="https://gettesla.com/articles/tesla-is-installing-two-new-powerwall-production-lines-at-giga-nevada-as-output-hits-one-every-25-seconds" target="_blank" rel="noopener">テスラ、Giga NevadaにPowerwall新生産ライン2本増設 — 25秒に1台生産・累計100万台突破</a></h2>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">テスラ公式採用アカウント（@TeslaRecruiting）が公開したGiga Nevadaの工場動画で、家庭用蓄電池<strong>Powerwallを25秒に1台</strong>のペースで生産しとることが分かったで。同工場の累計生産はすでに<strong>100万台を突破</strong>しとる。</p>
+          <p class="zakuri">Giga Nevadaは世界で唯一のPowerwall製造拠点で、既存ラインの中央値稼働年数はわずか1年やけど、需要増に対応するため<strong>新たに2本の生産ラインを増設中</strong>や。テスラ（TSLA）の12月24日終値は393.52ドル（約63,672円）やったで。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★★☆ ｜ 重要度 ★★★★☆ ｜ 確度 🟢</span></p>
+          <ul class="invest-list">
+            <li>📈 <strong>追い風（分析）</strong>：テスラのエネルギー貯蔵部門が収益柱になりやすく、北米の家庭用蓄電池・分散電源・電力網安定化需要にも追い風やで <span class="conf-mark">🟢</span></li>
+            <li>📉 <strong>逆風（分析）</strong>：量産スピードとコストで先行するテスラに、競合の蓄電池・インバーターメーカーは晒されやすいで <span class="conf-mark">🟡</span></li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t8">
+          <h2>⑧ ₿📉 <a href="https://www.satsintel.io/en/news/bitcoin-loses-50000-christmas-high-49103-liquidations-december-26-2026" target="_blank" rel="noopener">ビットコイン、クリスマスに一時50,681ドル突破（約820万円）後、26日に再び49,200ドル台へ反落</a></h2>
+          <figure class="topic-figure"><img src="https://www.satsintel.io/news/bitcoin-pierde-50000-navidad-dic-2026-en.png" alt="ビットコインが5万ドルを割り込んだ動きを伝えるSatsIntelの報道画像" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：SatsIntel</figcaption></figure>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 180" role="img" aria-labelledby="chart-btc" xmlns="http://www.w3.org/2000/svg">
+              <title id="chart-btc">BTC-USD 直近10日間の日次終値（12/17〜12/26・ドル）</title>
+              <line x1="56" y1="148.0" x2="336" y2="148.0" class="chart-grid"/>
+              <text x="50" y="151.5" text-anchor="end" class="chart-axis">44,000</text>
+              <line x1="56" y1="85.0" x2="336" y2="85.0" class="chart-grid"/>
+              <text x="50" y="88.5" text-anchor="end" class="chart-axis">47,500</text>
+              <line x1="56" y1="22.0" x2="336" y2="22.0" class="chart-grid"/>
+              <text x="50" y="25.5" text-anchor="end" class="chart-axis">51,000</text>
+              <polyline fill="none" points="56.0,134.1 87.1,117.3 118.2,93.2 149.3,104.7 180.4,130.3 211.6,76.3 242.7,94.0 273.8,54.6 304.9,42.6 336.0,54.2" class="chart-line"/>
+              <circle cx="56.0" cy="134.1" r="2.8" class="chart-dot"/>
+              <circle cx="87.1" cy="117.3" r="2.8" class="chart-dot"/>
+              <circle cx="118.2" cy="93.2" r="2.8" class="chart-dot"/>
+              <circle cx="149.3" cy="104.7" r="2.8" class="chart-dot"/>
+              <circle cx="180.4" cy="130.3" r="2.8" class="chart-dot"/>
+              <circle cx="211.6" cy="76.3" r="2.8" class="chart-dot"/>
+              <circle cx="242.7" cy="94.0" r="2.8" class="chart-dot"/>
+              <circle cx="273.8" cy="54.6" r="2.8" class="chart-dot"/>
+              <circle cx="304.9" cy="42.6" r="2.8" class="chart-dot"/>
+              <circle cx="336.0" cy="54.2" r="2.8" class="chart-dot"/>
+              <text x="56.0" y="164" text-anchor="middle" class="chart-axis">12/17</text>
+              <text x="180.4" y="164" text-anchor="middle" class="chart-axis">12/21</text>
+              <text x="336.0" y="164" text-anchor="middle" class="chart-axis">12/26</text>
+              <text x="332.0" y="46.2" text-anchor="end" class="chart-end">$49,214</text>
+            </svg>
+            <figcaption class="chart-caption">出典：Yahoo Finance BTC-USD（2026年12月26日21:17 JST取得）。12/17 44,772.54ドル（約724.4万円）、12/18 45,702.83ドル（約739.5万円）、12/19 47,046.84ドル（約761.2万円）、12/20 46,406.33ドル（約750.9万円）、12/21 44,984.32ドル（約727.8万円）、12/22 47,983.52ドル（約776.4万円）、12/23 46,998.79ドル（約760.4万円）、12/24 49,187.50ドル（約795.9万円）、12/25 49,856.13ドル（約806.7万円）、12/26 49,213.85ドル（約796.3万円・21:17 JST）。円換算は1ドル＝161.80円。</figcaption>
+          </figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">ビットコインは12月25日のクリスマスに、米現物ETFへ<strong>2億8,170万ドル（約455.8億円）</strong>が流入し、ショート<strong>3億4,300万ドル（約555.0億円）</strong>の強制清算もあって、一時<strong>50,681.33ドル（約820.0万円）</strong>まで急伸したで（<a href="https://www.cryptotimes.io/2026/12/25/bitcoin-price-today-btc-retakes-50k-on-christmas-day-wiping-out-343m-in-bearish-bets/" target="_blank" rel="noopener">CryptoTimes</a>）。</p>
+          <p class="zakuri">26日（土）は利益確定売りで再び5万ドルを割り、21:17 JSTのYahoo Finance `BTC-USD` は<strong>49,213.85ドル（約796.3万円、-1.29%）</strong>や。26日の清算額は1億2,200万ドル（約197.4億円）と比較的限定的やけど、市場センチメントは「極度の恐怖（Extreme Fear）」圏のままやで。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★★☆ ｜ 重要度 ★★★☆☆ ｜ 確度 🟢</span></p>
+          <ul class="invest-list">
+            <li>📈 <strong>追い風（分析）</strong>：米現物ETFへの機関資金流入が続き、週末の薄商い明けに押し目買いが入りやすいで <span class="conf-mark">🟡</span></li>
+            <li>📉 <strong>逆風（分析）</strong>：5万ドルの心理的節目では戻り売りが出やすく、リスクオフでは取引所・マイニングなど暗号資産関連株の値動きが荒くなりやすいで <span class="conf-mark">🟢</span></li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t9">
+          <h2>⑨ 🇯🇵🏝️ <a href="https://www.fnn.jp/articles/-/1178146" target="_blank" rel="noopener">2027年度の沖縄振興予算は3,178億円 — 6年ぶり3,000億円台回復、揮発油税軽減5年延長</a></h2>
+          <figure class="topic-figure"><img src="https://fnn.ismcdn.jp/mwimgs/8/d/1200/img_8d391a0af210d1b3726e8acd2c0b3f09324947.jpg" alt="沖縄振興予算の方針を伝えるFNNプライムオンラインの報道画像" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：FNNプライムオンライン</figcaption></figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">高市早苗首相は沖縄政策協議会で、2027年度の沖縄振興予算を総額<strong>3,178億円</strong>とする方針を古謝知事に伝えたで。2026年度当初比で<strong>+531億円</strong>の大幅増で、3,000億円台回復は6年ぶりや。</p>
+          <p class="zakuri">インフラの追加増額、子育て支援・こどもの貧困対策、医療・バイオ産業の地域産業クラスター支援を盛り込んだ。揮発油税などの軽減措置は<strong>5年間延長</strong>し、沖縄関係税制11項目も延長する方針やで（<a href="https://newsdig.tbs.co.jp/articles/-/3182100" target="_blank" rel="noopener">TBS NEWS DIG</a>）。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★☆☆ ｜ 重要度 ★★★☆☆ ｜ 確度 🟢</span></p>
+          <ul class="invest-list">
+            <li>📈 <strong>追い風（分析）</strong>：沖縄の建設・インフラ、観光・航空・ホテル（燃料税軽減の継続）、沖縄発の医療・バイオ関連に中期の追い風になりやすいで <span class="conf-mark">🟢</span></li>
+            <li>📉 <strong>逆風（分析）</strong>：人手不足や物価高で建設コストと観光現場の採算が圧迫されやすいで <span class="conf-mark">🟡</span></li>
+          </ul>
+        </article>
+
+        <section id="market">
+          <h2>株式市場・マーケット</h2>
+          <p class="fx-note">12月26日（土）は日米株式市場ともに休場や。米国は12月24日終値（25日はクリスマス休場）、日本は12月25日終値、ビットコインは12月26日21:17 JST時点や。円換算は1ドル＝161.80円。</p>
+          <h3>主要指数・為替・コモディティ・BTC</h3>
+          <div class="table-scroll mid">
+            <table>
+              <thead><tr><th scope="col">指標</th><th scope="col">最新値（円換算）</th><th scope="col">前日比</th></tr></thead>
+              <tbody>
+              <tr><td>日経平均株価（25日終値）</td><td>60,245.04円</td><td>-370.35円（-0.61%）</td></tr>
+              <tr><td>S&amp;P500（24日終値・25日休場・26日土曜）</td><td>7,430.93</td><td>+0.71%</td></tr>
+              <tr><td>ナスダック総合（24日終値・25日休場・26日土曜）</td><td>25,187.15</td><td>+0.63%</td></tr>
+              <tr><td>NYダウ（24日終値・25日休場・26日土曜）</td><td>50,539.15</td><td>+0.86%</td></tr>
+              <tr><td>ドル円（USD/JPY・25日17:19）</td><td>161.80円</td><td>-0.01円（24日終値161.81円）</td></tr>
+              <tr><td>ブレント原油（24日終値・25日休場）</td><td>90.80ドル（約14,691円）／直近気配88.22ドル（約14,274円）</td><td>+0.17%</td></tr>
+              <tr><td>WTI原油先物（24日終値・25日休場）</td><td>80.93ドル（約13,094円）</td><td>-0.44%</td></tr>
+              <tr><td>金先物（GC=F・24日終値・25日休場）</td><td>3,646.70ドル（約590,036円）</td><td>+0.78%</td></tr>
+              <tr><td>ビットコイン（BTC/USD・26日21:17）</td><td>49,213.85ドル（約796.3万円）</td><td>-1.29%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fx-note">※出典：Yahoo Finance。円換算は1ドル＝161.80円（2026年12月25日17:19 JST時点）。</p>
+
+          <h3>注目個別株（米株は12/24終値・25日休場・26日土曜、日本株は12/25終値、1ドル＝161.80円換算）</h3>
+          <div class="table-scroll mid">
+            <table>
+              <thead><tr><th scope="col">銘柄</th><th scope="col">終値（円換算）</th><th scope="col">前日比</th></tr></thead>
+              <tbody>
+              <tr><td>NVIDIA（NVDA）</td><td>141.83ドル（約22,948円）</td><td>+0.72%</td></tr>
+              <tr><td>Tesla（TSLA）</td><td>393.52ドル（約63,672円）</td><td>-0.13%</td></tr>
+              <tr><td>Apple（AAPL）</td><td>345.67ドル（約55,929円）</td><td>+0.95%</td></tr>
+              <tr><td>Microsoft（MSFT）</td><td>466.63ドル（約75,501円）</td><td>+1.40%</td></tr>
+              <tr><td>ソフトバンクG（9984.T）</td><td>4,439円</td><td>-1.73%</td></tr>
+              <tr><td>トヨタ自動車（7203.T）</td><td>3,540円</td><td>-0.31%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 180" role="img" aria-labelledby="chart-nk" xmlns="http://www.w3.org/2000/svg">
+              <title id="chart-nk">日経平均株価 直近10営業日終値（12/14〜12/25・円）</title>
+              <line x1="56" y1="148.0" x2="336" y2="148.0" class="chart-grid"/>
+              <text x="50" y="151.5" text-anchor="end" class="chart-axis">57,800</text>
+              <line x1="56" y1="85.0" x2="336" y2="85.0" class="chart-grid"/>
+              <text x="50" y="88.5" text-anchor="end" class="chart-axis">59,800</text>
+              <line x1="56" y1="22.0" x2="336" y2="22.0" class="chart-grid"/>
+              <text x="50" y="25.5" text-anchor="end" class="chart-axis">61,800</text>
+              <polyline fill="none" points="56.0,120.2 87.1,135.5 118.2,140.7 149.3,86.1 180.4,63.5 211.6,33.4 242.7,46.8 273.8,72.5 304.9,59.3 336.0,71.0" class="chart-line"/>
+              <circle cx="56.0" cy="120.2" r="2.8" class="chart-dot"/>
+              <circle cx="87.1" cy="135.5" r="2.8" class="chart-dot"/>
+              <circle cx="118.2" cy="140.7" r="2.8" class="chart-dot"/>
+              <circle cx="149.3" cy="86.1" r="2.8" class="chart-dot"/>
+              <circle cx="180.4" cy="63.5" r="2.8" class="chart-dot"/>
+              <circle cx="211.6" cy="33.4" r="2.8" class="chart-dot"/>
+              <circle cx="242.7" cy="46.8" r="2.8" class="chart-dot"/>
+              <circle cx="273.8" cy="72.5" r="2.8" class="chart-dot"/>
+              <circle cx="304.9" cy="59.3" r="2.8" class="chart-dot"/>
+              <circle cx="336.0" cy="71.0" r="2.8" class="chart-dot"/>
+              <text x="56.0" y="164" text-anchor="middle" class="chart-axis">12/14</text>
+              <text x="180.4" y="164" text-anchor="middle" class="chart-axis">12/18</text>
+              <text x="273.8" y="164" text-anchor="middle" class="chart-axis">12/23</text>
+              <text x="336.0" y="164" text-anchor="middle" class="chart-axis">12/25</text>
+              <text x="336.0" y="16.0" text-anchor="end" class="chart-end">60,245円</text>
+            </svg>
+            <figcaption class="chart-caption">出典：Yahoo Finance ^N225（2026年12月14日〜25日終値）。12/14 58,683.56円、12/15 58,198.21円、12/16 58,033.11円、12/17 59,765.96円、12/18 60,482.35円、12/21 61,438.76円、12/22 61,013.60円、12/23 60,196.63円、12/24 60,615.39円、12/25 60,245.04円。</figcaption>
+          </figure>
+
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 180" role="img" aria-labelledby="chart-fx" xmlns="http://www.w3.org/2000/svg">
+              <title id="chart-fx">ドル円（USDJPY=X）直近10日間推移（12/11〜12/24・円）</title>
+              <line x1="56" y1="148.0" x2="336" y2="148.0" class="chart-grid"/>
+              <text x="50" y="151.5" text-anchor="end" class="chart-axis">161.30</text>
+              <line x1="56" y1="85.0" x2="336" y2="85.0" class="chart-grid"/>
+              <text x="50" y="88.5" text-anchor="end" class="chart-axis">161.80</text>
+              <line x1="56" y1="22.0" x2="336" y2="22.0" class="chart-grid"/>
+              <text x="50" y="25.5" text-anchor="end" class="chart-axis">162.30</text>
+              <polyline fill="none" points="56.0,115.2 87.1,134.1 118.2,90.0 149.3,86.3 180.4,42.2 211.6,122.8 242.7,98.9 273.8,98.9 304.9,108.9 336.0,83.7" class="chart-line"/>
+              <circle cx="56.0" cy="115.2" r="2.8" class="chart-dot"/>
+              <circle cx="87.1" cy="134.1" r="2.8" class="chart-dot"/>
+              <circle cx="118.2" cy="90.0" r="2.8" class="chart-dot"/>
+              <circle cx="149.3" cy="86.3" r="2.8" class="chart-dot"/>
+              <circle cx="180.4" cy="42.2" r="2.8" class="chart-dot"/>
+              <circle cx="211.6" cy="122.8" r="2.8" class="chart-dot"/>
+              <circle cx="242.7" cy="98.9" r="2.8" class="chart-dot"/>
+              <circle cx="273.8" cy="98.9" r="2.8" class="chart-dot"/>
+              <circle cx="304.9" cy="108.9" r="2.8" class="chart-dot"/>
+              <circle cx="336.0" cy="83.7" r="2.8" class="chart-dot"/>
+              <text x="56.0" y="164" text-anchor="middle" class="chart-axis">12/11</text>
+              <text x="149.3" y="164" text-anchor="middle" class="chart-axis">12/16</text>
+              <text x="242.7" y="164" text-anchor="middle" class="chart-axis">12/21</text>
+              <text x="336.0" y="164" text-anchor="middle" class="chart-axis">12/24</text>
+              <text x="332.0" y="75.7" text-anchor="end" class="chart-end">161.81円</text>
+            </svg>
+            <figcaption class="chart-caption">出典：Yahoo Finance USDJPY=X。12/11 161.56円、12/14 161.41円、12/15 161.76円、12/16 161.79円、12/17 162.14円、12/18 161.50円、12/21 161.69円、12/22 161.69円、12/23 161.61円、12/24 161.81円。25日17:19 JST時点は161.80円。</figcaption>
+          </figure>
+        </section>
+
+        <section id="future">
+          <h2>5〜10年後に効く技術</h2>
+          <h3><a href="https://qutech.nl/2026/12/24/quantum-network-link-on-chip-qubits/" target="_blank" rel="noopener">🇳🇱🔬 デルフト工科大学（QuTech）、微小光共振器なしでチップ上のダイヤモンド量子ビット2個を導波路接続</a></h3>
+          <figure class="topic-figure"><img src="https://qutech.nl/wp-content/uploads/2026/12/Waas_Science_ChipInSetup.jpg" alt="QuTechのチップ上量子ビット接続実験装置" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：QuTech / TU Delft</figcaption></figure>
+          <p class="zakuri">オランダ・デルフト工科大学のQuTech（Ronald Hanson研究グループ）が、スズ空孔（SnV）センターを使ったダイヤモンド量子ビット2個を、チップ上の細い光導波路だけで量子もつれ接続することに成功し、科学誌Scienceに出したで（12月24日の公式発表）。従来は微調整が難しい光共振器が必須やったけど、それを使わへん小型で量産しやすい構造やから、1チップに多数の量子ビットを載せる量子インターネットや分散型量子計算の実用化へ大きく前進する成果や。</p>
+          <h3><a href="https://www.technology.org/2026/12/26/china-10621-laser-beams-coherent-combining-single-spot-record/" target="_blank" rel="noopener">🇨🇳🔦 中国・国防科技大学、10,621本のレーザービームを単一スポットにコヒーレント結合する世界記録</a></h3>
+          <p class="zakuri">中国・長沙の国防科技大学の研究チームが、1つのアレイ内で<strong>10,621本</strong>のレーザービームの位相を揃えて単一スポットに集光する新記録を出したで（Technology.org、12月26日）。1カ月前の記録の約2倍で、微小ピンホール通過時の平均輝度は365倍向上したんや。単一レーザーの熱損傷限界を超えるやり方やから、将来のレーザー核融合や指向性エネルギー、長距離光通信・宇宙応用への波及が見込まれるで。</p>
+        </section>
+
+        <section id="summary">
+          <h2>今夜のまとめ 3点</h2>
+          <ul>
+            <li><strong>今冬最強寒気で27日は16府県が警報級の大雪警戒、大阪は大雪注意報・沖縄は波浪警報や</strong>：関空道・阪和道の予防的通行止めや航空便の欠航もあるから、帰省の移動は最新の交通情報を見ときたいで。</li>
+            <li><strong>過去最大151.6兆円の予算案と官民5年160兆円の成長戦略で、防衛・半導体・AIインフラが政策の軸や</strong>：想定金利3.9%で金利上昇にも注意しつつ、週明けは業績の裏付けがある銘柄の選別が続きやすいで。</li>
+            <li><strong>日本株のAI相場は明暗がはっきりし、BTCは5万ドル割れの49,213.85ドル（約796.3万円）</strong>：キオクシアの乱高下やKOSPIの個人マネー過熱も合わせて、年末年始はボラの大きいテーマを慎重に見たいところやで。</li>
+          </ul>
+        </section>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <p>世界トレンド｜<a href="../archive.html">バックナンバー</a></p>
+    </footer>
+    <script src="../assets/app.js?v=20261219-headlink"></script>
+  </body>
+</html>
