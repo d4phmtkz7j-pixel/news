@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+(function () {
+  try {
+    var fs = localStorage.getItem("fontSize");
+    var theme = localStorage.getItem("theme");
+    if (fs === "sm" || fs === "md" || fs === "lg" || fs === "xl") {
+      document.documentElement.setAttribute("data-font-size", fs);
+    }
+    if (theme === "light" || theme === "dark") {
+      document.documentElement.setAttribute("data-theme", theme);
+    }
+  } catch (e) {}
+})();
+</script>
+    <title>☀️ 世界トレンドTOP10｜12月29日（火）朝版</title>
+    <meta name="description" content="12/29（火）朝7時台時点。米軍がキューバ・ハバナの軍事施設を攻撃し、キューバは断交を表明。有事のドル買いで円は162円台後半と5カ月ぶり安値。日経平均は6万円割れ、シンガポールがMegaspeedを起訴して半導体株に売り、テスラは1.95%安やで">
+    <link rel="canonical" href="https://d4phmtkz7j-pixel.github.io/news/editions/2026-12-29-morning.html">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='6' fill='%23c4351b'/%3E%3Cpath stroke='%23c4351b' stroke-width='2' stroke-linecap='round' d='M16 3v4M16 25v4M3 16h4M25 16h4M7 7l2.5 2.5M22.5 22.5L25 25M25 7l-2.5 2.5M9.5 22.5L7 25'/%3E%3C/svg%3E">
+    <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="../assets/style.css?v=20261219-headlink">
+    <style>
+      .topic {
+        padding: 1.15rem 1.05rem 1.25rem;
+        overflow: hidden;
+      }
+
+      .topic h2 {
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+      }
+
+      .topic h2 a::after {
+        white-space: nowrap;
+      }
+
+      .topic-figure {
+        margin: 0.9rem 0 1rem;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .topic-figure img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+      }
+
+      .block-title {
+        display: block;
+        width: fit-content;
+        max-width: 100%;
+        margin: 1.05rem 0 0.65rem;
+        padding: 0.28rem 0.75rem;
+        border-left: 3px solid var(--accent);
+        background: var(--accent-soft);
+        border-radius: 0 10px 10px 0;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        font-weight: 700;
+      }
+
+      .zakuri {
+        margin: 0.15rem 0 0.2rem;
+        line-height: 1.7;
+      }
+
+      .zakuri + .zakuri {
+        margin-top: 0.7rem;
+      }
+
+      .zakuri a {
+        overflow-wrap: anywhere;
+      }
+
+      .score-row {
+        margin: 0.15rem 0 0.7rem;
+      }
+
+      .invest-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0.5rem;
+      }
+
+      .invest-list li {
+        margin: 0;
+        padding: 0.6rem 0.75rem;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+      }
+
+      .invest-list .conf-mark {
+        white-space: nowrap;
+      }
+
+      @media (max-width: 420px) {
+        .score-row .pill {
+          white-space: normal;
+        }
+      }
+
+      .fx-note {
+        margin: 0.55rem 0 0.2rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+        line-height: 1.55;
+      }
+
+      .chart-block {
+        margin: 0.85rem 0 1rem;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .chart-svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-width: 100%;
+      }
+
+      @media (min-width: 640px) {
+        .chart-svg {
+          max-width: 420px;
+        }
+      }
+
+      .chart-caption {
+        margin: 0.35rem 0 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+        line-height: 1.5;
+      }
+
+      .chart-grid { stroke: var(--line); stroke-width: 1; }
+      .chart-line { stroke: var(--accent); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+      .chart-line-alt { stroke: var(--star); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+      .chart-dot { fill: var(--accent); }
+      .chart-dot-alt { fill: var(--star); }
+      .chart-bar { fill: var(--accent); }
+      .chart-bar-alt { fill: var(--star); }
+      .chart-ok { fill: var(--green-fg); }
+      .chart-fail { fill: var(--accent); }
+      .chart-scrub { fill: var(--star); }
+      .chart-axis, .chart-label, .chart-value, .chart-end, .chart-flight {
+        fill: var(--ink);
+        font-family: inherit;
+      }
+      .chart-axis { font-size: 10px; fill: var(--muted); }
+      .chart-label { font-size: 11px; }
+      .chart-value, .chart-end { font-size: 11px; font-weight: 700; }
+      .chart-flight { font-size: 9px; fill: #fffdf8; font-weight: 700; }
+      html[data-theme="dark"] .chart-flight { fill: #1c1915; }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme="light"]) .chart-flight { fill: #1c1915; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#top">本文へ</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="../index.html">☀️ 世界トレンド</a>
+        <div class="font-switch" role="group" aria-label="文字サイズ">
+          <button type="button" class="ctrl" data-font="sm" aria-pressed="false">A-</button>
+          <button type="button" class="ctrl" data-font="md" aria-pressed="true">標準</button>
+          <button type="button" class="ctrl" data-font="lg" aria-pressed="false">A+</button>
+          <button type="button" class="ctrl" data-font="xl" aria-pressed="false">特大</button>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="ctrl" id="theme-toggle" aria-label="テーマを切り替え">
+            <span class="when-light">🌙</span><span class="when-dark">☀️</span>
+          </button>
+          <a class="ctrl" href="../archive.html">バックナンバー</a>
+        </div>
+      </div>
+    </header>
+    <main id="top" tabindex="-1">
+      <article>
+        <h1 class="page-title">☀️ 世界トレンドTOP10｜12月29日（火）朝版</h1>
+        <p class="subtitle">2026年12月29日（火）朝7時台時点（日本時間）</p>
+
+        <section id="lead">
+          <h2>今朝の結論3点</h2>
+          <ul>
+            <li><strong>米軍がキューバ・ハバナを精密攻撃、キューバは米国と断交表明</strong>：地政学リスクが一段上がったで。</li>
+            <li><strong>円が162円台後半で5カ月ぶり安値</strong>：有事のドル買いと日銀「主な意見」のハト派受け止めが重なったで。</li>
+            <li><strong>日経平均は6万円割れ、半導体はMegaspeed起訴で売られたけどNVIDIAは横ばいまで戻した</strong>：年内残り2日の東京市場に注目や。</li>
+          </ul>
+          <p class="fx-note">※1ドル＝162.75円で換算（Yahoo Finance USDJPY=X、2026年12月29日 06:53 JST時点の162.754円を四捨五入）</p>
+          <div class="legend"><p class="legend-title"><strong>凡例（確度）</strong></p><ul class="legend-list"><li><span class="pill conf-high">🟢</span><strong>高い</strong><span>公式発表や複数の大手報道</span></li><li><span class="pill conf-mid">🟡</span><strong>中くらい</strong><span>大手1社のみ・続報待ち</span></li><li><span class="pill conf-low">🔴</span><strong>低い</strong><span>SNSや未確認情報</span></li></ul></div>
+        </section>
+
+        <article class="topic" id="t1">
+          <h2>① 🌤️ 災害・気象まとめ</h2>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">きのう朝からの地震は、<a href="https://www.jma.go.jp/bosai/map.html#contents=earthquake_map" target="_blank" rel="noopener">気象庁</a>によると最大でも<strong>震度1</strong>どまり（28日17:36の和歌山県北部 M1.8 など）で、津波の心配もなし。目立った異常はないで。</p>
+          <p class="zakuri"><strong>大阪</strong>のきょう29日は「くもり時々晴れ、所により明け方雨」で最高11℃、<strong>沖縄本島（那覇）</strong>は「晴れ、昼前からくもり」で最高19℃、あす30日は夜に雨の予報や（<a href="https://www.jma.go.jp/bosai/forecast/" target="_blank" rel="noopener">気象庁 29日5時発表</a>）。</p>
+        </article>
+
+        <article class="topic" id="t2">
+          <h2>② 🇺🇸🇨🇺 <a href="https://www.pbs.org/newshour/world/what-we-know-about-the-u-s-military-strike-on-cuba" target="_blank" rel="noopener">米軍がキューバ・ハバナの軍事施設を精密攻撃、キューバは米国と断交表明</a></h2>
+          <figure class="topic-figure"><img src="https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-28T165944Z_1654180576_RC24HPA83DC4_RTRMADP_3_CUBA-CRISIS-USA-1024x683.jpg" alt="米軍の攻撃を受けたキューバ・ハバナの様子" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：PBS News / Reuters</figcaption></figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri"><a href="https://www.pbs.org/newshour/world/what-we-know-about-the-u-s-military-strike-on-cuba" target="_blank" rel="noopener">PBS</a>によると、米軍は現地28日未明にハバナ港の軍事施設と海軍造船所を攻撃。トランプ大統領は「攻撃型ドローンやミサイル計画を無力化した」「米本土への直接の脅威やった」と説明しとって、<a href="https://www.wired.com/story/everything-we-know-about-the-us-attack-on-cuba/" target="_blank" rel="noopener">WIRED</a>によるとF-35で誘導爆弾32発を投下、地上部隊は使ってへんで。</p>
+          <p class="zakuri">キューバ側は「攻撃用の兵器なんか持ってない」と反論して、外相が<a href="https://news.yahoo.co.jp/articles/c11b1ad3b28013f0b97b39c4214fd24ef65021ef" target="_blank" rel="noopener">米国との外交関係の断絶を表明</a>（ロイター）。国連事務総長も「国際法違反」と非難しとる。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★★☆ ｜ 重要度 ★★★★★ ｜ 確度 🟢</span></p>
+          <ul class="invest-list">
+            <li>📈 <strong>追い風（分析）</strong>：「有事のドル買い」で円安・ドル高が進んだで（③参照）。防衛関連には買いが入りやすい地合いや <span class="conf-mark">🟡</span></li>
+            <li>📉 <strong>逆風（分析）</strong>：米株は<a href="https://www.nikkei.com/article/DGXZQOFL285WI0Y6A221C2000000/" target="_blank" rel="noopener">ダウ57ドル安</a>と小幅安で踏みとどまったけど、報復や攻撃拡大があれば年末の薄商いでリスク資産が荒れやすいで <span class="conf-mark">🟡</span></li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t3">
+          <h2>③ 🇯🇵💴 <a href="https://www.nikkei.com/article/DGXZQOFL280A90Y6A221C2000000/" target="_blank" rel="noopener">円が162円台後半、5カ月ぶり安値 — キューバ攻撃の有事ドル買い＋日銀「主な意見」</a></h2>
+          
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri"><a href="https://www.nikkei.com/article/DGXZQOFL280A90Y6A221C2000000/" target="_blank" rel="noopener">日経</a>によると、28日17時すぎに<strong>1ドル＝162円81銭</strong>近辺まで円安が進んで、7月30日以来およそ5カ月ぶりの安値。<a href="https://www.bloomberg.com/news/articles/2026-12-28/japanese-yen-slides-to-weakest-since-july-thin-holiday-trading" target="_blank" rel="noopener">Bloomberg</a>では一時162.91円まで下げとって、けさ6時53分時点でも<a href="https://finance.yahoo.com/quote/USDJPY=X/" target="_blank" rel="noopener">162.75円</a>（きのう朝は161.85円）や。</p>
+          <p class="zakuri">きのう朝に注目してた日銀12月会合の「主な意見」は、<a href="https://news.yahoo.co.jp/articles/53a822ec033646ef164d259e9d5c1a79e4e264d8" target="_blank" rel="noopener">「引き締めゾーンまでまだ相当な距離がある」</a>と利上げ継続を求める声が出た一方、利下げも含めた機動的対応に触れた意見もあって、市場はハト派寄りと受け止めたで（日経）。米金利の先高観にキューバ攻撃の有事ドル買いが重なった形や。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★★★ ｜ 重要度 ★★★★★ ｜ 確度 🟢</span></p>
+          <ul class="invest-list">
+            <li>📈 <strong>追い風（分析）</strong>：円安は輸出株や外貨建て資産の円換算額にはプラスやで <span class="conf-mark">🟢</span></li>
+            <li>📉 <strong>逆風（分析）</strong>：163円が近づくほど為替介入の警戒が高まって、急な円高に振れるリスクがあるで（介入の有無は不明） <span class="conf-mark">🟡</span></li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t4">
+          <h2>④ 🇸🇬🇺🇸 <a href="https://www.channelnewsasia.com/singapore/nvidia-megaspeed-charged-alleged-criminal-proceeds-6738441" target="_blank" rel="noopener">シンガポールがMegaspeedを起訴、NVIDIAチップ搭載サーバーの不正移転で</a></h2>
+          <figure class="topic-figure"><img src="https://dam.mediacorp.sg/image/upload/s--2euV0FJL--/c_crop,h_575,w_1022,x_1,y_1/c_fill,g_auto,h_676,w_1200/fl_relative,g_south_east,l_mediacorp:cna:watermark:2023-11:afp_watermark_14112023,w_0.1/f_auto,q_auto/v1/mediacorp/cna/image/2026/11/10/000_d6zd2ke.jpg?itok=MAkHQOvv" alt="シンガポールのMegaspeed International社のロゴ（2026年11月撮影）" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：CNA / AFP</figcaption></figure>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 108" role="img" aria-labelledby="chart-chip" xmlns="http://www.w3.org/2000/svg">
+              <title id="chart-chip">28日の米半導体株・寄り付き前の下落率</title>
+              <text x="88" y="29" text-anchor="end" class="chart-label">エヌビディア</text>
+              <rect x="96" y="17" width="119.1" height="16" rx="4" class="chart-bar"/>
+              <text x="221.1" y="29" text-anchor="start" class="chart-value">-2.7%</text>
+              <text x="88" y="57" text-anchor="end" class="chart-label">インテル</text>
+              <rect x="96" y="45" width="123.5" height="16" rx="4" class="chart-bar-alt"/>
+              <text x="225.5" y="57" text-anchor="start" class="chart-value">-2.8%</text>
+              <text x="88" y="85" text-anchor="end" class="chart-label">マイクロン</text>
+              <rect x="96" y="73" width="150.0" height="16" rx="4" class="chart-bar"/>
+              <text x="252.0" y="85" text-anchor="start" class="chart-value">-3.4%</text>
+            </svg>
+            <figcaption class="chart-caption">出典：<a href="https://finance.yahoo.co.jp/news/detail/f4d0a7e15034932ea8f8295363a67b8172887974" target="_blank" rel="noopener">ロイター（12月28日）</a>の寄り付き前の報道値をもとに作成</figcaption>
+          </figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri"><a href="https://www.channelnewsasia.com/singapore/nvidia-megaspeed-charged-alleged-criminal-proceeds-6738441" target="_blank" rel="noopener">CNA</a>によると、シンガポール当局は28日、クラウド企業Megaspeedを起訴。2024年1〜5月にAperia International社と共謀して、NVIDIAチップ入りサーバー576台、<strong>1億6,180万ドル（約263億円）</strong>相当を別会社へ不正に移転させた罪や。<a href="https://www.bbc.co.uk/news/articles/c6wyy9080x2mo" target="_blank" rel="noopener">BBC</a>は「このNVIDIAチップ問題で起訴した最初の国」と伝えとる。</p>
+          <p class="zakuri">きのう伝えた米国の対中AI半導体輸出規制法案の成立見通しと重なって、<a href="https://finance.yahoo.co.jp/news/detail/f4d0a7e15034932ea8f8295363a67b8172887974" target="_blank" rel="noopener">ロイター</a>によると寄り付き前に半導体株が軒並み売られたで。ただNVIDIAは終値141.85ドル（約23,086円）で前日比ほぼ横ばいまで戻したで（Yahoo Finance）。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★★☆ ｜ 重要度 ★★★★☆ ｜ 確度 🟢</span></p>
+          <ul class="invest-list">
+            <li>📈 <strong>追い風（分析）</strong>：終値で売りを吸収できたのは、規制はもう織り込み済みと見る買いが入った可能性があるで <span class="conf-mark">🔴</span></li>
+            <li>📉 <strong>逆風（分析）</strong>：密輸・迂回ルートへの取り締まりが各国に広がると、アジア経由の売上やデータセンター案件に下押し圧力がかかりやすいで <span class="conf-mark">🟡</span></li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t5">
+          <h2>⑤ 🇯🇵📉 <a href="https://www.nikkei.com/article/DGXZQOUB280HLTY6A221C2000000/" target="_blank" rel="noopener">日経平均が297円安の59,947円、17日以来の6万円割れ</a></h2>
+          
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri"><a href="https://www.nikkei.com/article/DGXZQOUB280HLTY6A221C2000000/" target="_blank" rel="noopener">日経</a>によると、28日の日経平均は前週末比297円77銭（0.49%）安の<strong>59,947円27銭</strong>で続落、終値では17日以来の6万円割れ。決算を出したJ・フロントリテイリングが売られて、物価高で消費が細るって不安が意識されたで（<a href="https://www.yomiuri.co.jp/economy/20261228-GYT1T00258/" target="_blank" rel="noopener">読売新聞</a>も同じ数字）。</p>
+          <p class="zakuri">今年の東京市場はきょう29日とあす30日の大納会の残り2日。夜にキューバ攻撃と円安が進んだ流れを、きょうの寄り付きがどう受けるかが焦点や。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★★☆ ｜ 重要度 ★★★★☆ ｜ 確度 🟢</span></p>
+          <ul class="invest-list">
+            <li>📈 <strong>追い風（分析）</strong>：162円台の円安は自動車など輸出株の支えになりやすいで <span class="conf-mark">🟡</span></li>
+            <li>📉 <strong>逆風（分析）</strong>：半導体規制と消費不安が重なって、小売・半導体関連は年末も上値が重くなりやすいで <span class="conf-mark">🟡</span></li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t6">
+          <h2>⑥ 🚗🇺🇸 <a href="https://summamoney.com/investing/the-daily/tesla-stock-drops-nearly-3-as-delivery-report-cybercab-pause-and-failed-spacex-merger-talks-worry-investors/" target="_blank" rel="noopener">テスラ株1.95%安、1月の納車発表とCybercab一時停止を意識</a></h2>
+          <figure class="topic-figure"><img src="https://d.ibtimes.com.au/en/full/205213/tesla-autopilot.jpg" alt="テスラ車のイメージ写真" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：IBTimes Australia / Summa Money</figcaption></figure>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 136" role="img" aria-labelledby="chart-tsla" xmlns="http://www.w3.org/2000/svg">
+              <title id="chart-tsla">テスラ10〜12月期の納車台数予想（台）</title>
+              <text x="88" y="29" text-anchor="end" class="chart-label">Visible Alpha</text>
+              <rect x="96" y="17" width="141.1" height="16" rx="4" class="chart-bar"/>
+              <text x="243.1" y="29" text-anchor="start" class="chart-value">479,600</text>
+              <text x="88" y="57" text-anchor="end" class="chart-label">2023年の記録</text>
+              <rect x="96" y="45" width="142.3" height="16" rx="4" class="chart-bar-alt"/>
+              <text x="244.3" y="57" text-anchor="start" class="chart-value">483,900</text>
+              <text x="88" y="85" text-anchor="end" class="chart-label">JPモルガン</text>
+              <rect x="96" y="73" width="145.9" height="16" rx="4" class="chart-bar"/>
+              <text x="247.9" y="85" text-anchor="start" class="chart-value">496,000</text>
+              <text x="88" y="113" text-anchor="end" class="chart-label">ゴールドマン</text>
+              <rect x="96" y="101" width="150.0" height="16" rx="4" class="chart-bar-alt"/>
+              <text x="252.0" y="113" text-anchor="start" class="chart-value">約510,000</text>
+            </svg>
+            <figcaption class="chart-caption">出典：<a href="https://summamoney.com/investing/the-daily/tesla-stock-drops-nearly-3-as-delivery-report-cybercab-pause-and-failed-spacex-merger-talks-worry-investors/" target="_blank" rel="noopener">Summa Money（12月28日）</a>の報道値をもとに作成</figcaption>
+          </figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">テスラ株は28日、終値385.83ドル（約62,794円）で前日比<strong>1.95%安</strong>（Yahoo Finance）。<a href="https://summamoney.com/investing/the-daily/tesla-stock-drops-nearly-3-as-delivery-report-cybercab-pause-and-failed-spacex-merger-talks-worry-investors/" target="_blank" rel="noopener">Summa Money</a>によると、1月上旬の10〜12月期納車発表を前に、市場予想（約47.96万台）が年間記録ペースに届くかが注目されとって、12月15日の事故を受けたテキサス州オースティン近郊2市でのCybercab運行一時停止も重しやで。</p>
+          <p class="zakuri">12月7日に終わったSpaceXとの合併協議については、<a href="https://www.forbes.com/sites/alanohnsman/2026/12/28/musks-spacex-tesla-megamerger-isnt-dead-its-just-shelved/" target="_blank" rel="noopener">Forbes</a>が「破談やなくて棚上げ」と報じとる。</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★☆☆ ｜ 重要度 ★★★★☆ ｜ 確度 🟡</span></p>
+          <ul class="invest-list">
+            <li>📈 <strong>追い風（分析）</strong>：納車が予想を上回って年間記録に届けば見直し買いのきっかけになりうるで <span class="conf-mark">🟡</span></li>
+            <li>📉 <strong>逆風（分析）</strong>：自動運転の安全問題が長引くと、ロボタクシー期待で付いてる高いバリュエーションの重しになるで <span class="conf-mark">🟡</span></li>
+          </ul>
+        </article>
+
+        <section id="market">
+          <h2>株式市場・マーケット</h2>
+          <p class="fx-note">きょう12月29日（火）は東京市場の年内残り2営業日。米国はキューバ攻撃で一時下げたあと下げ幅を縮めて小幅安で引けたで。</p>
+
+          <h3>主要指数・為替・コモディティ・BTC</h3>
+          <div class="table-scroll mid">
+            <table>
+              <thead><tr><th scope="col">指標</th><th scope="col">最新値（円換算）</th><th scope="col">前日比</th></tr></thead>
+              <tbody>
+              <tr><td>日経平均株価（12/28終値）</td><td>59,947.27円</td><td>-297.77円（-0.49%）</td></tr>
+              <tr><td>S&amp;P500（12/28終値）</td><td>7,418.97</td><td>-11.96（-0.16%）</td></tr>
+              <tr><td>ナスダック総合（12/28終値）</td><td>25,090.63</td><td>-96.52（-0.38%）</td></tr>
+              <tr><td>NYダウ（12/28終値）</td><td>50,481.92</td><td>-57.23（-0.11%）</td></tr>
+              <tr><td>ドル円（USD/JPY・29日06:53）</td><td>162.75円</td><td>+0.90円（昨朝161.85円比）</td></tr>
+              <tr><td>WTI原油先物（CL=F）</td><td>80.11ドル（約13,038円）</td><td>-1.01%</td></tr>
+              <tr><td>金先物（GC=F）</td><td>3,606.2ドル（約586,909円）</td><td>-1.11%</td></tr>
+              <tr><td>ビットコイン（BTC-USD）</td><td>48,594ドル（約790.9万円）</td><td>-1.31%</td></tr>
+              <tr><td>NVIDIA（NVDA）</td><td>141.85ドル（約23,086円）</td><td>+0.01%</td></tr>
+              <tr><td>Tesla（TSLA）</td><td>385.83ドル（約62,794円）</td><td>-1.95%</td></tr>
+              <tr><td>Apple（AAPL）</td><td>343.76ドル（約55,947円）</td><td>-0.55%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fx-note">※出典：すべてYahoo Finance（2026年12月29日 06:53 JST前後に取得）。米国株・原油・金は12/28終値か最新値、前日比は12/24終値比、BTCは前日比。</p>
+
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 155" role="img" aria-labelledby="chart-n225" xmlns="http://www.w3.org/2000/svg">
+              <title id="chart-n225">日経平均株価の推移（12月15日〜28日・円）</title>
+              <line x1="54" y1="116.3" x2="306" y2="116.3" class="chart-grid"/>
+              <text x="49" y="119.8" text-anchor="end" class="chart-axis">58,118</text>
+              <line x1="54" y1="74.5" x2="306" y2="74.5" class="chart-grid"/>
+              <text x="49" y="78.0" text-anchor="end" class="chart-axis">59,736</text>
+              <line x1="54" y1="32.7" x2="306" y2="32.7" class="chart-grid"/>
+              <text x="49" y="36.2" text-anchor="end" class="chart-axis">61,354</text>
+              <polyline fill="none" class="chart-line" points="54.0,114.2 82.0,118.5 110.0,73.7 138.0,55.2 166.0,30.5 194.0,41.5 222.0,62.6 250.0,51.8 278.0,61.3 306.0,69.0"/>
+              <circle cx="54.0" cy="114.2" r="2.6" class="chart-dot"/>
+              <circle cx="82.0" cy="118.5" r="2.6" class="chart-dot"/>
+              <circle cx="110.0" cy="73.7" r="2.6" class="chart-dot"/>
+              <circle cx="138.0" cy="55.2" r="2.6" class="chart-dot"/>
+              <circle cx="166.0" cy="30.5" r="2.6" class="chart-dot"/>
+              <circle cx="194.0" cy="41.5" r="2.6" class="chart-dot"/>
+              <circle cx="222.0" cy="62.6" r="2.6" class="chart-dot"/>
+              <circle cx="250.0" cy="51.8" r="2.6" class="chart-dot"/>
+              <circle cx="278.0" cy="61.3" r="2.6" class="chart-dot"/>
+              <circle cx="306.0" cy="69.0" r="2.6" class="chart-dot"/>
+              <text x="312.0" y="73.0" text-anchor="start" class="chart-end">59,947</text>
+              <text x="54.0" y="148" text-anchor="middle" class="chart-axis">12/15</text>
+              <text x="166.0" y="148" text-anchor="middle" class="chart-axis">12/21</text>
+              <text x="306.0" y="148" text-anchor="middle" class="chart-axis">12/28</text>
+            </svg>
+            <figcaption class="chart-caption">日経平均株価（^N225）直近10営業日の終値推移｜出典：Yahoo Finance（12/28終値まで）</figcaption>
+          </figure>
+
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 155" role="img" aria-labelledby="chart-usdjpy" xmlns="http://www.w3.org/2000/svg">
+              <title id="chart-usdjpy">ドル円（USD/JPY）の推移（12月14日〜29日朝・円）</title>
+              <line x1="54" y1="116.3" x2="306" y2="116.3" class="chart-grid"/>
+              <text x="49" y="119.8" text-anchor="end" class="chart-axis">161.44</text>
+              <line x1="54" y1="74.5" x2="306" y2="74.5" class="chart-grid"/>
+              <text x="49" y="78.0" text-anchor="end" class="chart-axis">162.08</text>
+              <line x1="54" y1="32.7" x2="306" y2="32.7" class="chart-grid"/>
+              <text x="49" y="36.2" text-anchor="end" class="chart-axis">162.72</text>
+              <polyline fill="none" class="chart-line-alt" points="54.0,118.5 82.0,95.5 110.0,93.4 138.0,70.4 166.0,112.9 194.0,100.1 222.0,100.0 250.0,105.5 278.0,92.4 306.0,30.5"/>
+              <circle cx="54.0" cy="118.5" r="2.6" class="chart-dot-alt"/>
+              <circle cx="82.0" cy="95.5" r="2.6" class="chart-dot-alt"/>
+              <circle cx="110.0" cy="93.4" r="2.6" class="chart-dot-alt"/>
+              <circle cx="138.0" cy="70.4" r="2.6" class="chart-dot-alt"/>
+              <circle cx="166.0" cy="112.9" r="2.6" class="chart-dot-alt"/>
+              <circle cx="194.0" cy="100.1" r="2.6" class="chart-dot-alt"/>
+              <circle cx="222.0" cy="100.0" r="2.6" class="chart-dot-alt"/>
+              <circle cx="250.0" cy="105.5" r="2.6" class="chart-dot-alt"/>
+              <circle cx="278.0" cy="92.4" r="2.6" class="chart-dot-alt"/>
+              <circle cx="306.0" cy="30.5" r="2.6" class="chart-dot-alt"/>
+              <text x="312.0" y="34.5" text-anchor="start" class="chart-end">162.75</text>
+              <text x="54.0" y="148" text-anchor="middle" class="chart-axis">12/14</text>
+              <text x="166.0" y="148" text-anchor="middle" class="chart-axis">12/18</text>
+              <text x="306.0" y="148" text-anchor="middle" class="chart-axis">12/29</text>
+            </svg>
+            <figcaption class="chart-caption">ドル円（USDJPY=X）日足終値（12/25〜28は取得できず）と12/29 06:53の値｜出典：Yahoo Finance</figcaption>
+          </figure>
+
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 155" role="img" aria-labelledby="chart-btc" xmlns="http://www.w3.org/2000/svg">
+              <title id="chart-btc">ビットコイン（BTC/USD）の推移（12月19日〜28日・ドル）</title>
+              <line x1="54" y1="116.3" x2="306" y2="116.3" class="chart-grid"/>
+              <text x="49" y="119.8" text-anchor="end" class="chart-axis">$45.1k</text>
+              <line x1="54" y1="74.5" x2="306" y2="74.5" class="chart-grid"/>
+              <text x="49" y="78.0" text-anchor="end" class="chart-axis">$47.4k</text>
+              <line x1="54" y1="32.7" x2="306" y2="32.7" class="chart-grid"/>
+              <text x="49" y="36.2" text-anchor="end" class="chart-axis">$49.7k</text>
+              <polyline fill="none" class="chart-line" points="54.0,81.2 82.0,92.8 110.0,118.5 138.0,64.3 166.0,82.1 194.0,42.6 222.0,30.5 250.0,40.6 278.0,41.7 306.0,53.3"/>
+              <circle cx="54.0" cy="81.2" r="2.6" class="chart-dot"/>
+              <circle cx="82.0" cy="92.8" r="2.6" class="chart-dot"/>
+              <circle cx="110.0" cy="118.5" r="2.6" class="chart-dot"/>
+              <circle cx="138.0" cy="64.3" r="2.6" class="chart-dot"/>
+              <circle cx="166.0" cy="82.1" r="2.6" class="chart-dot"/>
+              <circle cx="194.0" cy="42.6" r="2.6" class="chart-dot"/>
+              <circle cx="222.0" cy="30.5" r="2.6" class="chart-dot"/>
+              <circle cx="250.0" cy="40.6" r="2.6" class="chart-dot"/>
+              <circle cx="278.0" cy="41.7" r="2.6" class="chart-dot"/>
+              <circle cx="306.0" cy="53.3" r="2.6" class="chart-dot"/>
+              <text x="312.0" y="57.3" text-anchor="start" class="chart-end">$48.6k</text>
+              <text x="54.0" y="148" text-anchor="middle" class="chart-axis">12/19</text>
+              <text x="166.0" y="148" text-anchor="middle" class="chart-axis">12/23</text>
+              <text x="306.0" y="148" text-anchor="middle" class="chart-axis">12/28</text>
+            </svg>
+            <figcaption class="chart-caption">ビットコイン（BTC-USD）直近10日の推移（最終点は29日朝時点）｜出典：Yahoo Finance</figcaption>
+          </figure>
+        </section>
+
+        <section id="summary">
+          <h2>今朝のまとめ 3点</h2>
+          <ul>
+            <li><strong>米国のキューバ攻撃で地政学リスクが上昇</strong>：報復や攻撃拡大があるかが次の焦点や。</li>
+            <li><strong>ドル円は163円目前で介入警戒ゾーン</strong>：薄商いの年末は急変動に注意やで。</li>
+            <li><strong>半導体は規制・密輸摘発が続くけど、NVIDIAは底堅さも見せた</strong>：テスラは1月の納車発表待ちや。</li>
+          </ul>
+        </section>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <p>世界トレンド｜<a href="../archive.html">バックナンバー</a></p>
+    </footer>
+    <script src="../assets/app.js?v=20261219-headlink"></script>
+  </body>
+</html>
