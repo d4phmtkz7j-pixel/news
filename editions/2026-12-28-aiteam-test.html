@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+(function () {
+  try {
+    var fs = localStorage.getItem("fontSize");
+    var theme = localStorage.getItem("theme");
+    if (fs === "sm" || fs === "md" || fs === "lg" || fs === "xl") {
+      document.documentElement.setAttribute("data-font-size", fs);
+    }
+    if (theme === "light" || theme === "dark") {
+      document.documentElement.setAttribute("data-theme", theme);
+    }
+  } catch (e) {}
+})();
+</script>
+    <title>🧪 世界トレンドTOP10｜12月28日（月）昼のテスト版（AIチーム）</title>
+    <meta name="description" content="AIチーム方式のテスト版｜ChatGPTとGeminiの候補を記事で裏取りして、5〜7本に絞ったシンプル版やでトランプ氏の対中AI半導体規制法案、日銀「主な意見」とドル円162円台、11月の鉱工業生産・小売販売額、シンガポールのMegaspeed起訴、中国のAI法草案など">
+    <link rel="canonical" href="https://d4phmtkz7j-pixel.github.io/news/editions/2026-12-28-aiteam-test.html">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='6' fill='%23c4351b'/%3E%3Cpath stroke='%23c4351b' stroke-width='2' stroke-linecap='round' d='M16 3v4M16 25v4M3 16h4M25 16h4M7 7l2.5 2.5M22.5 22.5L25 25M25 7l-2.5 2.5M9.5 22.5L7 25'/%3E%3C/svg%3E">
+    <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="../assets/style.css?v=20261219-headlink">
+    <style>
+      .topic {
+        padding: 1.15rem 1.05rem 1.25rem;
+        overflow: hidden;
+      }
+
+      .topic h2 {
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+      }
+
+      .topic h2 a::after {
+        white-space: nowrap;
+      }
+
+      .topic-figure {
+        margin: 0.9rem 0 1rem;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .topic-figure img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+      }
+
+      .block-title {
+        display: block;
+        width: fit-content;
+        max-width: 100%;
+        margin: 1.05rem 0 0.65rem;
+        padding: 0.28rem 0.75rem;
+        border-left: 3px solid var(--accent);
+        background: var(--accent-soft);
+        border-radius: 0 10px 10px 0;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        font-weight: 700;
+      }
+
+      .zakuri {
+        margin: 0.15rem 0 0.2rem;
+        line-height: 1.7;
+      }
+
+      .zakuri + .zakuri {
+        margin-top: 0.7rem;
+      }
+
+      .zakuri a {
+        overflow-wrap: anywhere;
+      }
+
+      .score-row {
+        margin: 0.15rem 0 0.7rem;
+      }
+
+      .invest-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0.5rem;
+      }
+
+      .invest-list li {
+        margin: 0;
+        padding: 0.6rem 0.75rem;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+      }
+
+      .invest-list .conf-mark {
+        white-space: nowrap;
+      }
+
+      @media (max-width: 420px) {
+        .score-row .pill {
+          white-space: normal;
+        }
+      }
+
+      .fx-note {
+        margin: 0.55rem 0 0.2rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+        line-height: 1.55;
+      }
+
+      .chart-block {
+        margin: 0.85rem 0 1rem;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .chart-svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-width: 100%;
+      }
+
+      @media (min-width: 640px) {
+        .chart-svg {
+          max-width: 420px;
+        }
+      }
+
+      .chart-caption {
+        margin: 0.35rem 0 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+        line-height: 1.5;
+      }
+
+      .chart-grid { stroke: var(--line); stroke-width: 1; }
+      .chart-line { stroke: var(--accent); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+      .chart-line-alt { stroke: var(--star); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+      .chart-dot { fill: var(--accent); }
+      .chart-dot-alt { fill: var(--star); }
+      .chart-bar { fill: var(--accent); }
+      .chart-bar-alt { fill: var(--star); }
+      .chart-ok { fill: var(--green-fg); }
+      .chart-fail { fill: var(--accent); }
+      .chart-scrub { fill: var(--star); }
+      .chart-axis, .chart-label, .chart-value, .chart-end, .chart-flight {
+        fill: var(--ink);
+        font-family: inherit;
+      }
+      .chart-axis { font-size: 10px; fill: var(--muted); }
+      .chart-label { font-size: 11px; }
+      .chart-value, .chart-end { font-size: 11px; font-weight: 700; }
+      .chart-flight { font-size: 9px; fill: #fffdf8; font-weight: 700; }
+      html[data-theme="dark"] .chart-flight { fill: #1c1915; }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme="light"]) .chart-flight { fill: #1c1915; }
+      }
+      .ai-tag {
+        display: inline-block;
+        margin: 0 0 0.5rem;
+        padding: 0.15rem 0.6rem;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        font-size: 0.82rem;
+        font-weight: 700;
+        line-height: 1.5;
+      }
+
+      .test-note {
+        margin: 0.8rem 0 0.2rem;
+        padding: 0.7rem 0.85rem;
+        border: 1px dashed var(--accent);
+        border-radius: 10px;
+        line-height: 1.65;
+        font-size: 0.92rem;
+      }
+
+      .ai-compare {
+        margin: 0.6rem 0 0.2rem;
+        line-height: 1.7;
+        font-size: 0.92rem;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#top">本文へ</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="../index.html">☀️ 世界トレンド</a>
+        <div class="font-switch" role="group" aria-label="文字サイズ">
+          <button type="button" class="ctrl" data-font="sm" aria-pressed="false">A-</button>
+          <button type="button" class="ctrl" data-font="md" aria-pressed="true">標準</button>
+          <button type="button" class="ctrl" data-font="lg" aria-pressed="false">A+</button>
+          <button type="button" class="ctrl" data-font="xl" aria-pressed="false">特大</button>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="ctrl" id="theme-toggle" aria-label="テーマを切り替え">
+            <span class="when-light">🌙</span><span class="when-dark">☀️</span>
+          </button>
+          <a class="ctrl" href="../archive.html">バックナンバー</a>
+        </div>
+      </div>
+    </header>
+    <main id="top" tabindex="-1">
+      <article>
+        <h1 class="page-title">🧪 世界トレンドTOP10｜12月28日（月）昼のテスト版（AIチーム）</h1>
+        <p class="subtitle">2026年12月28日（月）12:10時点（日本時間）｜今朝7:00以降のニュース</p>
+
+        <section id="lead">
+          <h2>昼の結論3点</h2>
+          <ul>
+            <li><strong>トランプ氏は対中AI半導体規制法案に署名せえへんけど、法案はそのまま成立する見通し</strong>：東京市場では半導体関連が売られて、日経平均は前引けで235円安の6万009円やった</li>
+            <li><strong>日銀「主な意見」は利上げ継続に前向きな声が多め、ドル円は一時162.29円</strong>：7月以来の円安水準やけど、買いは続かず12:08時点で162.07円や</li>
+            <li><strong>日本の11月の指標は生産+0.2%、小売+2.2%と伸びは控えめ</strong>：シンガポールではNVIDIAチップ搭載サーバーの不正移転疑惑でMegaspeedが起訴されたで</li>
+          </ul>
+          <p class="fx-note">※1ドル＝162.07円で換算（Yahoo Finance USD/JPY、2026年12月28日 12:08 JST時点の162.069円を四捨五入）</p>
+          <p class="fx-note">🤖 ChatGPT・Geminiの候補を参考に、全部記事で裏取り済み</p>
+          <div class="legend"><p class="legend-title"><strong>凡例（確度）</strong></p><ul class="legend-list"><li><span class="pill conf-high">🟢</span><strong>高い</strong><span>公式発表や複数の大手報道</span></li><li><span class="pill conf-mid">🟡</span><strong>中くらい</strong><span>大手1社のみ・続報待ち</span></li><li><span class="pill conf-low">🔴</span><strong>低い</strong><span>SNSや未確認情報</span></li></ul></div>
+          <div class="test-note">🧪 <strong>これは新しいやり方のテスト版やで</strong><br>ChatGPTとGeminiに今朝7時以降の投資ニュースを8本ずつ挙げてもろて、かぶったネタを優先し、全部元記事か公式発表で裏取りしたうえで6本に絞ったで<br>トップページとバックナンバーには載せてへん</div>
+          <p class="ai-compare">🔎 <strong>AIの候補の内訳</strong>：両方が挙げた＝①トランプ氏の署名拒否、②日銀「主な意見」とドル円<br>ChatGPTだけ＝③鉱工業生産、④小売販売額、⑤シンガポールのMegaspeed起訴、⑥中国のAI法草案<br>Geminiだけ＝米国株の続伸（前営業日の話）、Google Geminiの暗号対策、北朝鮮ハッカー、Meta「Muse」、ヘッドウォータース（今回は載せてへん）</p>
+        </section>
+
+        <article class="topic" id="t1">
+          <h2>🌨️ 災害・気象まとめ</h2>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">きょうは大きな災害は目立たへんで、地震は11:44に徳島県南部でM3.1・最大震度1、未明1:33に石川県能登地方でM2.4・最大震度1があったくらいや（<a href="https://www.jma.go.jp/bosai/quake/data/list.json" target="_blank" rel="noopener">気象庁</a>）<br>大阪は気象庁の11時発表で「くもり、所により雨で雷を伴う」、沖縄本島は高気圧に覆われておおむね晴れの見込みやで（<a href="https://news.yahoo.co.jp/articles/5449e7a4b74215db59044adf54f9e916a0cf717b" target="_blank" rel="noopener">沖縄タイムス</a>）</p>
+        </article>
+
+        <article class="topic" id="t2">
+          <h2>① 🇺🇸🇨🇳 <a href="https://www.nikkei.com/article/DGXZQOGN2802S0Y6A221C2000000/" target="_blank" rel="noopener">トランプ氏、対中AI半導体の輸出規制法案に「署名しない」も成立は容認</a></h2>
+          <p class="ai-tag">🤝 両方が挙げた</p>
+          <figure class="topic-figure"><img src="https://media.cnn.com/api/v1/images/stellar/prod/gettyimages-2309587385-20261227213648441.jpg?c=16x9&amp;q=w_800,c_fill" alt="記者団の取材に応じるトランプ米大統領" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：CNN / Getty Images</figcaption></figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">トランプ米大統領は27日（日本時間28日朝）、議会の両院で可決された対中AI半導体の輸出規制強化法案について、自身のSNSで「署名しない」と投稿したで<br>ただ「法案の成立は容認する」とも言うてて、署名がなくても大統領に届いてから10日（日曜を除く）たつと自動で成立する仕組みやから、規制強化はほぼ決まっとる（<a href="https://www.cnn.com/2026/12/27/politics/trump-ai-chip-smuggling-bill-sign" target="_blank" rel="noopener">CNN</a>）</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★★★ ｜ 重要度 ★★★★★ ｜ 確度 🟢</span></p>
+          <ul class="invest-list">
+            <li>📉 <strong>逆風</strong>：NVIDIAや東京エレクトロンなど対中ビジネスの大きい半導体株は、規制が法律で固まるぶん上値が重くなりやすいで</li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t3">
+          <h2>② 🇯🇵💴 <a href="https://www.nikkei.com/article/DGXZQOUB280DW0Y6A221C2000000/" target="_blank" rel="noopener">日銀「主な意見」公表、利上げ継続に意欲 — ドル円は一時162.29円</a></h2>
+          <p class="ai-tag">🤝 両方が挙げた</p>
+          <figure class="topic-figure"><img src="https://article-image-ix.nikkei.com/https%3A%2F%2Fimgix-proxy.n8s.jp%2FDSXZQO4096878028122026000000-1.jpg?auto=compress&amp;bg=FFFF&amp;crop=focalpoint&amp;fit=crop&amp;fm=jpg&amp;fp-x=0.44&amp;fp-y=0.31&amp;h=630&amp;w=1200&amp;s=13607d143b9153fed56bff92b6aa4e66" alt="日銀の植田和男総裁" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：日本経済新聞</figcaption></figure>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 170" role="img" aria-labelledby="chart-fx" xmlns="http://www.w3.org/2000/svg">
+            <title id="chart-fx">ドル円のきょうの値動き（12月28日 9:00〜12:08）</title>
+            <line x1="44" y1="140.0" x2="346" y2="140.0" class="chart-grid"/>
+            <text x="39" y="143.5" text-anchor="end" class="chart-axis">161.8</text>
+            <line x1="44" y1="94.2" x2="346" y2="94.2" class="chart-grid"/>
+            <text x="39" y="97.7" text-anchor="end" class="chart-axis">162.0</text>
+            <line x1="44" y1="48.4" x2="346" y2="48.4" class="chart-grid"/>
+            <text x="39" y="51.9" text-anchor="end" class="chart-axis">162.2</text>
+            <text x="44.0" y="160" text-anchor="middle" class="chart-axis">09:00</text>
+            <text x="139.4" y="160" text-anchor="middle" class="chart-axis">10:00</text>
+            <text x="234.7" y="160" text-anchor="middle" class="chart-axis">11:00</text>
+            <text x="330.1" y="160" text-anchor="middle" class="chart-axis">12:00</text>
+            <polyline points="44.0,110.0 59.9,107.0 75.8,110.4 91.7,100.1 107.6,112.5 123.5,116.9 139.4,102.4 155.3,88.9 171.2,96.5 187.1,95.6 202.9,46.1 218.8,34.4 234.7,47.7 250.6,58.2 266.5,84.1 282.4,59.6 298.3,75.6 314.2,73.8 330.1,78.4 342.8,78.4" fill="none" class="chart-line"/>
+            <circle cx="218.8" cy="28.0" r="3.2" class="chart-dot-alt"/>
+            <text x="224.8" y="22.0" text-anchor="start" class="chart-value">高値162.29</text>
+            <circle cx="342.8" cy="78.4" r="3.2" class="chart-dot"/>
+            <text x="338.8" y="93.4" text-anchor="end" class="chart-value">12:08 162.07</text>
+            </svg>
+            <figcaption class="chart-caption">出典：Yahoo Finance USD/JPY の5分足（2026年12月28日 9:00〜12:08 JST）をもとに作成、日中高値162.289円</figcaption>
+          </figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">日銀は28日、政策金利を1.25%から1.5%へ上げた12月17〜18日の会合の「主な意見」を公表して、委員の一人は「引き締めゾーンまでにはまだ相当な距離がある」と2027年以降の利上げ継続を訴えたで<br>円安による物価の上振れを警戒する声が複数あった一方、米国のAI投資への懸念などを理由に据え置きを求める声もあって、ドル円は10時50分ごろ一時162.29円まで上げたあと162.07円前後に戻しとる（<a href="https://fx.minkabu.jp/news/388183" target="_blank" rel="noopener">みんかぶ</a>）</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★★★ ｜ 重要度 ★★★★☆ ｜ 確度 🟢</span></p>
+          <ul class="invest-list">
+            <li>📈 <strong>追い風</strong>：利上げ継続の声が多めやから、銀行など金融株には金利上昇が追い風になりやすいで<br>📉 <strong>逆風</strong>：162円台では為替介入への警戒が強まりやすく、急な円高に振れると輸出株の重しになるで</li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t4">
+          <h2>③ 🇯🇵🏭 <a href="https://news.web.nhk/newsweb/na/nd-20261228de98712" target="_blank" rel="noopener">11月の鉱工業生産指数、前月比0.2%上昇 — 2カ月ぶりプラスも伸びは小さい</a></h2>
+          <p class="ai-tag">💬 ChatGPTだけ</p>
+          <figure class="chart-block">
+            <svg class="chart-svg" viewBox="0 0 360 112" role="img" aria-labelledby="chart-iip" xmlns="http://www.w3.org/2000/svg">
+              <title id="chart-iip">11月鉱工業生産の業種別前月比（%）</title>
+              <text x="118" y="27" text-anchor="end" class="chart-label">鉱工業全体</text>
+              <rect x="126" y="15" width="8.0" height="16" rx="3" class="chart-bar"/>
+              <text x="139" y="27" class="chart-value">+0.2%</text>
+              <text x="118" y="55" text-anchor="end" class="chart-label">生産用機械</text>
+              <rect x="126" y="43" width="82.0" height="16" rx="3" class="chart-bar"/>
+              <text x="213" y="55" class="chart-value">+4.1%</text>
+              <text x="118" y="83" text-anchor="end" class="chart-label">電気・情報通信機械</text>
+              <rect x="126" y="71" width="116.0" height="16" rx="3" class="chart-bar-alt"/>
+              <text x="247" y="83" class="chart-value">-5.8%</text>
+            </svg>
+            <figcaption class="chart-caption">出典：経済産業省 11月分速報（2026年12月28日発表）、<a href="https://www.nikkei.com/article/DGXZQOUA272CR0X21C26A2000000/" target="_blank" rel="noopener">日本経済新聞</a>の報道値をもとに作成</figcaption>
+          </figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">経産省が28日に発表した11月の鉱工業生産指数（速報）は102.6で、前の月より0.2%上がって2カ月ぶりのプラスになったで<br>半導体製造装置などの生産用機械が4.1%上がって全体を引っ張った一方、電気・情報通信機械は5.8%下がってて、経産省は基調判断を「一進一退」のまま据え置いた（<a href="https://www.nikkei.com/article/DGXZQOUA272CR0X21C26A2000000/" target="_blank" rel="noopener">日本経済新聞</a>）</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★☆☆ ｜ 重要度 ★★★☆☆ ｜ 確度 🟢</span></p>
+          <ul class="invest-list">
+            <li>📈 <strong>追い風</strong>：半導体製造装置の生産が増えとるのは、装置メーカーには明るい材料や<br>📉 <strong>逆風</strong>：全体の伸びは小さく基調も「一進一退」やから、製造業全体の回復はまだ力強さに欠けるで</li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t5">
+          <h2>④ 🇯🇵🛒 <a href="https://finance.yahoo.co.jp/news/detail/19b1aba74f000eac6d95d328e0c92d1aef25e50c" target="_blank" rel="noopener">11月の小売販売額は前年比2.2%増 — 自動車と灯油の値上げが押し上げ</a></h2>
+          <p class="ai-tag">💬 ChatGPTだけ</p>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">経産省が28日に公表した商業動態統計の速報によると、11月の小売販売額は前年比2.2%増えたけど、ロイターがまとめた民間予測の中央値2.4%増は下回ったで<br>自動車が7.9%増、燃料が6.3%増と伸びた一方、機械器具小売は9.9%減、スーパーは食品値上げで買う量が減って0.9%減やった</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★☆☆ ｜ 重要度 ★★★☆☆ ｜ 確度 🟢</span></p>
+          <ul class="invest-list">
+            <li>📉 <strong>逆風</strong>：予測を下回ってて、値上げで生活防衛する動きも見えるから、内需・小売株には慎重な見方が残りやすいで</li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t6">
+          <h2>⑤ 🇸🇬💾 <a href="https://www.businesstimes.com.sg/singapore/megaspeed-charged-conspiring-illegally-transfer-nvidia-chip-servers" target="_blank" rel="noopener">シンガポール、Megaspeedを起訴 — NVIDIAチップ搭載サーバー576台の不正移転疑惑</a></h2>
+          <p class="ai-tag">💬 ChatGPTだけ</p>
+          <figure class="topic-figure"><img src="https://cassette.sphdigital.com.sg/image/businesstimes/04eb25e4f68f3b097b8bee08512106cbf09d0da97804e33963ad4f80a21063c5?t=og&amp;f=webp&amp;w=1200" alt="裁判所の外で報道陣に囲まれるMegaspeed側の弁護士ら" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：The Business Times</figcaption></figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">シンガポールの警察は28日、クラウド企業のMegaspeed Internationalを、NVIDIA製チップを積んだサーバー576台（約1億6180万ドル＝約262億円、1ドル＝162.07円）を不正に移転させる共謀をした疑いで起訴したで<br>警察によるとNVIDIAチップをめぐる捜査で起訴された企業はこれで7社目で、米国も11月23日にMegaspeedを輸出規制の対象リストに入れとる</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★☆☆ ｜ 重要度 ★★★★☆ ｜ 確度 🟢</span></p>
+          <ul class="invest-list">
+            <li>📉 <strong>逆風</strong>：密輸対策の取り締まりがアジアでも強まっとるから、AI半導体の輸出管理コストや取引チェックは増えやすいで</li>
+          </ul>
+        </article>
+
+        <article class="topic" id="t7">
+          <h2>⑥ 🇨🇳🤖 <a href="https://www.odaily.news/ja/newsflash/551507" target="_blank" rel="noopener">中国、「人工知能法（草案）」を全人代常務委員会に提出 — 初回審議へ</a></h2>
+          <p class="ai-tag">💬 ChatGPTだけ</p>
+          <figure class="topic-figure"><img src="https://n.sinaimg.cn/front20261228ac/298/w700h398/20261228/d9ad-f5b17d9a0ec8e017802bdd34b74f7c18.jpg" alt="AI半導体をイメージしたイラスト" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：新浪財経 / 界面新聞</figcaption></figure>
+          <h3 class="block-title">ざっくり解説</h3>
+          <p class="zakuri">新華社によると、中国は28日から31日まで開かれる全人代常務委員会に「人工知能法（草案）」を初めて審議するために出したで<br>草案は全6章81条で、AIの発展と安全を一緒に進めることや、リスクに応じた管理、安全義務を守らなかった場合の法的責任などを定めとる（<a href="https://finance.sina.com.cn/jjxw/2026-12-28/doc-inkfrzym5248536.shtml" target="_blank" rel="noopener">界面新聞</a>）</p>
+          <h3 class="block-title">ざっくり投資目線</h3>
+          <p class="score-row"><span class="pill">投資 ★★★☆☆ ｜ 重要度 ★★★☆☆ ｜ 確度 🟢</span></p>
+          <ul class="invest-list">
+            <li>📈 <strong>追い風</strong>：ルールがはっきりすれば中国のAI企業は事業を進めやすくなるで<br>📉 <strong>逆風</strong>：安全対策の義務が増えれば、対応コストは重くなる可能性があるで</li>
+          </ul>
+        </article>
+
+        <section id="market">
+          <h2>マーケット（12:08時点）</h2>
+          <div class="table-scroll mid">
+            <table>
+              <thead><tr><th scope="col">指標</th><th scope="col">値</th><th scope="col">前日比</th></tr></thead>
+              <tbody>
+              <tr><td>日経平均（前引け）</td><td>60,009.59円</td><td>-235.45円（-0.39%）</td></tr>
+              <tr><td>ドル円（12:08）</td><td>162.07円</td><td>日中高値162.29円</td></tr>
+              <tr><td>ビットコイン（12:08）</td><td>48,447ドル（約785.2万円）</td><td>前日終値比-1.6%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fx-note">※日経平均は<a href="https://www.nikkei.com/article/DGXZQOFL280YN0Y6A221C2000000/" target="_blank" rel="noopener">日本経済新聞</a>（前週末比）、ドル円とビットコインはYahoo Finance（12:08 JST）、ビットコインの前日終値は49,241ドル円換算は1ドル＝162.07円</p>
+        </section>
+
+        <section id="summary">
+          <h2>昼のまとめ 3点</h2>
+          <ul>
+            <li><strong>半導体は規制強化がじわじわ効いとる</strong>：米国の法案は署名なしで成立する見通しで、シンガポールでも密輸疑惑の起訴が出たで</li>
+            <li><strong>円安と日銀の綱引きは続く</strong>：ドル円は162円台に乗せたけど勢いは続かず、介入警戒と利上げ観測のにらみ合いや</li>
+            <li><strong>日本の景気指標は弱め</strong>：生産も小売も伸びは控えめで、年末の薄商いの中では材料に振られやすいで</li>
+          </ul>
+        </section>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <p>世界トレンド｜<a href="../archive.html">バックナンバー</a></p>
+    </footer>
+    <script src="../assets/app.js?v=20261219-headlink"></script>
+  </body>
+</html>
