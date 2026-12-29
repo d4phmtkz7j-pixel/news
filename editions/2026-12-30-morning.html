@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+(function () {
+  try {
+    var fs = localStorage.getItem("fontSize");
+    var theme = localStorage.getItem("theme");
+    if (fs === "sm" || fs === "md" || fs === "lg" || fs === "xl") {
+      document.documentElement.setAttribute("data-font-size", fs);
+    }
+    if (theme === "light" || theme === "dark") {
+      document.documentElement.setAttribute("data-theme", theme);
+    }
+  } catch (e) {}
+})();
+</script>
+    <title>☀️ 世界トレンドTOP10｜12月30日（水）朝版</title>
+    <meta name="description" content="12/30（水）朝7時台時点。米国株はAI懸念と米10年債5.06%で下落し、S&amp;P500とダウにデッドクロス。GoogleがGeminiコード盗難を公表、テスラのドア調査は370万台に拡大。日経平均は808円高で6万円台回復、きょう大納会やで">
+    <link rel="canonical" href="https://d4phmtkz7j-pixel.github.io/news/editions/2026-12-30-morning.html">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='6' fill='%23c4351b'/%3E%3Cpath stroke='%23c4351b' stroke-width='2' stroke-linecap='round' d='M16 3v4M16 25v4M3 16h4M25 16h4M7 7l2.5 2.5M22.5 22.5L25 25M25 7l-2.5 2.5M9.5 22.5L7 25'/%3E%3C/svg%3E">
+    <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="../assets/style.css?v=20261219-headlink">
+    <style>
+      .topic {
+        padding: 1.15rem 1.05rem 1.25rem;
+        overflow: hidden;
+      }
+
+      .topic h2 {
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+      }
+
+      .topic h2 a::after {
+        white-space: nowrap;
+      }
+
+      .topic-figure {
+        margin: 0.9rem 0 1rem;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .topic-figure img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+      }
+
+      .block-title {
+        display: block;
+        width: fit-content;
+        max-width: 100%;
+        margin: 1.05rem 0 0.65rem;
+        padding: 0.28rem 0.75rem;
+        border-left: 3px solid var(--accent);
+        background: var(--accent-soft);
+        border-radius: 0 10px 10px 0;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        font-weight: 700;
+      }
+
+      .zakuri {
+        margin: 0.15rem 0 0.2rem;
+        line-height: 1.7;
+      }
+
+      .zakuri + .zakuri {
+        margin-top: 0.7rem;
+      }
+
+      .zakuri a {
+        overflow-wrap: anywhere;
+      }
+
+      .score-row {
+        margin: 0.15rem 0 0.7rem;
+      }
+
+      .invest-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0.5rem;
+      }
+
+      .invest-list li {
+        margin: 0;
+        padding: 0.6rem 0.75rem;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+      }
+
+      .invest-list .conf-mark {
+        white-space: nowrap;
+      }
+
+      @media (max-width: 420px) {
+        .score-row .pill {
+          white-space: normal;
+        }
+      }
+
+      .fx-note {
+        margin: 0.55rem 0 0.2rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+        line-height: 1.55;
+      }
+
+      .chart-block {
+        margin: 0.85rem 0 1rem;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .chart-svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-width: 100%;
+      }
+
+      @media (min-width: 640px) {
+        .chart-svg {
+          max-width: 420px;
+        }
+      }
+
+      .chart-caption {
+        margin: 0.35rem 0 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+        line-height: 1.5;
+      }
+
+      .chart-grid { stroke: var(--line); stroke-width: 1; }
+      .chart-line { stroke: var(--accent); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+      .chart-line-alt { stroke: var(--star); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+      .chart-dot { fill: var(--accent); }
+      .chart-dot-alt { fill: var(--star); }
+      .chart-bar { fill: var(--accent); }
+      .chart-bar-alt { fill: var(--star); }
+      .chart-ok { fill: var(--green-fg); }
+      .chart-fail { fill: var(--accent); }
+      .chart-scrub { fill: var(--star); }
+      .chart-axis, .chart-label, .chart-value, .chart-end, .chart-flight {
+        fill: var(--ink);
+        font-family: inherit;
+      }
+      .chart-axis { font-size: 10px; fill: var(--muted); }
+      .chart-label { font-size: 11px; }
+      .chart-value, .chart-end { font-size: 11px; font-weight: 700; }
+      .chart-flight { font-size: 9px; fill: #fffdf8; font-weight: 700; }
+      html[data-theme="dark"] .chart-flight { fill: #1c1915; }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme="light"]) .chart-flight { fill: #1c1915; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#top">本文へ</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="../index.html">☀️ 世界トレンド</a>
+        <div class="font-switch" role="group" aria-label="文字サイズ">
+          <button type="button" class="ctrl" data-font="sm" aria-pressed="false">A-</button>
+          <button type="button" class="ctrl" data-font="md" aria-pressed="true">標準</button>
+          <button type="button" class="ctrl" data-font="lg" aria-pressed="false">A+</button>
+          <button type="button" class="ctrl" data-font="xl" aria-pressed="false">特大</button>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="ctrl" id="theme-toggle" aria-label="テーマを切り替え">
+            <span class="when-light">🌙</span><span class="when-dark">☀️</span>
+          </button>
+          <a class="ctrl" href="../archive.html">バックナンバー</a>
+        </div>
+      </div>
+    </header>
+    <main id="top" tabindex="-1">
+      <article>
+        <h1 class="page-title">☀️ 世界トレンドTOP10｜12月30日（水）朝版</h1>
+        <p class="subtitle">2026年12月30日（水）朝7時台時点（日本時間）</p>
+        <section id="lead">
+          <h2>今朝の結論3点</h2>
+          <ul>
+            <li><strong>米国株はAI懸念と米10年債5.06%で下落、S&amp;P500とダウに「デッドクロス」</strong>：ナスダックは-0.61%や。</li>
+            <li><strong>GoogleがGemini 2モデルのコード盗難を公表、米当局はテスラのドア調査を370万台に拡大</strong>：どっちも株価の反応は小さめやで。</li>
+            <li><strong>日経平均は808円高で6万円台回復、きょう大納会</strong>：キューバは報復せず、円は162円台後半で横ばいや。</li>
+          </ul>
+          <p class="fx-note">※1ドル＝162.73円で換算（<a href="https://finance.yahoo.com/quote/USDJPY%3DX/" target="_blank" rel="noopener">Yahoo Finance USDJPY=X</a>、2026年12月30日 06:55 JST時点の162.733円を四捨五入）</p>
+          <div class="legend"><p class="legend-title"><strong>凡例（確度）</strong></p><ul class="legend-list"><li><span class="pill conf-high">🟢</span><strong>高い</strong><span>公式発表や複数の大手報道</span></li><li><span class="pill conf-mid">🟡</span><strong>中くらい</strong><span>大手1社のみ・続報待ち</span></li><li><span class="pill conf-low">🔴</span><strong>低い</strong><span>SNSや未確認情報</span></li></ul></div>
+          <p class="fx-note">🤖 ChatGPTの候補を参考に、全部記事で裏取り済み</p>
+        </section>
+
+        <article class="topic" id="t1">
+          <h2>① 🌤️ 災害・気象まとめ</h2>
+          <h3 class="block-title">ざっくり解説</h3><p class="zakuri">きのう朝からの地震は、<a href="https://www.jma.go.jp/bosai/map.html#contents=earthquake_map" target="_blank" rel="noopener">気象庁</a>によると最大で<strong>震度2</strong>（30日0:52の熊本県天草・芦北地方 M2.5）。北海道東方沖 M4.1（震度1）もあったけど、津波の心配はなし。目立った異常はないで。</p><p class="zakuri"><strong>大阪</strong>のきょう30日は「晴れ昼過ぎから時々くもり」で最高11℃、あす31日は昼過ぎから雨の予報で最高10℃。<strong>沖縄本島（那覇）</strong>はきょう「くもり昼前から雨、所により夕方から雷」で最高21℃、あすも未明は雨やけど最高24℃と暖かいで（<a href="https://www.jma.go.jp/bosai/forecast/" target="_blank" rel="noopener">気象庁 30日5時発表</a>）。</p>
+        </article>
+
+        <article class="topic" id="t2">
+          <h2>② 🇺🇸📉 <a href="https://www.reuters.com/business/us-stock-futures-slip-ai-trade-cuba-jitters-persist-yields-jump-2026-12-29/" target="_blank" rel="noopener">米国株が下落、AI懸念と金利上昇で「デッドクロス」点灯</a></h2>
+          <figure class="chart-block"><svg class="chart-svg" viewBox="0 0 360 108" role="img" aria-labelledby="c-us" xmlns="http://www.w3.org/2000/svg"><title id="c-us">29日の米主要3指数の前日比（%）</title><text x="88" y="29" text-anchor="end" class="chart-label">S&P500</text><rect x="96" y="17" width="95.3" height="16" rx="4" class="chart-bar"/><text x="197.3" y="29" text-anchor="start" class="chart-value">-0.34%</text><text x="88" y="57" text-anchor="end" class="chart-label">ナスダック</text><rect x="96" y="45" width="170.0" height="16" rx="4" class="chart-bar-alt"/><text x="272.0" y="57" text-anchor="start" class="chart-value">-0.61%</text><text x="88" y="85" text-anchor="end" class="chart-label">NYダウ</text><rect x="96" y="73" width="14.2" height="16" rx="4" class="chart-bar"/><text x="116.2" y="85" text-anchor="start" class="chart-value">-0.05%</text></svg><figcaption class="chart-caption">出典：<a href="https://finance.yahoo.com/quote/%5EGSPC/" target="_blank" rel="noopener">Yahoo Finance</a>（12/29終値、30日06:55 JST取得）</figcaption></figure><h3 class="block-title">ざっくり解説</h3><p class="zakuri"><a href="https://www.reuters.com/business/us-stock-futures-slip-ai-trade-cuba-jitters-persist-yields-jump-2026-12-29/" target="_blank" rel="noopener">ロイター</a>によると、29日の米国株はAI関連の先行き不安で大型ハイテク株が売られ、米金利の上昇とキューバ攻撃も重しになったで。終値はS&P500が7,393.40（-0.34%）、ナスダックが24,936.33（-0.61%）や。</p><p class="zakuri">米10年債利回りは<a href="https://www.morningstar.com/news/dow-jones/202612293826/10-year-treasury-yield-rises-to-5063-data-talk" target="_blank" rel="noopener">5.063%</a>まで上がって9営業日連続の上昇（ダウ・ジョーンズ）。50日平均が200日平均を下回る<a href="https://www.morningstar.com/news/marketwatch/2026122982/dow-and-sp-500-see-their-first-death-crosses-since-april-2025" target="_blank" rel="noopener">「デッドクロス」がS&P500とダウで2025年4月以来に出た</a>（MarketWatch）で、年末の地合いはちょっと冷えとるで。</p><h3 class="block-title">ざっくり投資目線</h3><p class="score-row"><span class="pill">投資 ★★★★★ ｜ 重要度 ★★★★☆ ｜ 確度 🟢</span></p><ul class="invest-list"><li>📈 <strong>追い風（分析）</strong>：下げ幅自体はS&amp;P500で0.3%台と小さく、パニック売りにはなってへん <span class="conf-mark">🟢</span></li><li>📉 <strong>逆風（分析）</strong>：金利5%超えが続くと高PERのハイテク・グロース株には重い。デッドクロスはあくまでチャート上のサインで、効くかは不明やで <span class="conf-mark">🟡</span></li></ul>
+        </article>
+
+        <article class="topic" id="t3">
+          <h2>③ 🤖🔓 <a href="https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas" target="_blank" rel="noopener">GoogleのGemini 2モデルのコードがハッキングで盗まれる</a></h2>
+          <figure class="topic-figure"><img src="https://i.guim.co.uk/img/media/82c6f54c2122e4ef8aa03af395d78ddc07bbd4dc/180_0_6830_5464/master/6830.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=e256b9ec089220871e07c902e0bc1e41" alt="ドイツ・ハーナウのGoogle Cloudデータセンター" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：The Guardian / Bloomberg / Getty Images</figcaption></figure><h3 class="block-title">ざっくり解説</h3><p class="zakuri"><a href="https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas" target="_blank" rel="noopener">Guardian</a>によると、Googleは29日、12月24・25日にGeminiのテスト用クラウド環境へ侵入され、<strong>Gemini 4 Hydrogen</strong>と<strong>Gemini 4 Carbon</strong>のコードのコピーを盗まれたと公表。従業員の認証情報に絡む脆弱性を突かれたそうや。</p><p class="zakuri">Googleは「モデルの改ざん、内部関与、顧客・ユーザー・学習データへの不正アクセスの形跡はない」と説明しとる（<a href="https://www.pcmag.com/news/hacker-steals-copies-of-code-from-2-recent-google-gemini-ai-models" target="_blank" rel="noopener">PCMag</a>）。親会社アルファベット株は終値285.55ドル（約46,468円）で前日比-1.59%（<a href="https://finance.yahoo.com/quote/GOOGL/" target="_blank" rel="noopener">Yahoo Finance</a>）や。</p><h3 class="block-title">ざっくり投資目線</h3><p class="score-row"><span class="pill">投資 ★★★★☆ ｜ 重要度 ★★★★☆ ｜ 確度 🟢</span></p><ul class="invest-list"><li>📈 <strong>追い風（分析）</strong>：AI企業のセキュリティ投資が増えやすく、サイバーセキュリティ関連にはテーマ性が出るで <span class="conf-mark">🟡</span></li><li>📉 <strong>逆風（分析）</strong>：盗まれたコードの範囲は未公表で、続報次第でAlphabetに追加の売り材料になり得る <span class="conf-mark">🟡</span></li></ul>
+        </article>
+
+        <article class="topic" id="t4">
+          <h2>④ 🚗⚠️ <a href="https://finance.yahoo.com/markets/stocks/article/us-dramatically-expands-tesla-door-handle-investigation-to-include-all-5-models-125118836.html" target="_blank" rel="noopener">米当局がテスラのドアハンドル調査を370万台に拡大</a></h2>
+          <figure class="topic-figure"><img src="https://s.yimg.com/lo/mysterio/api/1c69959af2f478b5cd7b4f888ffb6e41ca05fc5d4fe46cb07ff75a0a6c45cbd6/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fd29szjachogqwa.cloudfront.net%2Fimages%2F2026-12%2F28d1ad7d-79ef-4d61-b7d3-69e22743f77f" alt="米デンバーの保管場で並ぶテスラ・モデルY" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：Yahoo Finance / AP</figcaption></figure><figure class="chart-block"><svg class="chart-svg" viewBox="0 0 360 80" role="img" aria-labelledby="c-tsla" xmlns="http://www.w3.org/2000/svg"><title id="c-tsla">NHTSAのテスラ・ドア調査の対象台数</title><text x="88" y="29" text-anchor="end" class="chart-label">当初</text><rect x="96" y="17" width="8.0" height="16" rx="4" class="chart-bar"/><text x="110.0" y="29" text-anchor="start" class="chart-value">約17.4万台</text><text x="88" y="57" text-anchor="end" class="chart-label">拡大後</text><rect x="96" y="45" width="170.0" height="16" rx="4" class="chart-bar-alt"/><text x="272.0" y="57" text-anchor="start" class="chart-value">約370万台</text></svg><figcaption class="chart-caption">出典：<a href="https://finance.yahoo.com/markets/stocks/article/us-dramatically-expands-tesla-door-handle-investigation-to-include-all-5-models-125118836.html" target="_blank" rel="noopener">Yahoo Finance（ロイター報道を引用、12/29）</a>の数字をもとに作成</figcaption></figure><h3 class="block-title">ざっくり解説</h3><p class="zakuri"><a href="https://finance.yahoo.com/markets/stocks/article/us-dramatically-expands-tesla-door-handle-investigation-to-include-all-5-models-125118836.html" target="_blank" rel="noopener">Yahoo Finance</a>によると、米運輸省道路交通安全局（NHTSA）は28日、テスラの電子式ドアハンドルの調査を「エンジニアリング分析」に格上げして、リコールに一歩近づいたで。対象は2021年型モデルY約17.4万台から、S・3・X・Y・サイバートラックの全5車種<strong>約370万台</strong>（<a href="https://www.bloomberg.com/news/articles/2026-12-29/us-expands-probe-of-tesla-door-handles-to-3-7-million-vehicles" target="_blank" rel="noopener">Bloomberg</a>によると2013年製まで）に広がった。</p><p class="zakuri">電源が落ちたときに乗員が閉じ込められたり、救助の人がドアを開けられへん恐れがないかを調べとる。テスラ株は終値384.24ドル（約62,527円、-0.41%）やった（Yahoo Finance）。</p><h3 class="block-title">ざっくり投資目線</h3><p class="score-row"><span class="pill">投資 ★★★☆☆ ｜ 重要度 ★★★★☆ ｜ 確度 🟢</span></p><ul class="invest-list"><li>📈 <strong>追い風（分析）</strong>：株価の反応は小さめで、市場は1月初めの納車台数発表の方を見とる感じやで <span class="conf-mark">🟡</span></li><li>📉 <strong>逆風（分析）</strong>：リコールになれば対応コストと評判リスク。日本で乗っとるモデルYへの影響は今のところ不明や <span class="conf-mark">🟡</span></li></ul>
+        </article>
+
+        <article class="topic" id="t5">
+          <h2>⑤ 🌕🛰️ <a href="https://outerspacetoday.com/article/spacex-files-for-fcc-authority-to-build-605-satellite-lunarlink-communications-network" target="_blank" rel="noopener">SpaceX、月の通信網「Lunarlink」605基をFCCに申請</a></h2>
+          <figure class="topic-figure"><img src="https://storage.ghost.io/c/25/cf/25cf4884-2354-4613-946f-e1a2f604e025/content/images/2026/12/article_image-101.jpg" alt="SpaceXのLunarlink構想のイメージ" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>出典：Outer Space Today</figcaption></figure><figure class="chart-block"><svg class="chart-svg" viewBox="0 0 360 80" role="img" aria-labelledby="c-luna" xmlns="http://www.w3.org/2000/svg"><title id="c-luna">Lunarlinkの衛星数の内訳</title><text x="88" y="29" text-anchor="end" class="chart-label">月周回軌道</text><rect x="96" y="17" width="154.4" height="16" rx="4" class="chart-bar"/><text x="256.4" y="29" text-anchor="start" class="chart-value">288基</text><text x="88" y="57" text-anchor="end" class="chart-label">地球〜月の間</text><rect x="96" y="45" width="170.0" height="16" rx="4" class="chart-bar-alt"/><text x="272.0" y="57" text-anchor="start" class="chart-value">317基</text></svg><figcaption class="chart-caption">出典：<a href="https://outerspacetoday.com/article/spacex-files-for-fcc-authority-to-build-605-satellite-lunarlink-communications-network" target="_blank" rel="noopener">Outer Space Today（12/29）</a>の報道値をもとに作成</figcaption></figure><h3 class="block-title">ざっくり解説</h3><p class="zakuri"><a href="https://outerspacetoday.com/article/spacex-files-for-fcc-authority-to-build-605-satellite-lunarlink-communications-network" target="_blank" rel="noopener">Outer Space Today</a>によると、SpaceXは28日、月と地球の間の通信を中継する衛星<strong>605基</strong>の網「Lunarlink」の許可を米連邦通信委員会（FCC）に申請したで。月を回る288基で月面をカバーして、残り317基を地球〜月の間の宇宙に置く2段構えや。</p><p class="zakuri"><a href="https://www.reuters.com/business/media-telecom/spacex-seeks-us-approval-lunarlink-moon-network-2026-12-29/" target="_blank" rel="noopener">ロイター</a>も月との通信を中継する605基の申請やと報じとる。Starlinkで作った衛星通信の仕組みを月に広げる話やね。</p><h3 class="block-title">ざっくり投資目線</h3><p class="score-row"><span class="pill">投資 ★★★☆☆ ｜ 重要度 ★★★★☆ ｜ 確度 🟢</span></p><ul class="invest-list"><li>📈 <strong>追い風（分析）</strong>：月の通信インフラを先に押さえれば、NASAや民間の月ミッションから長く稼げる可能性があるで <span class="conf-mark">🟡</span></li><li>📉 <strong>逆風（分析）</strong>：まだ申請段階で、承認時期・費用・打ち上げ計画は不明や <span class="conf-mark">🟢</span></li></ul>
+        </article>
+
+        <article class="topic" id="t6">
+          <h2>⑥ 🇯🇵📈 <a href="https://www.nikkei.com/article/DGXZQOFL2900Q0Z21C26A2000000/" target="_blank" rel="noopener">日経平均が808円高で6万円台を回復、きょう大納会</a></h2>
+          <h3 class="block-title">ざっくり解説</h3><p class="zakuri"><a href="https://www.nikkei.com/article/DGXZQOFL2900Q0Z21C26A2000000/" target="_blank" rel="noopener">日経</a>によると、29日の日経平均は3営業日ぶりに反発して、前日比808円54銭（1.35%）高の<strong>6万0755円81銭</strong>。きのう伝えた6万円割れから1日で戻したで。アドテストや東エレクなど半導体株に買いが入って、この日の高値で引けた。</p><p class="zakuri">キューバ攻撃のサプライチェーンへの影響は限られるとの見方で、リスク回避は広がらへんかった。きょう30日は年内最後の取引日（大納会）や。ただ夜の米国でハイテク株が下げたから、半導体株の上値は重くなるかもしれへんで。</p><h3 class="block-title">ざっくり投資目線</h3><p class="score-row"><span class="pill">投資 ★★★★☆ ｜ 重要度 ★★★★☆ ｜ 確度 🟢</span></p><ul class="invest-list"><li>📈 <strong>追い風（分析）</strong>：海外勢の先物買いが続いとって、年末の需給は悪くない <span class="conf-mark">🟡</span></li><li>📉 <strong>逆風（分析）</strong>：米金利上昇とAI株の売りが、きょうの半導体株の重しになる可能性 <span class="conf-mark">🟡</span></li></ul>
+        </article>
+
+        <article class="topic" id="t7">
+          <h2>⑦ 🇺🇸🇨🇺💴 <a href="https://www.reuters.com/jp/world/security/JUQ3J2RQTVIK7BUBBA3PLAL5UA-2026-12-29/" target="_blank" rel="noopener">キューバ攻撃の続報：キューバは報復せず、同盟国は自制要求／円は162円台後半</a></h2>
+          <h3 class="block-title">ざっくり解説</h3><p class="zakuri">きのう伝えた米軍のキューバ攻撃は、<a href="https://www.reuters.com/world/china/global-markets-global-markets-2026-12-29/" target="_blank" rel="noopener">ロイター</a>によるとキューバがまだ報復してへんことで、29日のアジア株はひと安心ムードやった。一方で<a href="https://www.reuters.com/jp/world/security/JUQ3J2RQTVIK7BUBBA3PLAL5UA-2026-12-29/" target="_blank" rel="noopener">ロイター</a>によると、英首相は「証拠を確認してへんから支持できない」、仏マクロン大統領は「国際法違反」と批判。米国のウォルツ国連大使は29日の安保理緊急会合で「本土を守る義務を果たした」と<a href="https://www.reuters.com/jp/world/us/XQTSX3DGFJLIJBIJ7PKHEBGEOU-2026-12-29/" target="_blank" rel="noopener">擁護</a>したで。</p><p class="zakuri">円は<a href="https://www.nikkei.com/article/DGXZQOFL2904U0Z21C26A2000000/" target="_blank" rel="noopener">29日朝に162円台後半</a>で、けさ6時55分時点も<a href="https://finance.yahoo.com/quote/USDJPY%3DX/" target="_blank" rel="noopener">162.73円</a>（きのう朝162.75円）とほぼ横ばい。有事のドル買いと介入警戒の綱引きが続いとるで。</p><h3 class="block-title">ざっくり投資目線</h3><p class="score-row"><span class="pill">投資 ★★★★☆ ｜ 重要度 ★★★★☆ ｜ 確度 🟢</span></p><ul class="invest-list"><li>📈 <strong>追い風（分析）</strong>：キューバが報復を見送っとる間は、市場への影響は限定的になりやすい <span class="conf-mark">🟡</span></li><li>📉 <strong>逆風（分析）</strong>：163円近辺は介入警戒ゾーン。急な円高や、攻撃の再開があれば荒れる可能性 <span class="conf-mark">🟡</span></li></ul>
+        </article>
+
+        <section id="market">
+          <h2>株式市場・マーケット</h2>
+          <p class="fx-note">きょう12月30日（水）は東京市場の大納会。米国はAI懸念と金利上昇でハイテク中心に小幅安やったで。</p>
+          <h3>主要指数・為替・コモディティ・BTC</h3>
+          <div class="table-scroll mid"><table>
+            <thead><tr><th scope="col">指標</th><th scope="col">最新値（円換算）</th><th scope="col">前日比</th></tr></thead>
+            <tbody>
+<tr><td>日経平均株価（12/29終値）</td><td>60,755.81円</td><td>+808.54円（+1.35%）</td></tr>
+<tr><td>S&amp;P500（12/29終値）</td><td>7,393.40</td><td>-25.57（-0.34%）</td></tr>
+<tr><td>ナスダック総合（12/29終値）</td><td>24,936.33</td><td>-154.30（-0.61%）</td></tr>
+<tr><td>NYダウ（12/29終値）</td><td>50,455.94</td><td>-25.98（-0.05%）</td></tr>
+<tr><td>ドル円（USD/JPY・30日06:55）</td><td>162.73円</td><td>-0.02円（昨朝162.75円比）</td></tr>
+<tr><td>米10年債利回り（12/29）</td><td>5.063%</td><td>+0.028pt（<a href="https://www.morningstar.com/news/dow-jones/202612293826/10-year-treasury-yield-rises-to-5063-data-talk" target="_blank" rel="noopener">ダウ・ジョーンズ</a>）</td></tr>
+<tr><td>WTI原油先物（CL=F）</td><td>78.73ドル（約12,812円）</td><td>-1.45%</td></tr>
+<tr><td>金先物（GC=F）</td><td>3,556.7ドル（約578,782円）</td><td>-1.29%</td></tr>
+<tr><td>ビットコイン（BTC-USD）</td><td>48,069ドル（約782.2万円）</td><td>-1.83%</td></tr>
+<tr><td>NVIDIA（NVDA）</td><td>140.11ドル（約22,800円）</td><td>-1.23%</td></tr>
+<tr><td>Tesla（TSLA）</td><td>384.24ドル（約62,527円）</td><td>-0.41%</td></tr>
+<tr><td>Apple（AAPL）</td><td>343.40ドル（約55,881円）</td><td>-0.10%</td></tr>
+<tr><td>Alphabet（GOOGL）</td><td>285.55ドル（約46,468円）</td><td>-1.59%</td></tr>
+            </tbody></table></div>
+          <p class="fx-note">※出典：米10年債以外はすべて<a href="https://finance.yahoo.com/" target="_blank" rel="noopener">Yahoo Finance</a>（2026年12月30日 06:55 JST前後に取得）。米国株は12/29終値で前日比は12/28終値比、原油・金・BTCは取得時点の値と前日終値比。</p>
+          <figure class="chart-block"><svg class="chart-svg" viewBox="0 0 360 155" role="img" aria-labelledby="chart-n225" xmlns="http://www.w3.org/2000/svg"><title id="chart-n225">日経平均株価の推移（円）</title><line x1="54" y1="117.8" x2="306" y2="117.8" class="chart-grid"/><text x="49" y="121.3" text-anchor="end" class="chart-axis">58,156</text><line x1="54" y1="77.0" x2="306" y2="77.0" class="chart-grid"/><text x="49" y="80.5" text-anchor="end" class="chart-axis">59,736</text><line x1="54" y1="36.2" x2="306" y2="36.2" class="chart-grid"/><text x="49" y="39.7" text-anchor="end" class="chart-axis">61,316</text><polyline fill="none" class="chart-line" points="54.0,121.0 82.0,76.2 110.0,57.7 138.0,33.0 166.0,44.0 194.0,65.1 222.0,54.3 250.0,63.9 278.0,71.5 306.0,50.7"/><circle cx="54.0" cy="121.0" r="2.6" class="chart-dot"/><circle cx="82.0" cy="76.2" r="2.6" class="chart-dot"/><circle cx="110.0" cy="57.7" r="2.6" class="chart-dot"/><circle cx="138.0" cy="33.0" r="2.6" class="chart-dot"/><circle cx="166.0" cy="44.0" r="2.6" class="chart-dot"/><circle cx="194.0" cy="65.1" r="2.6" class="chart-dot"/><circle cx="222.0" cy="54.3" r="2.6" class="chart-dot"/><circle cx="250.0" cy="63.9" r="2.6" class="chart-dot"/><circle cx="278.0" cy="71.5" r="2.6" class="chart-dot"/><circle cx="306.0" cy="50.7" r="2.6" class="chart-dot"/><text x="312" y="54.7" text-anchor="start" class="chart-end">60,756</text><text x="54.0" y="148" text-anchor="middle" class="chart-axis">12/16</text><text x="166.0" y="148" text-anchor="middle" class="chart-axis">12/22</text><text x="306.0" y="148" text-anchor="middle" class="chart-axis">12/29</text></svg><figcaption class="chart-caption">日経平均株価（^N225）直近10営業日の終値推移｜出典：<a href="https://finance.yahoo.com/quote/%5EN225/" target="_blank" rel="noopener">Yahoo Finance</a>（12/29終値は<a href="https://www.nikkei.com/article/DGXZQOFL2900Q0Z21C26A2000000/" target="_blank" rel="noopener">日経</a>）</figcaption></figure>
+          <figure class="chart-block"><svg class="chart-svg" viewBox="0 0 360 155" role="img" aria-labelledby="chart-usdjpy" xmlns="http://www.w3.org/2000/svg"><title id="chart-usdjpy">ドル円の推移（円）</title><line x1="54" y1="117.8" x2="306" y2="117.8" class="chart-grid"/><text x="49" y="121.3" text-anchor="end" class="chart-axis">161.54</text><line x1="54" y1="77.0" x2="306" y2="77.0" class="chart-grid"/><text x="49" y="80.5" text-anchor="end" class="chart-axis">162.11</text><line x1="54" y1="36.2" x2="306" y2="36.2" class="chart-grid"/><text x="49" y="39.7" text-anchor="end" class="chart-axis">162.69</text><polyline fill="none" class="chart-line-alt" points="54.0,102.1 82.0,99.9 110.0,74.9 138.0,121.0 166.0,107.1 194.0,107.0 222.0,112.9 250.0,98.7 278.0,91.8 306.0,33.0"/><circle cx="54.0" cy="102.1" r="2.6" class="chart-dot-alt"/><circle cx="82.0" cy="99.9" r="2.6" class="chart-dot-alt"/><circle cx="110.0" cy="74.9" r="2.6" class="chart-dot-alt"/><circle cx="138.0" cy="121.0" r="2.6" class="chart-dot-alt"/><circle cx="166.0" cy="107.1" r="2.6" class="chart-dot-alt"/><circle cx="194.0" cy="107.0" r="2.6" class="chart-dot-alt"/><circle cx="222.0" cy="112.9" r="2.6" class="chart-dot-alt"/><circle cx="250.0" cy="98.7" r="2.6" class="chart-dot-alt"/><circle cx="278.0" cy="91.8" r="2.6" class="chart-dot-alt"/><circle cx="306.0" cy="33.0" r="2.6" class="chart-dot-alt"/><text x="312" y="37.0" text-anchor="start" class="chart-end">162.73</text><text x="54.0" y="148" text-anchor="middle" class="chart-axis">12/15</text><text x="166.0" y="148" text-anchor="middle" class="chart-axis">12/21</text><text x="306.0" y="148" text-anchor="middle" class="chart-axis">30日朝</text></svg><figcaption class="chart-caption">ドル円（USDJPY=X）日足、最終点は30日06:55 JST｜出典：<a href="https://finance.yahoo.com/quote/USDJPY%3DX/" target="_blank" rel="noopener">Yahoo Finance</a></figcaption></figure>
+        </section>
+        <section id="future">
+          <h2>5〜10年後に効く技術</h2>
+          <ul><li><strong>月の通信インフラ（⑤Lunarlink）</strong>：月面基地や探査が本格化したら、「月のStarlink」が通信の土台になるかもしれへん（実現時期は不明）<span class="conf-mark">🟡</span></li></ul>
+        </section>
+        <section id="summary">
+          <h2>今朝のまとめ 3点</h2>
+          <ul>
+            <li><strong>米株はAI懸念＋金利5%超えで小幅安、デッドクロスも点灯</strong>：年末はハイテク株に慎重姿勢やで。</li>
+            <li><strong>Geminiコード流出とテスラ370万台調査</strong>：個別の悪材料はどっちも続報待ちや。</li>
+            <li><strong>日経は6万円台回復できょう大納会</strong>：ドル円162円台後半の介入警戒は続くで。</li>
+          </ul>
+        </section>
+      </article>
+    </main>
+    <footer class="site-footer">
+      <p>世界トレンド｜<a href="../archive.html">バックナンバー</a></p>
+    </footer>
+    <script src="../assets/app.js?v=20261219-headlink"></script>
+  </body>
+</html>
